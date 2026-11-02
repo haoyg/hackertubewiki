@@ -1,0 +1,4 @@
+import sharp from 'sharp';
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#10243b"/><path d="M850 0v630M0 490h1200" stroke="#28415e"/><rect x="80" y="85" width="64" height="6" fill="#80baff"/><text x="80" y="180" fill="#80baff" font-size="30" font-family="Arial">HackerTube Wiki</text><text x="80" y="285" fill="white" font-size="64" font-weight="bold" font-family="Arial">A better starting point</text><text x="80" y="365" fill="white" font-size="64" font-weight="bold" font-family="Arial">for video discovery.</text><text x="80" y="445" fill="#b7c9df" font-size="25" font-family="Arial">The independent, unofficial HackerTube guide</text><text x="80" y="555" fill="#80baff" font-size="24" font-family="Arial">hackertube.wiki</text></svg>`;
+sharp(Buffer.from(svg)).png().toFile('public/og.png');
+
