@@ -1,28 +1,54 @@
 # HackerTube Wiki
 
-Independent, unofficial English editorial guide. Six pages, no database, accounts, video hosting, or paid APIs.
+Independent, unofficial English guide at https://hackertube.wiki. Six editorial pages built with Next.js App Router, TypeScript, Tailwind CSS and Lucide. All pages are statically rendered. No database, accounts, video hosting, paid APIs or third-party analytics.
 
-## Local development
+## Development
 
-Node.js 22 or newer. Run `npm ci`, `npm run dev`. Check with `npm run lint`, `npm run typecheck`, and `npm run build`.
+Use Node.js 22 or newer. Install dependencies with `npm ci`, then run `npm run dev`.
+
+Required checks: `npm run lint`, `npm run typecheck`, `npm run build`.
+
+The build exports production assets to `out/`. `verify.mjs` checks a local static server at port 4173 using Google Chrome at 1440px and 390px. `verify-seo.mjs` checks the production domain, unique metadata, social tags, internal links, redirects, sitemap, robots and HTTP 404. Its network retries are bounded and do not suppress assertion failures.
 
 ## Deployment
 
-This is a Next.js static export. Build command: `npm run build`. Publish directory: `out`. Deploy on Cloudflare Pages using a Git-connected project, with no framework worker or server runtime required. Set the production custom domain to `hackertube.wiki` and redirect www to the apex domain. Keep HTTPS enabled. For another static host, serve `out/404.html` with a real 404 status and support directory indexes. No secrets or environment variables are required.
+Cloudflare Pages project: `hackertube-wiki`. Production branch: `main`. Current deployments use direct asset upload, not automatic Git integration.
 
-## Editorial verification gate
+1. Run required checks and inspect the exported site.
+2. Authenticate with Cloudflare using Wrangler; keep credentials outside the repository.
+3. Run `npx wrangler@4.45.0 pages deploy out --project-name hackertube-wiki --branch main --commit-dirty=true`.
+4. Run `node verify-seo.mjs` against the production domain.
 
-Official interface and About page retrieved and reviewed on November 2, 2026. The personal blog remains inaccessible. Search results identified https://karpathy.bearblog.dev/hacker-tube/ and https://hackertube.org/ ; official site access later succeeded outside the sandbox. The visible source notes disclose that limitation. Before launch, review remaining editorial caveats, especially current access terms and the personal announcement. Official About confirms author attribution, topic browsing and Claude Code involvement. Then update the articles with the verified details and source evidence. Do not replace unknown details with search snippets. Exact video counts and model/timing claims are deliberately omitted.
+The deployment CLI is pinned because the newer CLI attempted framework migration. This project requires only static assets, not OpenNext or a server runtime. No application environment variables are required.
 
-Content lives in `lib/content.ts`; shared article rendering in `app/[slug]/page.tsx`. Update the editorial date only when the content is actually reviewed. The social share image is original typography-based artwork, generated locally with `node make-og.mjs`.
+For another static host, support directory indexes and serve `out/404.html` with an HTTP 404 status.
 
-## External launch tasks
+## Domain and redirects
 
-Connect DNS to the chosen host, test production HTTPS and canonical redirects, and submit `/sitemap.xml` in Google Search Console. No search ranking or performance score is promised. Monitor actual query data before expanding the fixed six-page scope.
+Registrar: Namecheap. Authoritative nameservers: `alaric.ns.cloudflare.com`, `becky.ns.cloudflare.com`.
 
+Both `hackertube.wiki` and `www.hackertube.wiki` are bound to Pages. Cloudflare Single Redirect rule `wiki_www_to_apex` (ruleset `e9f83a750f6b4fb1981dbdbec2f84228`) matches only www, sends HTTP 301 to the HTTPS apex, and preserves path and query string. HTTP apex requests also redirect to HTTPS.
 
-## Cloudflare project
+Do not move this host-based rule into Pages `_redirects`: that file supports path redirects, not domain-level redirects.
 
-Cloudflare Pages project: `hackertube-wiki` (production branch `main`). Static deployment command: `npx wrangler@4.45.0 pages deploy out --project-name hackertube-wiki --branch main --commit-dirty=true`. The CLI is pinned because newer CLI versions attempt framework migration; this site needs only static assets. Registrar: Namecheap. Custom domain activation requires DNS setup and HTTPS verification.
+## Content and evidence
 
-Nameservers saved and confirmed after reload in Namecheap on 2026-11-02: alaric.ns.cloudflare.com and becky.ns.cloudflare.com. At verification time public DNS still returned Namecheap nameservers; Cloudflare zone initializing and custom-domain certificates pending. Do not claim custom-domain launch until DNS and HTTPS checks succeed.
+Content: `lib/content.ts`. Article renderer: `app/[slug]/page.tsx`. Homepage: `app/page.tsx`.
+
+The official source https://hackertube.org/about and its published interface were reviewed on November 3, 2026. They support project credits, selection and ranking principles, semantic search, topics, playlists, comments and browser-local preferences. Source snapshot: `audit/official-about.html`.
+
+The personal blog could not be retrieved and is not used as evidence for additional development claims. Changing catalogue counts, private architecture, full prompts, development duration and permanent pricing guarantees are not asserted. Independent technical analysis is labeled separately.
+
+Update editorial dates only after an actual review. The original typography-based social image is `public/og.png`; regenerate with `node make-og.mjs` (requires sharp, available through the installed Next.js dependency).
+
+## Search operations
+
+Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. Do not expand the fixed six-page scope without evidence of a distinct useful search intent. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised.
+
+## Verification record — November 3, 2026
+
+`node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
+
+`node verify-live.mjs`: PASS on the official domain at 1440px and 390px across all six pages, including mobile menus, directory anchors, real 404, public assets, JSON-LD parsing and no page JavaScript errors. Test Chrome runs with HTTP/3 disabled; this run does not establish the cause of earlier connection failures.
+
+`node verify-keyboard.mjs`: PASS for FAQ keyboard open/close, mobile menu navigation to the guide, and keyboard skip-to-content. These are targeted accessibility checks, not a full WCAG certification. No product code changed during the final verification turn.
