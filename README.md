@@ -52,3 +52,5 @@ Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexin
 `node verify-live.mjs`: PASS on the official domain at 1440px and 390px across all six pages, including mobile menus, directory anchors, real 404, public assets, JSON-LD parsing and no page JavaScript errors. Test Chrome runs with HTTP/3 disabled; this run does not establish the cause of earlier connection failures.
 
 `node verify-keyboard.mjs`: PASS for FAQ keyboard open/close, mobile menu navigation to the guide, and keyboard skip-to-content. These are targeted accessibility checks, not a full WCAG certification. No product code changed during the final verification turn.
+
+Search Console sitemap was submitted successfully on November 3, 2026 and discovered all six pages. The index report was still processing. See `audit/search-console-2026-11-03.md` for the initial search snapshot and its limitations.
