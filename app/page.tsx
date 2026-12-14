@@ -69,16 +69,16 @@ export default function Home() {
                 This wiki explains what it is, how to use it, and where YouTube is still the better tool.
               </p>
             </div>
+            <div className="actions">
+              <Link className="button" href="/how-to-use-hackertube">Explore the Wiki <ArrowRight size={18}/></Link>
+              <a className="button secondary" href="https://hackertube.org/">Visit Official HackerTube <ArrowUpRight size={18}/></a>
+            </div>
             <dl className="factGrid">
               <div><dt>Videos</dt><dd>{officialStats.videos.toLocaleString('en-US')}</dd></div>
               <div><dt>HN comments</dt><dd>{officialStats.comments.toLocaleString('en-US')}</dd></div>
               <div><dt>Topics</dt><dd>{officialStats.categories}</dd></div>
               <div><dt>Accounts</dt><dd>None</dd></div>
             </dl>
-            <div className="actions">
-              <Link className="button" href="/how-to-use-hackertube">Explore the Wiki <ArrowRight size={18}/></Link>
-              <a className="button secondary" href="https://hackertube.org/">Visit Official HackerTube <ArrowUpRight size={18}/></a>
-            </div>
             <p className="fine">An independent guide. No affiliation or endorsement. Figures read {officialStats.readOn}.</p>
           </div>
           <aside className="heroAside quickStart" aria-label="Choose a guide">
