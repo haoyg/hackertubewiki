@@ -100,6 +100,18 @@ The site publishes an IndexNow key at `https://hackertube.wiki/<key>.txt`, so a 
 
 Google does not participate in IndexNow, and neither do Baidu, 360 or Sogou. For those engines the sitemap submission still has to be done by hand.
 
+### Baidu URL submission
+
+Baidu has its own push API, and for a Chinese-first site it matters more than IndexNow does.
+
+```
+BAIDU_PUSH_TOKEN=xxxx node scripts/baidu-push.mjs
+```
+
+The token comes from 百度搜索资源平台 → 链接提交 → 主动推送 and belongs to the account that owns the site. It is read from the environment and never stored in the repository. `BAIDU_SITE` and `BAIDU_BASE_URL` override the site and the host if needed.
+
+Ownership still has to be proved in the dashboard, either with the `baidu-site-verification` meta tag (see below) or with a DNS TXT record. Push only works after the site is verified.
+
 ### Search verification and analytics
 
 Everything in this group is off unless the build sets the matching variable, so a plain `npm run build` still produces a site with no third-party script and no verification tag.
@@ -149,6 +161,8 @@ Second deployment to the `main` production branch: 515 files uploaded, 139 uncha
 `node scripts/weekly-check.mjs`: 84 sitemap URLs, 74 Chinese URLs, 84 pages healthy, 84 social images healthy, `lastmod` 2026-12-14 for the editorial pages and 2026-10-31 for the dataset-backed pages, no problems.
 
 `node verify-live.mjs` and `node verify-seo.mjs`: PASS against the live domain after this deployment, the same 84-route result as above. A plain `npm run build` still produces zero third-party scripts and zero verification tags, which was checked by grepping the export.
+
+`node scripts/baidu-push.mjs`: the guard was checked without a token, and the script refuses to submit rather than sending an empty or unauthenticated request. It has not been run against the real endpoint, because the token belongs to the owner's 百度搜索资源平台 account.
 
 ## Verification record — November 3, 2026
 
