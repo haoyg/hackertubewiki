@@ -12,9 +12,11 @@ The build exports production assets to `out/`. `node scripts/serve.mjs` serves `
 
 Social images are generated at build time. `npm run build` runs `scripts/gen-og.mjs` first through the `prebuild` hook; `node make-og.mjs` does the same thing manually. It renders `public/og.png` for the homepage and `public/og/<slug>.png` for every other page, and requires sharp (available through the installed Next.js dependency).
 
-### Known build gate
+### Next.js security advisory
 
-`next build` on Next.js 16.4.3 finishes the export and then exits with code 1 because the CLI detects a published security advisory in that version (`SecurityFatalError`). The `out/` directory is complete and correct when this happens; the failure is a policy gate, not a compile error. Upgrade Next.js to clear it, and do not treat the export as failed without checking `out/`.
+Next.js 16.4.3 was flagged by a published security advisory, and `next build` on that version finishes the export and then exits with code 1 (`SecurityFatalError`). The project now runs 16.4.6, the current patch of the same minor line, and the build exits 0.
+
+The official `next upgrade --agent=security` command cannot be used here: it installs `next@16.6.0-canary.18`, which is not published (the canary channel stops at `16.6.0-canary.17`), so it fails with `ETARGET`. If the advisory reappears after a dependency update, bump to the latest published patch of the current minor line and confirm the export.
 
 ## Deployment
 
@@ -57,11 +59,13 @@ The site covers the branded and adjacent queries around HackerTube, the open dat
 
 ## Verification record — December 14, 2026
 
-`npm run lint`: PASS. `npm run typecheck`: PASS. `npm run build`: export complete, 15 routes; the CLI then exits 1 on the Next.js security advisory described above.
+`npm run lint`: PASS. `npm run typecheck`: PASS. `npm run build`: PASS on Next.js 16.4.6, exit 0, 15 routes exported to `out/`.
 
 `SEO_BASE_URL=http://127.0.0.1:4173 node verify-seo.mjs`: PASS on the local export, all ten pages; unique titles and descriptions, unique per-page social images, `twitter:card=summary_large_image`, canonical URLs ending in a slash, Organization and Article entities with author, publisher and dates, JSON-LD parsing, internal links, sitemap with ten dated URLs, robots, RSS with five items, llms.txt, OG assets and a real 404.
 
 `node verify.mjs`: PASS against the local export at 1440px and 390px across all ten pages, including mobile menus, directory anchors, a real 404, public assets, JSON-LD parsing and no page JavaScript errors.
+
+`node verify-live.mjs` and `node verify-seo.mjs`: PASS against the live domain after deployment, all ten pages at 1440px and 390px, plus www and HTTP-to-HTTPS redirects, the RSS feed, llms.txt, per-page social images and a real 404.
 
 ## Verification record — November 3, 2026
 
