@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/gen-og.mjs",
     "build": "next build --webpack",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"

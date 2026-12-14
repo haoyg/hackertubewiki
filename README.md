@@ -1,6 +1,6 @@
 # HackerTube Wiki
 
-Independent, unofficial English guide at https://hackertube.wiki. Six editorial pages built with Next.js App Router, TypeScript, Tailwind CSS and Lucide. All pages are statically rendered. No database, accounts, video hosting, paid APIs or third-party analytics.
+Independent, unofficial English guide at https://hackertube.wiki. Ten editorial pages built with Next.js App Router, TypeScript, Tailwind CSS and Lucide. All pages are statically rendered. No database, accounts, video hosting, paid APIs or third-party analytics.
 
 ## Development
 
@@ -8,7 +8,13 @@ Use Node.js 22 or newer. Install dependencies with `npm ci`, then run `npm run d
 
 Required checks: `npm run lint`, `npm run typecheck`, `npm run build`.
 
-The build exports production assets to `out/`. `verify.mjs` checks a local static server at port 4173 using Google Chrome at 1440px and 390px. `verify-seo.mjs` checks the production domain, unique metadata, social tags, internal links, redirects, sitemap, robots and HTTP 404. Its network retries are bounded and do not suppress assertion failures.
+The build exports production assets to `out/`. `node scripts/serve.mjs` serves `out/` at http://127.0.0.1:4173 with directory indexes and a real 404. `verify.mjs` checks that server using Google Chrome at 1440px and 390px. `verify-seo.mjs` checks metadata, social tags, JSON-LD, internal links, sitemap, robots, RSS, llms.txt, OG assets and HTTP 404; set `SEO_BASE_URL=http://127.0.0.1:4173` to run it against the local export instead of production. Its network retries are bounded and do not suppress assertion failures.
+
+Social images are generated at build time. `npm run build` runs `scripts/gen-og.mjs` first through the `prebuild` hook; `node make-og.mjs` does the same thing manually. It renders `public/og.png` for the homepage and `public/og/<slug>.png` for every other page, and requires sharp (available through the installed Next.js dependency).
+
+### Known build gate
+
+`next build` on Next.js 16.4.3 finishes the export and then exits with code 1 because the CLI detects a published security advisory in that version (`SecurityFatalError`). The `out/` directory is complete and correct when this happens; the failure is a policy gate, not a compile error. Upgrade Next.js to clear it, and do not treat the export as failed without checking `out/`.
 
 ## Deployment
 
@@ -21,7 +27,7 @@ Cloudflare Pages project: `hackertube-wiki`. Production branch: `main`. Current 
 
 The deployment CLI is pinned because the newer CLI attempted framework migration. This project requires only static assets, not OpenNext or a server runtime. No application environment variables are required.
 
-For another static host, support directory indexes and serve `out/404.html` with an HTTP 404 status.
+For another static host, support directory indexes and serve `out/404.html` with an HTTP 404 status. `public/_headers` carries Cloudflare cache and security rules and is copied to `out/_headers` by the export.
 
 ## Domain and redirects
 
@@ -33,17 +39,29 @@ Do not move this host-based rule into Pages `_redirects`: that file supports pat
 
 ## Content and evidence
 
-Content: `lib/content.ts`. Article renderer: `app/[slug]/page.tsx`. Homepage: `app/page.tsx`.
+Content: `lib/content.ts`. Trust pages: `lib/pages.ts`. Route registry (sitemap, RSS, navigation): `lib/routes.ts`. Article renderer: `app/[slug]/page.tsx`. Trust page renderer: `app/static-page.tsx`. Homepage: `app/page.tsx`.
 
-The official source https://hackertube.org/about and its published interface were reviewed on November 3, 2026. They support project credits, selection and ranking principles, semantic search, topics, playlists, comments and browser-local preferences. Source snapshot: `audit/official-about.html`.
+The official source https://hackertube.org/about, its published interface and its public stats endpoint (`/api/stats`, `/api/export`) were reviewed on December 14, 2026. They support project credits, the selection and ranking principles, semantic search, topics, playlists, comments, browser-local preferences, the keyboard shortcuts and the open dataset. Source snapshot: `audit/official-about.html`.
 
-The personal blog could not be retrieved and is not used as evidence for additional development claims. Changing catalogue counts, private architecture, full prompts, development duration and permanent pricing guarantees are not asserted. Independent technical analysis is labeled separately.
+Catalogue figures quoted on the site (6,454 videos, 39,834 labeled comments, 15,041 recommenders, 150 topics in 16 areas, 2007–2026) come from the stats endpoint and are published with the date they were read. They move whenever the archive is reprocessed, so they must always carry a date and must never be presented as permanent.
 
-Update editorial dates only after an actual review. The original typography-based social image is `public/og.png`; regenerate with `node make-og.mjs` (requires sharp, available through the installed Next.js dependency).
+The personal blog could not be retrieved and is not used as evidence for additional development claims. Private architecture, full prompts, development duration and permanent pricing guarantees are not asserted. Independent technical analysis is labeled separately.
+
+Update editorial dates only after an actual review.
 
 ## Search operations
 
-Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. Do not expand the fixed six-page scope without evidence of a distinct useful search intent. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised.
+Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all ten routes with per-page `lastmod`, `changefreq` and `priority`. An RSS feed is published at https://hackertube.wiki/rss.xml, and `public/llms.txt` describes the site for machine readers.
+
+The site covers the branded and adjacent queries around HackerTube, the open dataset and the Claude Code build. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised. Google retired FAQ rich results for most sites in August 2023, so the FAQ structured data is kept for machine extraction rather than for rich snippets.
+
+## Verification record — December 14, 2026
+
+`npm run lint`: PASS. `npm run typecheck`: PASS. `npm run build`: export complete, 15 routes; the CLI then exits 1 on the Next.js security advisory described above.
+
+`SEO_BASE_URL=http://127.0.0.1:4173 node verify-seo.mjs`: PASS on the local export, all ten pages; unique titles and descriptions, unique per-page social images, `twitter:card=summary_large_image`, canonical URLs ending in a slash, Organization and Article entities with author, publisher and dates, JSON-LD parsing, internal links, sitemap with ten dated URLs, robots, RSS with five items, llms.txt, OG assets and a real 404.
+
+`node verify.mjs`: PASS against the local export at 1440px and 390px across all ten pages, including mobile menus, directory anchors, a real 404, public assets, JSON-LD parsing and no page JavaScript errors.
 
 ## Verification record — November 3, 2026
 

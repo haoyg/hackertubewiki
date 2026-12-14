@@ -1,0 +1,44 @@
+# HackerTube Wiki
+
+> The independent HackerTube knowledge guide. An unofficial, source-backed secondary
+> source about the HackerTube project at https://hackertube.org/ — created after
+> Andrej Karpathy prompted it into existence. Not affiliated with Karpathy,
+> HackerTube, YouTube, Google, Anthropic, Hacker News or Y Combinator.
+
+HackerTube is a video discovery site that collects the YouTube videos Hacker News
+commenters keep recommending. Figures below were read from the official project's
+public stats endpoint on 2026-12-14; the published dataset was generated 2026-10-31.
+
+## Key facts
+
+- 6,454 videos and 39,834 labeled Hacker News comments, read from 15,041 distinct people
+- 150 topic categories across 16 areas, covering Hacker News years 2007–2026
+- Selection rule: a video qualifies only if at least three different people linked it
+  with real commentary, in at least three different months
+- Ranking favours recommendations spread across separate months over a single spike
+- Search is semantic (topics, not just keywords); Playlists are curated by Claude
+- Keyboard shortcuts: `?` lists them all, `/` searches, `j` and `k` move between videos
+- No accounts: likes, Watch later and History are stored in the visitor's own browser
+- Built by Claude Opus 5.5 working in Claude Code; prompted into existence by @karpathy
+- Open dataset under ODC-By 1.0: videos, labeled comments, taxonomy and search vectors
+- Free to use, with no advertising and no account
+
+## Pages
+
+- [What Is HackerTube?](https://hackertube.wiki/what-is-hackertube/) — the project, the
+  selection rule, the ranking principle, and who should use it
+- [How to Use HackerTube](https://hackertube.wiki/how-to-use-hackertube/) — Categories,
+  Playlists, semantic search, filters, shortcuts, watch later and the open dataset
+- [HackerTube and Claude Code](https://hackertube.wiki/hackertube-claude-code/) — what the
+  public account supports, and the engineering lessons that remain transferable
+- [HackerTube vs YouTube](https://hackertube.wiki/hackertube-vs-youtube/) — discovery layer
+  versus publishing platform, and when each is the better first step
+- [HackerTube FAQ](https://hackertube.wiki/faq/) — short sourced answers to common questions
+- [About](https://hackertube.wiki/about/) · [Editorial policy](https://hackertube.wiki/editorial-policy/) ·
+  [Privacy](https://hackertube.wiki/privacy/) · [Contact](https://hackertube.wiki/contact/)
+
+## Sources
+
+- Official project: https://hackertube.org/
+- Official About page: https://hackertube.org/about
+- Open dataset (ODC-By 1.0): https://hackertube.org/data
