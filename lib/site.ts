@@ -41,3 +41,17 @@ export function ogImage(slug: string) {
     alt: `${siteName} — ${slug.replace(/-/g, ' ')}`,
   };
 }
+
+/**
+ * Optional build-time integrations. Every one of these is off unless the build
+ * environment sets the matching variable, so a plain `npm run build` produces a
+ * site with no third-party script and no verification tag.
+ *
+ * - BING_SITE_VERIFICATION: the msvalidate.01 token from Bing Webmaster Tools.
+ * - BAIDU_SITE_VERIFICATION: the baidu-site-verification token from 百度搜索资源平台.
+ * - CF_WEB_ANALYTICS_TOKEN: the beacon token for Cloudflare Web Analytics.
+ */
+export const bingVerification = process.env.BING_SITE_VERIFICATION ?? '';
+export const baiduVerification = process.env.BAIDU_SITE_VERIFICATION ?? '';
+export const cfAnalyticsToken = process.env.CF_WEB_ANALYTICS_TOKEN ?? '';
+export const analyticsEnabled = cfAnalyticsToken !== '';

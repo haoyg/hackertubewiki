@@ -91,6 +91,33 @@ The site covers the branded and adjacent queries around HackerTube, the open dat
 
 The first round of off-site posts is drafted in `audit/offsite-distribution-2026-12-14.md`. Nothing there has been published; posting needs the site owner's accounts.
 
+### IndexNow
+
+The site publishes an IndexNow key at `https://hackertube.wiki/<key>.txt`, so a deployment can tell Bing (and any other IndexNow participant) that the URLs changed instead of waiting for a crawl.
+
+- The key lives in `data/indexnow.key`. `scripts/gen-indexnow.mjs` copies it into `public/` during the build, so it travels with the export.
+- After a deployment, run `node scripts/indexnow.mjs`. It reads the live sitemap and submits every URL to `https://api.indexnow.org/indexnow`. Run it after the deploy, not before: the endpoint checks that the key file is live first.
+
+Google does not participate in IndexNow, and neither do Baidu, 360 or Sogou. For those engines the sitemap submission still has to be done by hand.
+
+### Search verification and analytics
+
+Everything in this group is off unless the build sets the matching variable, so a plain `npm run build` still produces a site with no third-party script and no verification tag.
+
+| Variable | Effect |
+| --- | --- |
+| `BING_SITE_VERIFICATION` | Adds `<meta name="msvalidate.01">` to every page, for Bing Webmaster Tools. |
+| `BAIDU_SITE_VERIFICATION` | Adds `<meta name="baidu-site-verification">` to every page, for 百度搜索资源平台. |
+| `CF_WEB_ANALYTICS_TOKEN` | Adds the Cloudflare Web Analytics beacon. The privacy pages read the same flag and describe it, so the disclosure and the script cannot disagree. |
+
+Because the export is static, the variables have to be present at build time. Cloudflare can also inject the analytics beacon itself when Web Analytics is enabled for the Pages project; use that or the token, never both, or every request is counted twice. If the dashboard toggle is used instead of the token, the privacy page needs the same paragraph added by hand.
+
+### Weekly check
+
+`node scripts/weekly-check.mjs` reads the live sitemap and checks every URL for the failures that are silent by nature: a page that stopped returning 200, a missing canonical, a lost hreflang pair, a social image that 404s, a stale `lastmod`. It prints one row for the table in `audit/measurement-log.md`. Run it once a week, on the same weekday.
+
+The measurement log keeps the script-checked site health and the hand-copied search numbers in two separate tables, because they come from two different systems and only one of them can be checked by a script.
+
 ## Verification record — December 14, 2026
 
 `npm run lint`: PASS. `npm run typecheck`: PASS. `npm run build`: PASS on Next.js 16.4.6, exit 0, 15 routes exported to `out/`.

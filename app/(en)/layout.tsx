@@ -2,7 +2,8 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {BookOpen, ArrowUpRight} from 'lucide-react';
 import '../globals.css';
-import {siteUrl, siteName, siteDescription, organization} from '../../lib/site';
+import {siteUrl, siteName, siteDescription, organization, bingVerification, baiduVerification} from '../../lib/site';
+import Analytics from '../../components/analytics';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -10,6 +11,10 @@ export const metadata: Metadata = {
   description: siteDescription,
   applicationName: siteName,
   category: 'technology',
+  other: {
+    ...(bingVerification ? {'msvalidate.01': bingVerification} : {}),
+    ...(baiduVerification ? {'baidu-site-verification': baiduVerification} : {}),
+  },
   alternates: {
     canonical: '/',
     languages: {en: '/', 'zh-Hans': '/zh/', 'x-default': '/'},
@@ -71,6 +76,7 @@ export default function Layout({children}: {children: React.ReactNode}) {
   return (
     <html lang="en">
       <body>
+        <Analytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(entity).replace(/</g, '\\u003c')}}/>
         <a className="skip" href="#main">Skip to content</a>
         <header>

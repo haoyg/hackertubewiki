@@ -5,10 +5,12 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/gen-og.mjs",
+    "prebuild": "node scripts/gen-og.mjs && node scripts/gen-indexnow.mjs",
     "build": "next build --webpack",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "indexnow": "node scripts/indexnow.mjs",
+    "weekly": "node scripts/weekly-check.mjs"
   },
   "repository": {
     "type": "git",

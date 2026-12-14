@@ -1,0 +1,62 @@
+# Measurement log
+
+One row per week, one file, appended over time. It exists so that the search
+numbers are read from the same place every week instead of being remembered
+from memory. The rows come from two different systems, and they are kept in
+two tables on purpose: the first is checked by a script, the second cannot be.
+
+## Site health — checked by `npm run weekly`
+
+`node scripts/weekly-check.mjs` reads the live sitemap and checks every URL in
+it: status, canonical, `html lang`, the hreflang pair, and that the social
+image still resolves. It prints one row in this format.
+
+| Date | Sitemap URLs | Chinese URLs | Pages OK | Social images OK | lastmod | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | 84 | 74 | 84 | 84 | 2026-12-14 | baseline after the Chinese edition went live |
+
+## Search performance — filled in by hand
+
+These numbers come from Search Console, Bing Webmaster Tools and 百度搜索资源平台.
+They are recorded weekly, on the same weekday, because search data lags by two
+to three days and a mid-week snapshot is not comparable with a mid-week
+snapshot a month later.
+
+| Week of | Indexed pages (GSC) | Impressions | Clicks | CTR | Top queries | New queries |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | not yet reported | 0 | 0 | 0 | — | — |
+
+### How to fill this in
+
+- **GSC**: Performance → Search results, filter nothing, compare the last 7 days
+  with the previous 7. Copy impressions, clicks and CTR from the summary row.
+  Copy the top five queries from the Queries tab, by name, not by URL.
+- **Bing Webmaster Tools**: Search Performance → Webmaster Tools reports the
+  same three numbers for Bing. Keep them in the same row as the Google ones.
+- **百度搜索资源平台**: 流量与关键词. Baidu's numbers are usually the smaller
+  half of the traffic in the first months, and they are the ones that tell you
+  whether the Chinese pages are being read at all.
+- **Indexed pages**: the count of URLs in the sitemap that the engine has
+  indexed. If it plateaus far below the sitemap size, the topic pages are not
+  being crawled and the off-site posts are not landing.
+
+## What counts as progress
+
+- Week 4: the Chinese edition is indexed at all. Anything less is a crawl
+  problem, not a content problem.
+- Week 8: the topic pages and the leaderboards appear in Search Console
+  queries. These are the pages that can earn impressions on their own.
+- Week 12: off-site referral traffic is visible in the analytics, from the
+  posts in `audit/offsite-distribution-2026-12-14.md`.
+
+No ranking, traffic or conversion target is promised anywhere on the site, and
+none is written here. The log records what happened; it does not set a goal.
+
+## Known blind spots
+
+- Cloudflare's request logs and Web Analytics count requests, not readers.
+- A page can be crawled, indexed and never read. The difference between
+  "indexed" and "impressions" is the honest measure of whether the content is
+  worth anything.
+- UTM parameters are lost whenever a platform strips the query string. Count
+  referrals by platform in the analytics, not by campaign string alone.

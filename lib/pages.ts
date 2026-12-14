@@ -1,5 +1,6 @@
 import type {Section} from './content.ts';
 import {officialStats, updated} from './content.ts';
+import {analyticsEnabled} from './site.ts';
 
 export type StaticPage = {
   title: string;
@@ -100,16 +101,20 @@ export const staticPages: Record<string, StaticPage> = {
   },
   privacy: {
     title: 'Privacy',
-    description:
-      'HackerTube Wiki has no accounts, no cookies, no advertising and no third-party analytics. Here is exactly what is collected when you read it.',
-    answer:
-      'No accounts, no cookies, no advertising, no third-party analytics and no cross-site tracking. Reading this site does not create a profile of you.',
+    description: analyticsEnabled
+      ? 'HackerTube Wiki has no accounts, no cookies and no advertising. This page says exactly what is collected when you read it, including the cookie-free aggregate traffic measurement the site uses.'
+      : 'HackerTube Wiki has no accounts, no cookies, no advertising and no third-party analytics. Here is exactly what is collected when you read it.',
+    answer: analyticsEnabled
+      ? 'No accounts, no cookies, no advertising and no cross-site tracking. The site counts visits in aggregate with a cookie-free beacon, and reading it does not create a profile of you.'
+      : 'No accounts, no cookies, no advertising, no third-party analytics and no cross-site tracking. Reading this site does not create a profile of you.',
     updated,
     sections: [
       {
         title: 'What we collect',
         text: [
-          'Nothing that identifies you. We do not run analytics scripts, do not set tracking cookies, do not embed third-party trackers and do not build audiences from your reading behaviour.',
+          analyticsEnabled
+            ? 'Nothing that identifies you. We set no tracking cookie, embed no advertising tracker and do not build audiences from your reading behaviour. The one measurement we take is aggregate and cookie-free, and it is described in its own section below.'
+            : 'Nothing that identifies you. We do not run analytics scripts, do not set tracking cookies, do not embed third-party trackers and do not build audiences from your reading behaviour.',
           'The pages are static files served as plain HTML and CSS. There is no login, no newsletter and no comment system.',
         ],
       },
@@ -120,6 +125,17 @@ export const staticPages: Record<string, StaticPage> = {
           'Images from the official project that appear in our guides are local copies stored with the site. We do not embed trackers, and we do not load third-party scripts or fonts.',
         ],
       },
+      ...(analyticsEnabled
+        ? [
+            {
+              title: 'Aggregate traffic measurement',
+              text: [
+                'This site counts visits with Cloudflare Web Analytics, the measurement service run by the same company that serves these files. It sets no cookie, creates no profile, and does not follow you from one page to another. What it records is the page path, the referring site and the country the request came from, with the IP address truncated.',
+                'Cloudflare keeps those measurements for roughly a year in aggregated form. We use them only to see which pages get read, whether the Chinese edition is being reached at all, and whether the site stays available.',
+              ],
+            } satisfies Section,
+          ]
+        : []),
       {
         title: 'External links',
         text: [

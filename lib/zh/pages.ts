@@ -1,5 +1,6 @@
 import type {Section} from './content.ts';
 import {zhUpdated} from './content.ts';
+import {analyticsEnabled} from '../site.ts';
 
 export type ZhStaticPage = {
   title: string;
@@ -95,16 +96,20 @@ export const zhStaticPages: Record<string, ZhStaticPage> = {
   },
   privacy: {
     title: '隐私说明',
-    description:
-      'HackerTube Wiki 没有账号、没有 Cookie、没有广告、没有第三方统计脚本，这里说明阅读本站时到底会产生什么数据。',
-    answer:
-      '没有账号、没有 Cookie、没有广告、没有第三方统计脚本、没有跨站追踪。阅读本站不会为你建立任何画像。',
+    description: analyticsEnabled
+      ? 'HackerTube Wiki 没有账号、没有 Cookie、没有广告。这里说明阅读本站时到底会产生什么数据，包括本站使用的匿名聚合流量统计。'
+      : 'HackerTube Wiki 没有账号、没有 Cookie、没有广告、没有第三方统计脚本，这里说明阅读本站时到底会产生什么数据。',
+    answer: analyticsEnabled
+      ? '没有账号、没有 Cookie、没有广告、没有跨站追踪。本站用一个不带 Cookie 的信标做匿名聚合统计，阅读本站不会为你建立任何画像。'
+      : '没有账号、没有 Cookie、没有广告、没有第三方统计脚本、没有跨站追踪。阅读本站不会为你建立任何画像。',
     updated: zhUpdated,
     sections: [
       {
         title: '我们收集什么',
         text: [
-          '不收集任何能识别你身份的信息。我们不运行统计脚本、不设置追踪 Cookie、不嵌入第三方追踪器，也不会根据你的阅读行为建立受众。',
+          analyticsEnabled
+            ? '不收集任何能识别你身份的信息。我们不设置追踪 Cookie、不嵌入广告追踪器，也不会根据你的阅读行为建立受众。唯一的统计是匿名聚合的、且不带 Cookie，单独写在下面一节。'
+            : '不收集任何能识别你身份的信息。我们不运行统计脚本、不设置追踪 Cookie、不嵌入第三方追踪器，也不会根据你的阅读行为建立受众。',
           '页面是纯 HTML 与 CSS 静态文件，没有登录、没有订阅表单、没有评论系统。',
         ],
       },
@@ -115,6 +120,17 @@ export const zhStaticPages: Record<string, ZhStaticPage> = {
           '指南中出现的官方项目图片是随站点保存的本地副本。我们不嵌入追踪器，也不加载第三方脚本或字体。',
         ],
       },
+      ...(analyticsEnabled
+        ? [
+            {
+              title: '匿名聚合流量统计',
+              text: [
+                '本站用 Cloudflare Web Analytics 统计访问量——也就是提供本站文件托管的同一家公司的测量服务。它不设置 Cookie、不建立画像，也不会跨站跟踪你。它记录的只有页面路径、来源站点和请求来自哪个国家，IP 地址会被截断。',
+                '这些数据在 Cloudflare 侧以聚合形式保留约一年。我们只用它们来看哪些页面被阅读、中文版到底有没有被访问到，以及站点是否稳定可用。',
+              ],
+            },
+          ]
+        : []),
       {
         title: '外部链接',
         text: [

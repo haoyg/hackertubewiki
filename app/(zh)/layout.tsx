@@ -2,7 +2,8 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {BookOpen, ArrowUpRight} from 'lucide-react';
 import '../globals.css';
-import {siteUrl, siteName, organization} from '../../lib/site';
+import {siteUrl, siteName, organization, bingVerification, baiduVerification} from '../../lib/site';
+import Analytics from '../../components/analytics';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -11,6 +12,10 @@ export const metadata: Metadata = {
     'HackerTube 的独立中文指南：它是什么、怎么用、和 YouTube 有什么区别，以及基于官方 ODC-By 开放数据集整理的主题页与数据榜单。',
   applicationName: siteName,
   category: 'technology',
+  other: {
+    ...(bingVerification ? {'msvalidate.01': bingVerification} : {}),
+    ...(baiduVerification ? {'baidu-site-verification': baiduVerification} : {}),
+  },
   alternates: {
     canonical: '/zh/',
     languages: {en: '/', 'zh-Hans': '/zh/', 'x-default': '/zh/'},
@@ -93,6 +98,7 @@ export default function ZhLayout({children}: {children: React.ReactNode}) {
   return (
     <html lang="zh-CN">
       <body>
+        <Analytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{__html: JSON.stringify(entity).replace(/</g, '\\u003c')}}

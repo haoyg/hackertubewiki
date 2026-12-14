@@ -6,4 +6,7 @@ out/
 *.tsbuildinfo
 qa-*.png
 
+# The IndexNow key file is generated from data/indexnow.key at build time.
+public/[0-9a-f]*.txt
+
 .wrangler/
