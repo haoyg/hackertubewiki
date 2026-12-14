@@ -89,6 +89,8 @@ Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexin
 
 The site covers the branded and adjacent queries around HackerTube, the open dataset and the Claude Code build. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised. Google retired FAQ rich results for most sites in August 2023, so the FAQ structured data is kept for machine extraction rather than for rich snippets.
 
+The first round of off-site posts is drafted in `audit/offsite-distribution-2026-12-14.md`. Nothing there has been published; posting needs the site owner's accounts.
+
 ## Verification record — December 14, 2026
 
 `npm run lint`: PASS. `npm run typecheck`: PASS. `npm run build`: PASS on Next.js 16.4.6, exit 0, 15 routes exported to `out/`.
