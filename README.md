@@ -59,6 +59,8 @@ Cloudflare Pages project: `hackertube-wiki`. Production branch: `main`. Current 
 
 The deployment CLI is pinned because the newer CLI attempted framework migration. This project requires only static assets, not OpenNext or a server runtime. No application environment variables are required.
 
+The December 14, 2026 deployment of the Chinese edition used the `wrangler` devDependency already in `node_modules` (4.156.1) instead of `npx wrangler@4.45.0`, because the npm registry was unreachable from the build machine. It uploaded the export as plain assets with no framework migration prompt. If a later deployment needs the pinned CLI, fetch it first (`npx wrangler@4.45.0 --version`) and confirm the upload before replacing the production branch.
+
 For another static host, support directory indexes and serve `out/404.html` with an HTTP 404 status. `public/_headers` carries Cloudflare cache and security rules and is copied to `out/_headers` by the export.
 
 ## Domain and redirects
@@ -106,6 +108,8 @@ The site covers the branded and adjacent queries around HackerTube, the open dat
 `node verify.mjs`: PASS against the local export at 1440px and 390px across 28 paths, including mobile menus, directory anchors, the Chinese 404 page, public assets, JSON-LD parsing and no page JavaScript errors.
 
 Two layout bugs were found and fixed during this pass: a grid blowout on `/zh/` where a long video title widened the column past the viewport, and an inline `<code>` URL on `/zh/dataset/` that could not break inside the line. Both are fixed in `app/globals.css`.
+
+Deployed to the `main` production branch of Cloudflare Pages on December 14, 2026: 626 files uploaded, 25 unchanged. `node verify-live.mjs`: PASS against the live domain at 1440px and 390px across 28 paths. `node verify-seo.mjs`: PASS against the live domain, all 84 routes, including www and HTTP-to-HTTPS redirects, both RSS feeds, llms.txt, every OG asset and a real 404.
 
 ## Verification record — November 3, 2026
 
