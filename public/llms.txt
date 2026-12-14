@@ -37,6 +37,18 @@ public stats endpoint on 2026-12-14; the published dataset was generated 2026-10
 - [About](https://hackertube.wiki/about/) · [Editorial policy](https://hackertube.wiki/editorial-policy/) ·
   [Privacy](https://hackertube.wiki/privacy/) · [Contact](https://hackertube.wiki/contact/)
 
+## 中文站（Chinese edition）
+
+The Chinese edition at https://hackertube.wiki/zh/ is the primary one. It adds
+topic pages and leaderboards generated from the official ODC-By dataset, so every
+number on those pages is traceable to the published rows.
+
+- [中文首页](https://hackertube.wiki/zh/) — HackerTube 是什么，中文指南与数据榜单
+- [主题目录](https://hackertube.wiki/zh/topics/) — 16 个领域与 150 个主题分类
+- [数据榜单](https://hackertube.wiki/zh/rankings/) — 推荐强度、讨论度、高产频道、年份分布
+- [开放数据集](https://hackertube.wiki/zh/dataset/) — 文件结构、字段说明与语义搜索用法
+- [常见问题](https://hackertube.wiki/zh/faq/) — 中文问答，含中文界面、字幕与访问相关的诚实回答
+
 ## Sources
 
 - Official project: https://hackertube.org/

@@ -1,6 +1,8 @@
 # HackerTube Wiki
 
-Independent, unofficial English guide at https://hackertube.wiki. Ten editorial pages built with Next.js App Router, TypeScript, Tailwind CSS and Lucide. All pages are statically rendered. No database, accounts, video hosting, paid APIs or third-party analytics.
+Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 84 statically rendered routes: editorial articles, trust pages, 56 topic pages, 5 leaderboards, a dataset reference and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
+
+The Chinese edition is the primary one. Every number on the topic pages and leaderboards comes from the official ODC-By dataset and is reproducible with `scripts/build-data.mjs`.
 
 ## Development
 
@@ -17,6 +19,34 @@ Social images are generated at build time. `npm run build` runs `scripts/gen-og.
 Next.js 16.4.3 was flagged by a published security advisory, and `next build` on that version finishes the export and then exits with code 1 (`SecurityFatalError`). The project now runs 16.4.6, the current patch of the same minor line, and the build exits 0.
 
 The official `next upgrade --agent=security` command cannot be used here: it installs `next@16.6.0-canary.18`, which is not published (the canary channel stops at `16.6.0-canary.17`), so it fails with `ETARGET`. If the advisory reappears after a dependency update, bump to the latest published patch of the current minor line and confirm the export.
+
+## Site structure
+
+The two languages live in separate route groups so each can carry its own root layout and `<html lang>`:
+
+- `app/(en)/` — English pages. `<html lang="en">`.
+- `app/(zh)/zh/` — Chinese pages. `<html lang="zh-CN">`.
+- `app/global-not-found.tsx` — the bilingual 404. It needs `experimental.globalNotFound` in `next.config.mjs`; without it the route groups would fall back to the built-in not-found page.
+- `app/robots.ts` — must stay at the app root. Next.js ignores a `robots.ts` placed inside a route group.
+
+Route groups do not change URLs, so the existing English paths are untouched and the Chinese pages are simply prefixed with `/zh/`.
+
+`lib/routes.ts` is the single route registry. Sitemap, RSS feeds, navigation and the verification scripts all read it, so a page cannot appear in one list and be missing from another. `lib/zh/meta.ts` holds the titles, descriptions and topic-page builders, so the page metadata and the generated social image cannot drift apart.
+
+## Data pipeline
+
+The topic pages and leaderboards are built from the official ODC-By 1.0 dataset. The raw archive is not committed; it is read from outside the repository.
+
+```
+scripts/build-data.mjs   reads the raw dataset, writes data/derived.json
+data/derived.json        committed: areas, categories, rankings, stats
+lib/zh/meta.ts           data-free helpers shared by Next.js and plain Node
+lib/zh/topics.ts         loads data/derived.json and re-exports the helpers
+```
+
+`node scripts/build-data.mjs` reads `videos.jsonl` and `taxonomy.json` from `HT_DATA_DIR` (default `../ht-data`). It removes 27 duplicate titles, excludes the 404 videos whose `shelf_life` is `news`, and computes `score = rec_months + 0.5 × strong_rec_months`. `HT_PUBLISHED_CATEGORIES` (default 40) controls how many of the 150 categories get their own page; the rest remain reachable through their area pages.
+
+The committed `data/derived.json` covers 6,427 unique rows, 6,023 of them evergreen, and 4,636 recommended videos.
 
 ## Deployment
 
@@ -41,7 +71,7 @@ Do not move this host-based rule into Pages `_redirects`: that file supports pat
 
 ## Content and evidence
 
-Content: `lib/content.ts`. Trust pages: `lib/pages.ts`. Route registry (sitemap, RSS, navigation): `lib/routes.ts`. Article renderer: `app/[slug]/page.tsx`. Trust page renderer: `app/static-page.tsx`. Homepage: `app/page.tsx`.
+Content: `lib/content.ts` (English articles), `lib/zh/content.ts` (Chinese articles and FAQ), `lib/zh/pages.ts` (Chinese trust pages). Trust pages: `lib/pages.ts`. Route registry (sitemap, RSS, navigation): `lib/routes.ts`. Article renderer: `app/[slug]/page.tsx`. Trust page renderer: `app/static-page.tsx`. Homepage: `app/page.tsx`. Chinese equivalents live under `app/(zh)/zh/`.
 
 The official source https://hackertube.org/about, its published interface and its public stats endpoint (`/api/stats`, `/api/export`) were reviewed on December 14, 2026. They support project credits, the selection and ranking principles, semantic search, topics, playlists, comments, browser-local preferences, the keyboard shortcuts and the open dataset. Source snapshot: `audit/official-about.html`.
 
@@ -53,7 +83,7 @@ Update editorial dates only after an actual review.
 
 ## Search operations
 
-Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all ten routes with per-page `lastmod`, `changefreq` and `priority`. An RSS feed is published at https://hackertube.wiki/rss.xml, and `public/llms.txt` describes the site for machine readers.
+Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 84 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
 
 The site covers the branded and adjacent queries around HackerTube, the open dataset and the Claude Code build. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised. Google retired FAQ rich results for most sites in August 2023, so the FAQ structured data is kept for machine extraction rather than for rich snippets.
 
@@ -66,6 +96,16 @@ The site covers the branded and adjacent queries around HackerTube, the open dat
 `node verify.mjs`: PASS against the local export at 1440px and 390px across all ten pages, including mobile menus, directory anchors, a real 404, public assets, JSON-LD parsing and no page JavaScript errors.
 
 `node verify-live.mjs` and `node verify-seo.mjs`: PASS against the live domain after deployment, all ten pages at 1440px and 390px, plus www and HTTP-to-HTTPS redirects, the RSS feed, llms.txt, per-page social images and a real 404.
+
+## Verification record — December 14, 2026 (Chinese edition)
+
+`npm run lint`: PASS, 0 problems. `npm run typecheck`: PASS. `npm run build`: PASS on Next.js 16.4.6, exit 0.
+
+`SEO_BASE_URL=http://127.0.0.1:4173 node verify-seo.mjs`: PASS on the local export, all 84 routes; unique titles and descriptions, unique per-page social images, `twitter:card=summary_large_image`, canonical URLs ending in a slash, `zh-CN` on `/zh/*` and `en` elsewhere, `zh-Hans` plus `x-default` hreflang on every page and `en` on every non-Chinese page, WebPage/Article/FAQPage/CollectionPage/TechArticle JSON-LD with Organization entities, internal links resolving to 200, the sitemap with 84 dated URLs, robots, both RSS feeds with five items each, llms.txt, every OG asset and a real 404.
+
+`node verify.mjs`: PASS against the local export at 1440px and 390px across 28 paths, including mobile menus, directory anchors, the Chinese 404 page, public assets, JSON-LD parsing and no page JavaScript errors.
+
+Two layout bugs were found and fixed during this pass: a grid blowout on `/zh/` where a long video title widened the column past the viewport, and an inline `<code>` URL on `/zh/dataset/` that could not break inside the line. Both are fixed in `app/globals.css`.
 
 ## Verification record — November 3, 2026
 

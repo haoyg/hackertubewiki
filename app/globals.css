@@ -42,3 +42,27 @@
 .hero h1 .wikiWord{display:inline;font-size:inherit;color:var(--accent);margin:0;line-height:inherit}
 .heroSubtitle{font-size:clamp(26px,2.8vw,36px);font-weight:650;color:var(--navy);line-height:1.2;letter-spacing:-.03em;margin-bottom:24px}
 @media(max-width:760px){.nav .brand{gap:6px;font-size:18px}.hero h1{font-size:clamp(34px,8.8vw,54px)}.heroSubtitle{font-size:27px}}
+
+/* Chinese pages: a CJK-capable stack so the glyphs are never a fallback box. */
+body{font-family:Arial,Helvetica,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Hiragino Sans GB",sans-serif}
+
+/* Ranked video tables on the topic and leaderboard pages. */
+.videoTable th[scope=row]{font-weight:600;color:var(--navy);min-width:280px}
+.videoTable th[scope=row] a{color:#2156b8;text-decoration:underline;text-underline-offset:3px}
+.videoTable .num{text-align:right;font-variant-numeric:tabular-nums}
+.videoTable .tag{display:inline-block;margin:6px 6px 0 0;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:600;color:#526c8d;letter-spacing:.02em}
+.quoteList{list-style:none;padding:0;margin:0}
+.quoteList li{border-left:3px solid var(--accent);background:#f7faff;padding:18px 22px;margin-bottom:16px;border-radius:0 6px 6px 0}
+.quoteList blockquote{margin:0 0 10px;font-size:16px;line-height:1.75;color:var(--navy)}
+.quoteList p{margin:0}
+.codeBand pre{margin:0;overflow:auto;font-size:13px;line-height:1.7;color:#d6e4f7}
+.codeBand code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* Inline code with a long URL must break inside the line, not widen the page. */
+code{overflow-wrap:anywhere;word-break:break-word}
+.codeBand pre code{word-break:normal}
+
+/* Grid blowout: a long video title must not widen the column past the viewport. */
+.split>*{min-width:0}
+.related a,.related li,.videoTable td,.videoTable th{overflow-wrap:anywhere}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.cards,.steps{grid-template-columns:minmax(0,1fr)}.heroGrid{grid-template-columns:minmax(0,1fr)}}

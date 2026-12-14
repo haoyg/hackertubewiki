@@ -2,6 +2,13 @@ import sharp from 'sharp';
 import {mkdir} from 'node:fs/promises';
 import {articles, faq, updated} from '../lib/content.ts';
 import {staticPages} from '../lib/pages.ts';
+import {articles as zhArticles, faq as zhFaq} from '../lib/zh/content.ts';
+import {zhStaticPages} from '../lib/zh/pages.ts';
+import {buildTopicPages, rankingKinds, topicDescription, topicTitle} from '../lib/zh/meta.ts';
+import {readFileSync} from 'node:fs';
+
+const derived = JSON.parse(readFileSync(new URL('../data/derived.json', import.meta.url), 'utf8'));
+const topicPages = buildTopicPages(derived);
 
 const W = 1200;
 const H = 630;
@@ -14,37 +21,83 @@ const FONT = 'Arial, Helvetica, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Greedy wrap by an estimated average glyph width. */
-function wrap(text, maxChars, maxLines) {
-  const words = String(text).split(/\s+/);
+const isWide = ch => /[ᄀ-ᅟ⺀-꓏가-힣豈-﫿︰-﹏＀-｠￠-￦]/.test(ch);
+
+/** Approximate advance width of a string at a given font size. */
+function measure(text, size) {
+  let width = 0;
+  for (const ch of text) {
+    if (ch === ' ') width += size * 0.28;
+    else if (isWide(ch)) width += size;
+    else if (/[A-Z0-9@#%&]/.test(ch)) width += size * 0.62;
+    else width += size * 0.53;
+  }
+  return width;
+}
+
+/**
+ * Greedy wrap that understands Chinese: each wide character is its own unit,
+ * Latin words stay whole. Wrapping on whitespace alone would put a whole
+ * Chinese title on one line.
+ */
+function wrap(text, size, maxWidth, maxLines) {
+  const units = [];
+  for (const word of String(text).split(/\s+/)) {
+    if (!word) continue;
+    let buffer = '';
+    for (const ch of word) {
+      if (isWide(ch)) {
+        if (buffer) {
+          units.push(buffer);
+          buffer = '';
+        }
+        units.push(ch);
+      } else {
+        buffer += ch;
+      }
+    }
+    if (buffer) units.push(buffer);
+  }
+
   const lines = [];
   let line = '';
-  for (const word of words) {
-    const candidate = line ? line + ' ' + word : word;
-    if (candidate.length <= maxChars) {
+  for (const unit of units) {
+    const candidate = line ? line + (isWide(unit) ? '' : ' ') + unit : unit;
+    if (measure(candidate, size) <= maxWidth || !line) {
       line = candidate;
     } else {
-      if (line) lines.push(line);
-      line = word;
+      lines.push(line);
+      line = unit;
       if (lines.length === maxLines) break;
     }
   }
   if (line && lines.length < maxLines) lines.push(line);
-  if (lines.length === maxLines && words.join(' ').length > lines.join(' ').length) {
-    lines[maxLines - 1] = lines[maxLines - 1].slice(0, Math.max(0, maxChars - 1)).trimEnd() + '…';
+  if (lines.length === maxLines) {
+    const joined = units.join('');
+    if (measure(joined, size) > measure(lines.join(' '), size) * 1.05) {
+      const last = lines[maxLines - 1];
+      while (last.length > 1 && measure(last + '…', size) > maxWidth) last.slice(0, -1);
+      lines[maxLines - 1] = last.trimEnd() + '…';
+    }
   }
   return lines;
 }
 
 function svg({title, subtitle, kicker = 'HACKERTUBE WIKI'}) {
-  const titleLines = wrap(title, 30, 2);
+  const titleLines = wrap(title, 64, 1040, 2);
   const titleTop = titleLines.length > 1 ? 250 : 285;
   const titleMarkup = titleLines
-    .map((l, i) => `<text x="80" y="${titleTop + i * 78}" fill="${TEXT}" font-size="64" font-weight="bold" font-family='${FONT}'>${esc(l)}</text>`)
+    .map(
+      (l, i) =>
+        `<text x="80" y="${titleTop + i * 78}" fill="${TEXT}" font-size="64" font-weight="bold" font-family='${FONT}'>${esc(l)}</text>`,
+    )
     .join('');
-  const subLines = wrap(subtitle, 78, 2);
+  const subLines = wrap(subtitle, 26, 1040, 2);
   const subMarkup = subLines
-    .map((l, i) => `<text x="80" y="${455 + i * 38}" fill="${MUTED}" font-size="26" font-family='${FONT}'>${esc(l)}</text>`)
+    .map(
+      (l, i) =>
+        `<text x="80" y="${455 + i * 38}" fill="${MUTED}" font-size="26" font-family='${FONT}'>${esc(l)}</text>`,
+    )
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 <rect width="${W}" height="${H}" fill="${NAVY}"/>
@@ -62,16 +115,40 @@ const factLine = page => {
   return page.facts.slice(0, 3).map(f => f.value).join('  ·  ');
 };
 
+const zhFactLine = page => {
+  if (!page || !page.facts || page.facts.length === 0) return 'HackerTube 的独立中文指南';
+  return page.facts.slice(0, 3).map(f => f.value).join('  ·  ');
+};
+
 const targets = [
   {file: 'public/og.png', title: 'HackerTube Wiki', subtitle: 'The independent HackerTube knowledge guide', kicker: 'THE INDEPENDENT GUIDE'},
   ...Object.entries(articles).map(([slug, page]) => ({file: `public/og/${slug}.png`, title: page.title, subtitle: factLine(page)})),
   {file: 'public/og/faq.png', title: faq.title, subtitle: factLine(faq)},
   ...Object.entries(staticPages).map(([slug, page]) => ({file: `public/og/${slug}.png`, title: page.title, subtitle: page.answer})),
+
+  {file: 'public/og/zh.png', title: 'HackerTube 是什么', subtitle: '中文指南 · 数据榜单 · 开放数据集', kicker: 'HACKERTUBE 中文站'},
+  ...Object.entries(zhArticles).map(([slug, page]) => ({file: `public/og/zh-${slug}.png`, title: page.title, subtitle: zhFactLine(page)})),
+  {file: 'public/og/zh-faq.png', title: zhFaq.title, subtitle: zhFactLine(zhFaq)},
+  ...Object.entries(zhStaticPages).map(([slug, page]) => ({file: `public/og/zh-${slug}.png`, title: page.title, subtitle: page.answer})),
+  {file: 'public/og/zh-dataset.png', title: 'HackerTube 开放数据集怎么用', subtitle: '文件结构 · 字段说明 · 语义搜索 · 二次开发', kicker: 'HACKERTUBE 开放数据集'},
+  {file: 'public/og/zh-topics.png', title: 'HackerTube 主题目录', subtitle: `${derived.stats.areas} 个领域 · ${derived.stats.categories} 个主题分类`, kicker: 'HACKERTUBE 数据主题'},
+  ...topicPages.map(page => ({
+    file: `public/og/zh-topic-${page.slug}.png`,
+    title: topicTitle(page),
+    subtitle: topicDescription(page),
+    kicker: page.kind === 'area' ? 'HACKERTUBE 数据主题' : 'HACKERTUBE 主题分类',
+  })),
+  {file: 'public/og/zh-rankings.png', title: 'HackerTube 数据榜单', subtitle: '推荐强度 · 讨论度 · 频道 · 年份分布', kicker: 'HACKERTUBE 数据榜单'},
+  ...rankingKinds.map(kind => ({
+    file: `public/og/zh-ranking-${kind.slug}.png`,
+    title: kind.title,
+    subtitle: kind.description,
+    kicker: 'HACKERTUBE 数据榜单',
+  })),
 ];
 
 await mkdir('public/og', {recursive: true});
 for (const target of targets) {
   await sharp(Buffer.from(svg(target))).png({compressionLevel: 9}).toFile(target.file);
-  console.log('generated', target.file);
 }
-console.log('OG images generated at', updated);
+console.log(`OG images generated (${targets.length}) at ${updated}`);

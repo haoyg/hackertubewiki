@@ -1,5 +1,8 @@
 import {articles, faq, updated} from './content';
 import {staticPages} from './pages';
+import {articles as zhArticles, faq as zhFaq, zhUpdated} from './zh/content';
+import {zhStaticPages} from './zh/pages';
+import {derived, topicPages} from './zh/topics';
 
 export type Route = {
   path: string;
@@ -13,7 +16,7 @@ export type Route = {
  * the navigation all read from this list, so a new page cannot be added to one
  * place and forgotten in another.
  */
-export const routes: Route[] = [
+const englishRoutes: Route[] = [
   {path: '', lastModified: updated, priority: 1, changeFrequency: 'weekly'},
   ...Object.entries(articles).map(([slug, article]) => ({
     path: slug,
@@ -29,5 +32,44 @@ export const routes: Route[] = [
     changeFrequency: 'yearly' as const,
   })),
 ];
+
+/**
+ * The Chinese site is the primary one. Its topic and leaderboard pages are
+ * generated from the official open dataset, so their last-modified date is
+ * the date that dataset was generated.
+ */
+const chineseRoutes: Route[] = [
+  {path: 'zh', lastModified: zhUpdated, priority: 1, changeFrequency: 'weekly'},
+  ...Object.entries(zhArticles).map(([slug, article]) => ({
+    path: `zh/${slug}`,
+    lastModified: article.updated,
+    priority: 0.8,
+    changeFrequency: 'monthly' as const,
+  })),
+  {path: 'zh/faq', lastModified: zhFaq.updated, priority: 0.8, changeFrequency: 'monthly'},
+  {path: 'zh/topics', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
+  ...topicPages.map(page => ({
+    path: `zh/topics/${page.slug}`,
+    lastModified: derived.generated,
+    priority: 0.6,
+    changeFrequency: 'weekly' as const,
+  })),
+  {path: 'zh/rankings', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
+  ...['most-recommended', 'most-discussed', 'top-channels', 'by-year', 'recent'].map(kind => ({
+    path: `zh/rankings/${kind}`,
+    lastModified: derived.generated,
+    priority: 0.6,
+    changeFrequency: 'weekly' as const,
+  })),
+  {path: 'zh/dataset', lastModified: derived.generated, priority: 0.7, changeFrequency: 'monthly'},
+  ...Object.entries(zhStaticPages).map(([slug, page]) => ({
+    path: `zh/${slug}`,
+    lastModified: page.updated,
+    priority: 0.3,
+    changeFrequency: 'yearly' as const,
+  })),
+];
+
+export const routes: Route[] = [...englishRoutes, ...chineseRoutes];
 
 export const routeUrl = (path: string) => `https://hackertube.wiki/${path ? path + '/' : ''}`;
