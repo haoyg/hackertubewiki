@@ -13,7 +13,7 @@ image still resolves. It prints one row in this format.
 
 | Date | Sitemap URLs | Chinese URLs | Pages OK | Social images OK | lastmod | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-14 | 84 | 74 | 84 | 84 | 2026-12-14 | baseline after the Chinese edition went live |
+| 2026-12-14 | 84 | 74 | 84 | 84 | 2026-12-14, 2026-10-31 | baseline after the Chinese edition went live; the dataset-backed pages carry the dataset date |
 
 ## Search performance — filled in by hand
 

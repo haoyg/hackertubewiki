@@ -140,6 +140,16 @@ Two layout bugs were found and fixed during this pass: a grid blowout on `/zh/` 
 
 Deployed to the `main` production branch of Cloudflare Pages on December 14, 2026: 626 files uploaded, 25 unchanged. `node verify-live.mjs`: PASS against the live domain at 1440px and 390px across 28 paths. `node verify-seo.mjs`: PASS against the live domain, all 84 routes, including www and HTTP-to-HTTPS redirects, both RSS feeds, llms.txt, every OG asset and a real 404.
 
+## Verification record — December 14, 2026 (measurement)
+
+Second deployment to the `main` production branch: 515 files uploaded, 139 unchanged.
+
+`node scripts/indexnow.mjs`: the key file is live at `https://hackertube.wiki/5428c6d6c14365e1c5ed361283357603.txt` and all 84 sitemap URLs were accepted by `https://api.indexnow.org/indexnow` with HTTP 202.
+
+`node scripts/weekly-check.mjs`: 84 sitemap URLs, 74 Chinese URLs, 84 pages healthy, 84 social images healthy, `lastmod` 2026-12-14 for the editorial pages and 2026-10-31 for the dataset-backed pages, no problems.
+
+`node verify-live.mjs` and `node verify-seo.mjs`: PASS against the live domain after this deployment, the same 84-route result as above. A plain `npm run build` still produces zero third-party scripts and zero verification tags, which was checked by grepping the export.
+
 ## Verification record — November 3, 2026
 
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
