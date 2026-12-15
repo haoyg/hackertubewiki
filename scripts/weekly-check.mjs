@@ -19,7 +19,9 @@ const base = (process.argv[2] ?? 'https://hackertube.wiki').replace(/\/$/, '');
 async function get(url) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const response = await fetch(url, {redirect: 'follow'});
+      // A plain fetch has no timeout, so one stalled connection would hang the
+      // whole run. Every request carries its own deadline.
+      const response = await fetch(url, {redirect: 'follow', signal: AbortSignal.timeout(20000)});
       return {response, body: await response.text()};
     } catch (error) {
       if (attempt === 2) throw error;
@@ -36,12 +38,15 @@ const zhRoutes = routes.filter(url => url.includes('/zh/'));
 const failures = [];
 let socialOk = 0;
 
-const limit = 6;
+const limit = 4;
 let cursor = 0;
+let done = 0;
 async function worker() {
   while (cursor < routes.length) {
     const url = routes[cursor++];
     const path = url.replace(base, '') || '/';
+    done++;
+    if (done % 25 === 0) console.error(`checked ${done}/${routes.length}`);
     try {
       const {response, body} = await get(url);
       if (response.status !== 200) {

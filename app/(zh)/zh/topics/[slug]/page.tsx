@@ -89,6 +89,16 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
         count: videos.filter(v => v.year === year).length,
       }));
 
+  // Facts about this page's own subject, taken from its own rows.
+  const peak = isArea
+    ? area.years.reduce<{year: number; count: number} | null>(
+        (best, row) => (best === null || row.count > best.count ? row : best),
+        null,
+      )
+    : category!.peakYear;
+  const topChannel = isArea ? null : category!.topChannels?.[0] ?? null;
+  const top = isArea ? null : category!.videos?.[0] ?? null;
+
   const json = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -160,6 +170,8 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
       <div className="readingGrid">
         <aside className="toc">
           <strong>本页内容</strong>
+          <a href="#scope">分类说明</a>
+          <a href="#observe">编辑观察</a>
           <a href="#list">视频清单</a>
           <a href="#quotes">推荐语录</a>
           {!isArea && <a href="#siblings">同领域主题</a>}
@@ -189,6 +201,37 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
               <dd>{years.length ? `${years[0].year}–${years[years.length - 1].year}` : '—'}</dd>
             </div>
           </dl>
+
+          <section id="scope">
+            <h2>这个分类在讲什么</h2>
+            <p>
+              {isArea
+                ? area.descriptionZh ?? `「${name}」是 HackerTube 十六个领域之一。`
+                : category!.descriptionZh ?? `「${name}」是 HackerTube 的一个主题分类。`}
+            </p>
+            {!isArea && category!.description && (
+              <p className="fine">
+                英文原文（官方 taxonomy）：{category!.description}
+              </p>
+            )}
+          </section>
+
+          <section id="observe">
+            <h2>编辑观察</h2>
+            <p>
+              {isArea
+                ? `「${name}」领域共 ${count} 个视频，其中 ${recommended} 个被明确推荐过，占比 ${Math.round((recommended / Math.max(count, 1)) * 100)}%。`
+                : `「${name}」共 ${count} 个视频，其中 ${recommended} 个被明确推荐过，占比 ${Math.round((recommended / Math.max(count, 1)) * 100)}%。`}
+              {peak && ` 首次被推荐的高峰年份是 ${peak.year} 年，有 ${peak.count} 个视频。`}
+              {topChannel && ` 收录最多的频道是 ${topChannel.channel}，有 ${topChannel.count} 个视频。`}
+            </p>
+            {!isArea && top && (
+              <p>
+                本页推荐强度最高的是《{top.title}》（{top.channel}）：score {top.score}，
+                被推荐了 {top.recMonths} 个月，HN 讨论 {top.mentions} 条。
+              </p>
+            )}
+          </section>
 
           <section id="list">
             <h2>{isArea ? `${name}领域的高分视频` : `${name}：推荐最强的视频`}</h2>

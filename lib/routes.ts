@@ -48,12 +48,17 @@ const chineseRoutes: Route[] = [
   })),
   {path: 'zh/faq', lastModified: zhFaq.updated, priority: 0.8, changeFrequency: 'monthly'},
   {path: 'zh/topics', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
-  ...topicPages.map(page => ({
-    path: `zh/topics/${page.slug}`,
-    lastModified: derived.generated,
-    priority: 0.6,
-    changeFrequency: 'weekly' as const,
-  })),
+  ...topicPages.map(page => {
+    // The bigger the category, the more of the archive it carries; the smaller
+    // ones sit lower in the sitemap.
+    const size = page.kind === 'area' ? page.area.videoCount : page.category!.videoCount;
+    return {
+      path: `zh/topics/${page.slug}`,
+      lastModified: derived.generated,
+      priority: page.kind === 'area' ? 0.65 : size >= 100 ? 0.6 : size >= 30 ? 0.55 : 0.5,
+      changeFrequency: 'monthly' as const,
+    };
+  }),
   {path: 'zh/rankings', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
   ...['most-recommended', 'most-discussed', 'top-channels', 'by-year', 'recent'].map(kind => ({
     path: `zh/rankings/${kind}`,

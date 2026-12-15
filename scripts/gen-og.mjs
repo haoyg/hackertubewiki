@@ -4,7 +4,7 @@ import {articles, faq, updated} from '../lib/content.ts';
 import {staticPages} from '../lib/pages.ts';
 import {articles as zhArticles, faq as zhFaq} from '../lib/zh/content.ts';
 import {zhStaticPages} from '../lib/zh/pages.ts';
-import {buildTopicPages, rankingKinds, topicDescription, topicTitle} from '../lib/zh/meta.ts';
+import {buildTopicPages, rankingKinds, topicSubtitle, topicTitle} from '../lib/zh/meta.ts';
 import {readFileSync} from 'node:fs';
 
 const derived = JSON.parse(readFileSync(new URL('../data/derived.json', import.meta.url), 'utf8'));
@@ -61,24 +61,33 @@ function wrap(text, size, maxWidth, maxLines) {
 
   const lines = [];
   let line = '';
-  for (const unit of units) {
+  let truncated = false;
+  for (let i = 0; i < units.length; i++) {
+    const unit = units[i];
     const candidate = line ? line + (isWide(unit) ? '' : ' ') + unit : unit;
     if (measure(candidate, size) <= maxWidth || !line) {
       line = candidate;
     } else {
       lines.push(line);
       line = unit;
-      if (lines.length === maxLines) break;
+      if (lines.length === maxLines) {
+        // The rest of the text does not fit in the available lines.
+        truncated = i < units.length - 1;
+        break;
+      }
     }
   }
   if (line && lines.length < maxLines) lines.push(line);
-  if (lines.length === maxLines) {
-    const joined = units.join('');
-    if (measure(joined, size) > measure(lines.join(' '), size) * 1.05) {
-      const last = lines[maxLines - 1];
-      while (last.length > 1 && measure(last + '…', size) > maxWidth) last.slice(0, -1);
-      lines[maxLines - 1] = last.trimEnd() + '…';
+
+  if (truncated && lines.length) {
+    // Mark the cut and keep the last line inside the frame. The string has to
+    // be rebuilt on every step; a slice does not change the string it comes
+    // from.
+    let last = lines[lines.length - 1];
+    while (last.length > 1 && measure(last + '…', size) > maxWidth) {
+      last = last.slice(0, -1);
     }
+    lines[lines.length - 1] = last.trimEnd() + '…';
   }
   return lines;
 }
@@ -135,7 +144,7 @@ const targets = [
   ...topicPages.map(page => ({
     file: `public/og/zh-topic-${page.slug}.png`,
     title: topicTitle(page),
-    subtitle: topicDescription(page),
+    subtitle: topicSubtitle(page),
     kicker: page.kind === 'area' ? 'HACKERTUBE 数据主题' : 'HACKERTUBE 主题分类',
   })),
   {file: 'public/og/zh-rankings.png', title: 'HackerTube 数据榜单', subtitle: '推荐强度 · 讨论度 · 频道 · 年份分布', kicker: 'HACKERTUBE 数据榜单'},

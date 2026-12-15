@@ -1,6 +1,6 @@
 # HackerTube Wiki
 
-Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 84 statically rendered routes: editorial articles, trust pages, 56 topic pages, 5 leaderboards, a dataset reference and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
+Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 189 statically rendered routes: editorial articles, trust pages, 161 topic pages, 5 leaderboards, a dataset reference and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
 
 The Chinese edition is the primary one. Every number on the topic pages and leaderboards comes from the official ODC-By dataset and is reproducible with `scripts/build-data.mjs`.
 
@@ -40,13 +40,18 @@ The topic pages and leaderboards are built from the official ODC-By 1.0 dataset.
 ```
 scripts/build-data.mjs   reads the raw dataset, writes data/derived.json
 data/derived.json        committed: areas, categories, rankings, stats
+data/category-descriptions.zh.json   committed: the Chinese text for each category
 lib/zh/meta.ts           data-free helpers shared by Next.js and plain Node
 lib/zh/topics.ts         loads data/derived.json and re-exports the helpers
 ```
 
-`node scripts/build-data.mjs` reads `videos.jsonl` and `taxonomy.json` from `HT_DATA_DIR` (default `../ht-data`). It removes 27 duplicate titles, excludes the 404 videos whose `shelf_life` is `news`, and computes `score = rec_months + 0.5 × strong_rec_months`. `HT_PUBLISHED_CATEGORIES` (default 40) controls how many of the 150 categories get their own page; the rest remain reachable through their area pages.
+`node scripts/build-data.mjs` reads `videos.jsonl` and `taxonomy.json` from `HT_DATA_DIR` (default `../ht-data`). It removes 27 duplicate titles, excludes the 404 videos whose `shelf_life` is `news`, and computes `score = rec_months + 0.5 × strong_rec_months`.
 
-The committed `data/derived.json` covers 6,427 unique rows, 6,023 of them evergreen, and 4,636 recommended videos.
+A category gets its own page when it holds at least `HT_MIN_CATEGORY_VIDEOS` videos (default 10), capped at `HT_PUBLISHED_CATEGORIES` pages (default 150). The rule is a floor rather than a fixed number, because a page for a category with two videos would be thin content. Five categories currently hold fewer than ten videos and stay reachable through their area page; the topic index says so.
+
+The official taxonomy ships one English description per category and Chinese names but no Chinese descriptions. The Chinese text is maintained in `data/category-descriptions.zh.json`, keyed by category id, and the build warns when a published category has no translation.
+
+The committed `data/derived.json` covers 6,427 unique rows, 6,023 of them evergreen, and 4,636 recommended videos. Every category row also carries `topChannels` (the three most frequent channels), `peakYear` (the year with the most first-time recommendations) and `descriptionZh` (the Chinese text), and the topic pages render those as an editorial note.
 
 ## Deployment
 
@@ -85,7 +90,7 @@ Update editorial dates only after an actual review.
 
 ## Search operations
 
-Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 84 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
+Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 189 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
 
 The site covers the branded and adjacent queries around HackerTube, the open dataset and the Claude Code build. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised. Google retired FAQ rich results for most sites in August 2023, so the FAQ structured data is kept for machine extraction rather than for rich snippets.
 
@@ -163,6 +168,20 @@ Second deployment to the `main` production branch: 515 files uploaded, 139 uncha
 `node verify-live.mjs` and `node verify-seo.mjs`: PASS against the live domain after this deployment, the same 84-route result as above. A plain `npm run build` still produces zero third-party scripts and zero verification tags, which was checked by grepping the export.
 
 `node scripts/baidu-push.mjs`: the guard was checked without a token, and the script refuses to submit rather than sending an empty or unauthenticated request. It has not been run against the real endpoint, because the token belongs to the owner's 百度搜索资源平台 account.
+
+## Verification record — December 15, 2026 (topical expansion)
+
+The publish rule changed from a fixed number of topics to a floor: a category gets its own page as soon as it holds ten or more videos. The site now has 161 topic pages (16 areas plus 145 categories) instead of 56, and 189 routes in total instead of 84. Every category page carries its own Chinese description, the official English original from the taxonomy, and an editorial note computed from its own rows (recommendation share, peak year, most frequent channel, highest-scoring video). Five categories with fewer than ten videos stay reachable through their area page, and the topic index says so.
+
+`npm run lint`: PASS, 0 problems. `npm run typecheck`: PASS. `npm run build`: PASS on Next.js 16.4.6, exit 0.
+
+`SEO_BASE_URL=http://127.0.0.1:4173 node verify-seo.mjs`: PASS on the local export, all 189 routes; unique titles and descriptions, per-page social images, `html lang`, the `zh-Hans` plus `x-default` hreflang pair on every page, the JSON-LD entities, internal links resolving to 200, the sitemap with 189 dated URLs, robots, both RSS feeds, llms.txt, every OG asset and a real 404.
+
+`node verify.mjs`: PASS against the local export at 1440px and 390px across 31 paths, now including the smallest published category (`/zh/topics/other-earth-energy/`, ten videos) and a mid-sized one, plus mobile menus, directory anchors, the Chinese 404 page, public assets, JSON-LD parsing and no page JavaScript errors.
+
+Deployed to the `main` production branch of Cloudflare Pages: 1,304 files uploaded, 85 already uploaded. `node verify-live.mjs`: PASS against the live domain at 1440px and 390px across 31 paths.
+
+`node scripts/indexnow.mjs`: the key file is live and all 189 sitemap URLs were accepted by `https://api.indexnow.org/indexnow` with HTTP 202.
 
 ## Verification record — November 3, 2026
 

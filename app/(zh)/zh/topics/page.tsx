@@ -32,6 +32,7 @@ export const metadata: Metadata = {
 };
 
 export default function ZhTopicsIndex() {
+  const unpublished = derived.categories.filter(c => !c.published);
   const json = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -45,13 +46,21 @@ export default function ZhTopicsIndex() {
     dateModified: derived.generated,
     mainEntity: {
       '@type': 'ItemList',
-      numberOfItems: areas.length,
-      itemListElement: areas.map((area, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: area.nameZh ?? area.name,
-        url: `${siteUrl}/zh/topics/${area.slug}/`,
-      })),
+      numberOfItems: areas.length + publishedCategories.length,
+      itemListElement: [
+        ...areas.map((area, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: area.nameZh ?? area.name,
+          url: `${siteUrl}/zh/topics/${area.slug}/`,
+        })),
+        ...publishedCategories.map((category, i) => ({
+          '@type': 'ListItem',
+          position: areas.length + i + 1,
+          name: category.nameZh ?? category.name,
+          url: `${siteUrl}/zh/topics/${category.slug}/`,
+        })),
+      ],
     },
   };
 
@@ -125,6 +134,13 @@ export default function ZhTopicsIndex() {
               <a href={derived.source}>hackertube.org/data</a>。视频数量按标题去重后统计，
               时效性内容（<code>shelf_life: news</code>）不计入。
             </p>
+            {unpublished.length > 0 && (
+              <p>
+                {derived.stats.categories} 个分类里有 {unpublished.length} 个收录视频不足 10 个，
+                内容太薄，因此没有单独开页，它们仍然出现在所属领域的页面里：
+                {unpublished.map(c => c.nameZh ?? c.name).join('、')}。
+              </p>
+            )}
           </section>
         </article>
       </div>

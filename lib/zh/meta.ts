@@ -38,8 +38,11 @@ export type CategoryRow = {
   areaName: string;
   areaNameZh: string | null;
   description: string | null;
+  descriptionZh: string | null;
   videoCount: number;
   recommendedCount: number;
+  topChannels: {channel: string; count: number}[];
+  peakYear: {year: number; count: number} | null;
   published: boolean;
   videos: Video[];
 };
@@ -118,6 +121,17 @@ export const topicTitle = (page: TopicPage): string => {
     : `${name}：${count} 个 HackerTube 高分推荐视频`;
 };
 
+/**
+ * Cut a sentence at a Chinese punctuation mark so a truncated description does
+ * not end mid-clause.
+ */
+const clamp = (text: string, max: number): string => {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf('，'), cut.lastIndexOf('、'), cut.lastIndexOf('；'));
+  return stop > max * 0.5 ? cut.slice(0, stop) : cut;
+};
+
 export const topicDescription = (page: TopicPage): string => {
   const isArea = page.kind === 'area';
   const name = isArea
@@ -125,9 +139,25 @@ export const topicDescription = (page: TopicPage): string => {
     : page.category!.nameZh ?? page.category!.name;
   const count = isArea ? page.area.videoCount : page.category!.videoCount;
   const recommended = isArea ? page.area.recommendedCount : page.category!.recommendedCount;
+  if (isArea) {
+    const scope = page.area.descriptionZh ? clamp(page.area.descriptionZh, 70) + '。' : '';
+    return `HackerTube 在「${name}」领域收录了 ${count} 个视频，${recommended} 个被 Hacker News 用户明确推荐过。${scope}含完整排行、原始推荐语录与年份分布，数据截至 ${datasetDate}。`;
+  }
+  const scope = page.category!.descriptionZh ? clamp(page.category!.descriptionZh, 80) + '。' : '';
+  return `HackerTube 的「${name}」分类收录 ${count} 个视频，其中 ${recommended} 个被 Hacker News 推荐。${scope}按推荐强度排序，含原始推荐语录，数据截至 ${datasetDate}。`;
+};
+
+/** A short line for the social image; the meta description is too long to read there. */
+export const topicSubtitle = (page: TopicPage): string => {
+  const isArea = page.kind === 'area';
+  const name = isArea
+    ? page.area.nameZh ?? page.area.name
+    : page.category!.nameZh ?? page.category!.name;
+  const count = isArea ? page.area.videoCount : page.category!.videoCount;
+  const recommended = isArea ? page.area.recommendedCount : page.category!.recommendedCount;
   return isArea
-    ? `HackerTube 在「${name}」领域收录了 ${count} 个视频，${recommended} 个被 Hacker News 用户明确推荐过。含完整排行、原始推荐语录与年份分布，数据截至 ${datasetDate}。`
-    : `HackerTube 的「${name}」分类收录 ${count} 个视频，其中 ${recommended} 个被 Hacker News 推荐。按推荐强度排序，含原始推荐语录，数据截至 ${datasetDate}。`;
+    ? `${name}领域 · ${count} 个视频 · ${recommended} 个被 Hacker News 推荐`
+    : `${name} · ${count} 个视频 · ${recommended} 个被 Hacker News 推荐`;
 };
 
 export type RankingKind = {

@@ -118,6 +118,19 @@ const categoryRows = [...categoryById.values()].map((category) => {
   const members = sorted.filter((v) => (v.categories ?? []).some((c) => c.id === category.id));
   const recommended = members.filter(isRecommended);
   const list = (recommended.length ? recommended : members).slice(0, 24);
+  // Per-category facts, so every page can carry its own observations instead
+  // of a sentence that only repeats the name.
+  const channelCounts = new Map();
+  for (const video of members) {
+    if (!video.channel) continue;
+    channelCounts.set(video.channel, (channelCounts.get(video.channel) ?? 0) + 1);
+  }
+  const topChannels = [...channelCounts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([channel, count]) => ({channel, count}));
+  const years = yearHistogram(members);
+  const peakYear = years.length ? years.reduce((a, b) => (b.count > a.count ? b : a)) : null;
   return {
     id: category.id,
     name: category.name,
@@ -127,6 +140,8 @@ const categoryRows = [...categoryById.values()].map((category) => {
     description: category.description ?? null,
     videoCount: members.length,
     recommendedCount: recommended.length,
+    topChannels,
+    peakYear,
     videos: list.map(record),
   };
 });
@@ -175,11 +190,31 @@ for (const video of sorted) {
   if (video.level) levelCounts.set(video.level, (levelCounts.get(video.level) ?? 0) + 1);
 }
 
-// Only the most populated categories become their own page; the rest stay
-// listed on their area page. A page per category would be thin content.
-const PUBLISHED_CATEGORIES = Number(process.env.HT_PUBLISHED_CATEGORIES ?? 40);
+// A category becomes its own page when it holds enough material for one. A
+// page for a category with two videos would be thin content, so the rule is a
+// floor on the number of videos rather than a fixed count of pages.
+//   HT_MIN_CATEGORY_VIDEOS: the floor (default 10)
+//   HT_PUBLISHED_CATEGORIES: an upper cap on the number of pages (default 150)
+const MIN_CATEGORY_VIDEOS = Number(process.env.HT_MIN_CATEGORY_VIDEOS ?? 10);
+const PUBLISHED_CATEGORIES = Number(process.env.HT_PUBLISHED_CATEGORIES ?? 150);
 const bySize = [...categoryRows].sort((a, b) => b.videoCount - a.videoCount);
-const publishedIds = new Set(bySize.slice(0, PUBLISHED_CATEGORIES).map((c) => c.id));
+const publishedIds = new Set(
+  bySize
+    .filter(c => c.videoCount >= MIN_CATEGORY_VIDEOS)
+    .slice(0, PUBLISHED_CATEGORIES)
+    .map(c => c.id),
+);
+
+// The official taxonomy only ships an English description per category. The
+// Chinese translations are maintained in the repository, keyed by category id,
+// so every published page carries its own prose instead of a template.
+const zhDescriptionsPath = join(process.cwd(), 'data', 'category-descriptions.zh.json');
+const zhDescriptions = existsSync(zhDescriptionsPath)
+  ? JSON.parse(readFileSync(zhDescriptionsPath, 'utf8'))
+  : {};
+const missingTranslations = categoryRows
+  .filter(c => publishedIds.has(c.id) && !zhDescriptions[c.id])
+  .map(c => c.id);
 
 const slugs = new Set();
 for (const row of [...areaRows, ...categoryRows]) {
@@ -212,6 +247,7 @@ const derived = {
     ...category,
     nameZh: zh?.categories?.[category.id]?.name ?? null,
     areaNameZh: zh?.areas?.[category.areaId]?.name ?? null,
+    descriptionZh: zhDescriptions[category.id] ?? null,
     published: publishedIds.has(category.id),
   })),
   rankings: {
@@ -245,5 +281,11 @@ writeFileSync(outFile, JSON.stringify(derived, null, 0));
 const bytes = readFileSync(outFile).length;
 console.log(
   `wrote ${outFile} (${(bytes / 1024).toFixed(0)} KB) — ${derived.stats.evergreen} evergreen videos, ` +
-    `${derived.stats.recommended} recommended, ${derived.areas.length} areas, ${derived.categories.length} categories`,
+    `${derived.stats.recommended} recommended, ${derived.areas.length} areas, ${derived.categories.length} categories, ` +
+    `${publishedIds.size} published topic pages`,
 );
+if (missingTranslations.length) {
+  console.warn(
+    `${missingTranslations.length} published categories have no Chinese description yet: ${missingTranslations.join(', ')}`,
+  );
+}
