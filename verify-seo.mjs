@@ -10,7 +10,7 @@ const page = await browser.newPage();
 
 async function network(action) {
   let error;
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 4; i++) {
     try {
       return await action();
     } catch (e) {
@@ -20,7 +20,7 @@ async function network(action) {
   }
   throw error;
 }
-const get = (url, options = {}) => network(() => page.request.get(url, {timeout: 20000, ...options}));
+const get = (url, options = {}) => network(() => page.request.get(url, {timeout: 90000, ...options}));
 
 const pageErrors = [];
 page.on('pageerror', e => pageErrors.push(e.message));
