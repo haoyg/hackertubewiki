@@ -7,6 +7,8 @@
  * 归档会定期重建，因此这些数字始终标注读取日期。
  */
 export const zhUpdated = '2026-12-14';
+/** 与英文版同一页：改写后写明官网地址，因此单独记日期。 */
+export const zhOverviewUpdated = '2026-12-16';
 export const zhPublished = '2026-11-03';
 
 const stats = {
@@ -49,7 +51,7 @@ export const articles: Record<string, Article> = {
       {label: '使用成本', value: '免费，无需账号'},
     ],
     published: zhPublished,
-    updated: zhUpdated,
+    updated: zhOverviewUpdated,
     intro:
       'HackerTube 是一个与 Andrej Karpathy 相关的视频发现项目。它的核心思路是：通过 Hacker News 上分享的推荐来寻找视频，而不是先打开一个通用信息流。',
     sections: [

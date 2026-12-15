@@ -1,5 +1,11 @@
 export const updated = '2026-12-14';
 export const published = '2026-11-03';
+/**
+ * The overview page is the one that was rewritten to name the official address
+ * (hackertube.org) after the Chinese edition went live, so it carries its own
+ * date instead of the shared one.
+ */
+export const overviewUpdated = '2026-12-16';
 export const official = 'https://hackertube.org/';
 export const primary = 'https://hackertube.org/about';
 export const dataUrl = 'https://hackertube.org/data';
@@ -50,7 +56,7 @@ export const articles: Record<string, Article> = {
    {label:'Years covered',value:`${officialStats.firstYear}–${officialStats.lastYear}`},
    {label:'Cost',value:'Free, no account'},
   ],
-  published, updated,
+  published, updated: overviewUpdated,
   intro:'HackerTube is a video discovery project associated with Andrej Karpathy. Its central idea is to find videos through recommendations shared on Hacker News, rather than start with a general-purpose video feed.',
   sections:[
    {title:'The idea: community recommendations as a starting point',text:['A link in a technical discussion carries context: someone thought a video helped explain a problem or an idea. HackerTube brings this kind of discovery into a dedicated browsing experience. That is a different starting point from searching the entire YouTube catalogue.','Repeated recommendations can be a useful signal, but they are not a guarantee of accuracy. A popular explanation can still be dated, incomplete, or inappropriate for your level. Check the speaker, publication date, and supporting material.']},
