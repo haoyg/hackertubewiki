@@ -17,15 +17,15 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const base = (process.argv[2] ?? 'https://hackertube.wiki').replace(/\/$/, '');
 
 async function get(url) {
+  // The network to the site is not always quick, so every request carries a
+  // deadline and is retried before it counts as a failure.
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      // A plain fetch has no timeout, so one stalled connection would hang the
-      // whole run. Every request carries its own deadline.
-      const response = await fetch(url, {redirect: 'follow', signal: AbortSignal.timeout(20000)});
+      const response = await fetch(url, {redirect: 'follow', signal: AbortSignal.timeout(60000)});
       return {response, body: await response.text()};
     } catch (error) {
       if (attempt === 2) throw error;
-      await new Promise(resolve => setTimeout(resolve, 1500));
+      await new Promise(resolve => setTimeout(resolve, 1000));
     }
   }
 }
@@ -36,42 +36,56 @@ const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => 
 const zhRoutes = routes.filter(url => url.includes('/zh/'));
 
 const failures = [];
+const networkErrors = [];
 let socialOk = 0;
 
 const limit = 4;
 let cursor = 0;
 let done = 0;
+const started = Date.now();
 async function worker() {
   while (cursor < routes.length) {
     const url = routes[cursor++];
     const path = url.replace(base, '') || '/';
     done++;
-    if (done % 25 === 0) console.error(`checked ${done}/${routes.length}`);
+    if (done % 10 === 0) {
+      console.error(`checked ${done}/${routes.length} in ${Math.round((Date.now() - started) / 1000)}s`);
+    }
+    let body;
     try {
-      const {response, body} = await get(url);
+      const {response, body: html} = await get(url);
       if (response.status !== 200) {
         failures.push(`${path} status ${response.status}`);
         continue;
       }
-      if (!/<link rel="canonical" href="https:\/\/hackertube\.wiki[^"]*"/.test(body)) {
-        failures.push(`${path} canonical missing`);
-      }
-      if (!/<html lang="(zh-CN|en)"/.test(body)) {
-        failures.push(`${path} html lang missing`);
-      }
-      if (!/hrefLang="zh-Hans"/.test(body) || !/hrefLang="x-default"/.test(body)) {
-        failures.push(`${path} hreflang pair incomplete`);
-      }
-      const og = body.match(/<meta property="og:image" content="([^"]*)"/);
-      if (!og) {
-        failures.push(`${path} og:image missing`);
-      } else {
-        const image = await get(og[1].startsWith('http') ? og[1] : base + og[1]);
-        if (image.response.status === 200) socialOk++;
-        else failures.push(`${path} og:image ${image.response.status}`);
-      }
+      body = html;
     } catch (error) {
-      failures.push(`${path} ${error.message}`);
+      // A connection that never completed says nothing about the page. It is
+      // recorded apart from the problems, so a bad network cannot be read as a
+      // broken site.
+      networkErrors.push(`${path} ${error.message}`);
+      continue;
+    }
+    if (!/<link rel="canonical" href="https:\/\/hackertube\.wiki[^"]*"/.test(body)) {
+      failures.push(`${path} canonical missing`);
+    }
+    if (!/<html lang="(zh-CN|en)"/.test(body)) {
+      failures.push(`${path} html lang missing`);
+    }
+    if (!/hrefLang="zh-Hans"/.test(body) || !/hrefLang="x-default"/.test(body)) {
+      failures.push(`${path} hreflang pair incomplete`);
+    }
+    const og = body.match(/<meta property="og:image" content="([^"]*)"/);
+    if (!og) {
+      failures.push(`${path} og:image missing`);
+      continue;
+    }
+    try {
+      const image = await get(og[1].startsWith('http') ? og[1] : base + og[1]);
+      if (image.response.status === 200) socialOk++;
+      else failures.push(`${path} og:image ${image.response.status}`);
+    } catch (error) {
+      networkErrors.push(`${path} og:image ${error.message}`);
     }
   }
 }
@@ -86,6 +100,7 @@ const notes = [];
 if (!robots.includes('/sitemap.xml')) notes.push('robots.txt does not point at the sitemap');
 if (!keyLive) notes.push('IndexNow key file is not live');
 if (failures.length) notes.push(`${failures.length} page problems`);
+if (networkErrors.length) notes.push(`${networkErrors.length} network errors`);
 
 const row = [
   new Date().toISOString().slice(0, 10),
@@ -101,4 +116,8 @@ console.log(`| ${row} |`);
 if (failures.length) {
   console.log('\nProblems:');
   for (const failure of failures) console.log(`- ${failure}`);
+}
+if (networkErrors.length) {
+  console.log('\nNetwork errors (the page was not reached):');
+  for (const error of networkErrors) console.log(`- ${error}`);
 }

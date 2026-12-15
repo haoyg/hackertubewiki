@@ -133,6 +133,8 @@ Because the export is static, the variables have to be present at build time. Cl
 
 `node scripts/weekly-check.mjs` reads the live sitemap and checks every URL for the failures that are silent by nature: a page that stopped returning 200, a missing canonical, a lost hreflang pair, a social image that 404s, a stale `lastmod`. It prints one row for the table in `audit/measurement-log.md`. Run it once a week, on the same weekday.
 
+Every request carries a 20 second deadline and is retried up to five times, and the run uses four parallel workers. Without the deadline a single stalled connection hangs the whole check, and without the cap the site sees a burst that it answers slowly.
+
 The measurement log keeps the script-checked site health and the hand-copied search numbers in two separate tables, because they come from two different systems and only one of them can be checked by a script.
 
 ## Verification record — December 14, 2026

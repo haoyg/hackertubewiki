@@ -60,3 +60,23 @@ none is written here. The log records what happened; it does not set a goal.
   worth anything.
 - UTM parameters are lost whenever a platform strips the query string. Count
   referrals by platform in the analytics, not by campaign string alone.
+
+## Open actions for the site owner
+
+These need accounts that the repository does not have, so they cannot be done
+from here. They are listed in the order they should be done.
+
+- Re-submit the sitemap in Google Search Console. It grew from 84 to 189 URLs
+  on December 15, 2026 when the topic pages were expanded; IndexNow does not
+  cover Google, so the new pages depend on this submission and on crawling.
+- Verify the site in Bing Webmaster Tools and 百度搜索资源平台, then put the
+  verification codes into the build (`BING_SITE_VERIFICATION`,
+  `BAIDU_SITE_VERIFICATION`) and redeploy. Baidu push only works after the
+  verification, and the push token comes from the same dashboard.
+- Publish the drafts in `audit/offsite-distribution-2026-12-14.md`. They are
+  written for a real byline and a working contact address, neither of which
+  exists on the site yet.
+- Add an author byline and a contact address. Every page claims to be
+  editorial work, and a site with no named author is weaker on both search and
+  trust than one that names its author.
+
