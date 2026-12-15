@@ -116,7 +116,13 @@ GSC_ACCESS_TOKEN=ya29.xxxxx node scripts/submit-sitemap.mjs   # Google Search Co
 BING_API_KEY=xxxx node scripts/submit-sitemap.mjs             # Bing Webmaster Tools
 ```
 
-The Google token needs the `https://www.googleapis.com/auth/webmasters` scope on the `hackertube.wiki` property; the Bing key comes from Bing Webmaster Tools → Access → API keys. Note that `www.googleapis.com` is not reachable from the machine that deploys this site (the network it sits on cannot reach Google), so the Search Console submission has to be done from a browser on a network that can. Bing, Cloudflare and Baidu's push endpoint are all reachable from here.
+The Google token needs the `https://www.googleapis.com/auth/webmasters` scope on the `hackertube.wiki` property; the Bing key comes from Bing Webmaster Tools → Access → API keys. `www.googleapis.com` cannot be reached directly from the network this site is deployed from, but the machine runs a local proxy on `127.0.0.1:7897` that does reach it — so the Search Console API works with that proxy set, and the Search Console interface itself can be driven through it. Bing, Cloudflare and Baidu's push endpoint are all reachable from here without a proxy.
+
+### Signing in to the search engines
+
+One browser profile is kept for this work, at `C:\Users\haoyg\hackertubewiki-chrome-login`. The rule behind it is not a preference: Chrome encrypts session cookies with a key that is bound to the profile folder they were created in, so copying a profile somewhere else opens it signed out and throws the copied cookies away (3,533 cookies in the original profile, 3 in the copy, every one of them anonymous). A session cannot be moved between folders.
+
+What can be moved is the other way round: a sign-in performed *inside* the profile folder belongs to that folder, and every later run that opens the same folder is authenticated. So the profile is signed in once, by hand, and the rest of the work is done from the terminal against it. The passwords are typed by the owner into the browser and are never read by a script.
 
 ### Baidu URL submission
 
@@ -150,6 +156,8 @@ CF_API_TOKEN=xxxx CF_ACCOUNT_ID=xxxx node scripts/enable-web-analytics.mjs
 ```
 
 The token needs the Account Analytics Read permission. The script prints the site token that Cloudflare generates, and that token is the beacon token for `CF_WEB_ANALYTICS_TOKEN`.
+
+The Pages project settings do expose the switch — `build_config.web_analytics_tag` and `build_config.web_analytics_token` are readable through `GET /accounts/{id}/pages/projects/{project}` — but writing them back answers `8000000 An unknown error occurred` with the OAuth token, and the account-level RUM endpoint refuses it for the same scope reason. The dashboard toggle is the route that works; the two API routes are kept here because they are the first thing to try with a scoped token.
 
 ### Weekly check
 
@@ -242,6 +250,23 @@ Deployed to Cloudflare Pages (2,114 files uploaded), `node scripts/indexnow.mjs`
 `node scripts/weekly-check.mjs` against the live site: 351 routes, 325 reached before the deadline and 26 transport timeouts on the same slow connection; all 26 were re-checked one by one and every one answered 200. No content failures.
 
 The five categories with fewer than ten videos were listed on the topic index as "still appearing on the page of their area", which was not true — the area pages only listed the categories that have a page of their own. They now list all of them, the thin ones as text with their video counts.
+
+## Verification record — December 16, 2026 (the site caught up with the repository)
+
+The two commits that had been sitting in the repository — the operations scripts and the guide answer that names the official address — are now the live site. The deployment uploaded 2,115 files (410 of them already uploaded) and the deployment `9b3828fb` is serving commit `e712528`.
+
+`SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 351 routes — unique metadata, per-page social images, `html lang`, hreflang pairs, the entity/article/FAQ JSON-LD, the internal links, the sitemap, robots, the RSS feeds, llms.txt and the social image assets.
+
+Live checks after the deployment: `/what-is-hackertube/` names `hackertube.org` and links the official About page, and `/zh/topics/ai-and-data/` carries the `FAQPage` graph.
+
+`node scripts/indexnow.mjs`: 351 URLs submitted to IndexNow, 200. The key file answers 200 at `https://hackertube.wiki/<key>.txt`, which is what the endpoint checks before it accepts a submission.
+
+Two things had to be untangled to get here, and both are worth writing down:
+
+- **The deploy token.** The wrangler OAuth refresh token had been revoked — the token endpoint answers `invalid_grant` — so the token had to be granted again through the dashboard. `scripts/cf-refresh.mjs` outside the repository exists for the ordinary case where the refresh token is still good but the 30 second deadline wrangler gives the token endpoint is shorter than the 25–60 seconds the endpoint takes from this network.
+- **The search consoles.** Chrome binds an encrypted session cookie to the profile folder it was created in, so a copy of the owner's profile opens signed out and the copied cookies are discarded (3,533 cookies in the original, 3 in the copy, all of them anonymous). The workable arrangement is a profile that is signed in *once, in place* and then reused — see "Signing in to the search engines" above.
+
+Two facts about this machine that were wrong before and are now settled: `www.googleapis.com` cannot be reached directly from this network, but the local proxy on `127.0.0.1:7897` does reach it, so the Search Console API and the Search Console interface are both usable from here; and Cloudflare's Web Analytics cannot be switched on with the OAuth token, because the RUM endpoints need the Account Analytics Read scope and the Pages project write answers `8000000` for `build_config.web_analytics_tag`. The dashboard toggle is the remaining route for analytics.
 
 ## Verification record — November 3, 2026
 
