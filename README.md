@@ -189,6 +189,8 @@ The sitemap was re-submitted in Google Search Console the same day, because the 
 
 `node scripts/weekly-check.mjs`: 189 sitemap URLs, 179 Chinese URLs, no page problems, `lastmod` 2026-12-14 for the editorial pages and 2026-10-31 for the dataset-backed pages. The run could not reach 11 pages before its deadline because the connection to the site was slow; each of those 11 pages and its social image was then checked by hand and all answered 200 with a valid canonical and hreflang pair. The script now reports a transport error apart from a page problem, so a slow network cannot be read as a broken site.
 
+`node verify-seo.mjs`: PASS against the live domain, all 189 routes, with no network retries — unique titles and descriptions, per-page social images, `twitter:card=summary_large_image`, canonical URLs ending in a slash, `html lang`, the `zh-Hans` plus `x-default` hreflang pair on every page, the JSON-LD entities, internal links resolving to 200, the sitemap with 189 dated URLs, robots, both RSS feeds, llms.txt, every OG asset, the www and HTTP-to-HTTPS redirects and a real 404.
+
 ## Verification record — November 3, 2026
 
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
