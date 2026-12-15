@@ -261,6 +261,10 @@ Live checks after the deployment: `/what-is-hackertube/` names `hackertube.org` 
 
 `node scripts/indexnow.mjs`: 351 URLs submitted to IndexNow, 200. The key file answers 200 at `https://hackertube.wiki/<key>.txt`, which is what the endpoint checks before it accepts a submission.
 
+Two date corrections came out of checking the pages against the sitemap. The overview page in both editions was rewritten on December 16 to name the official address, but it still carried the shared December 14 date, and the English homepage went out on December 15 with the English topic section while still claiming the 14th; the Chinese homepage's structured data claimed October 31, the date the dataset was generated, which is before the page existed. Each of the three now carries the date of its own last edit, and the sitemap follows.
+
+Every link in the two off-site drafts was checked against the live site: all 24 resolve to 200.
+
 Two things had to be untangled to get here, and both are worth writing down:
 
 - **The deploy token.** The wrangler OAuth refresh token had been revoked — the token endpoint answers `invalid_grant` — so the token had to be granted again through the dashboard. `scripts/cf-refresh.mjs` outside the repository exists for the ordinary case where the refresh token is still good but the 30 second deadline wrangler gives the token endpoint is shorter than the 25–60 seconds the endpoint takes from this network.
