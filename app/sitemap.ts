@@ -14,6 +14,7 @@ const twinMap = new Map([
   ['hackertube-claude-code', 'zh/hackertube-claude-code'],
   ['hackertube-vs-youtube', 'zh/hackertube-vs-youtube'],
   ['faq', 'zh/faq'],
+  ['topics', 'zh/topics'],
   ['about', 'zh/about'],
   ['editorial-policy', 'zh/editorial-policy'],
   ['privacy', 'zh/privacy'],
@@ -22,11 +23,22 @@ const twinMap = new Map([
 
 const reverseMap = new Map([...twinMap].map(([english, chinese]) => [chinese, english]));
 
+/**
+ * The topic pages exist in both editions and are translations of each other,
+ * so their pair is declared here as well.
+ */
+const topicTwin = (path: string) => {
+  if (path.startsWith('topics/')) return 'zh/' + path;
+  if (path.startsWith('zh/topics/')) return path.replace('zh/topics/', 'topics/');
+  return null;
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map(route => {
-    const chinesePath = reverseMap.get(route.path);
-    const englishPath = twinMap.get(route.path);
-    if (!chinesePath && !englishPath) {
+    const isChinese = route.path.startsWith('zh/');
+    const twin = isChinese ? reverseMap.get(route.path) : twinMap.get(route.path);
+    const topicPair = topicTwin(route.path);
+    if (!twin && !topicPair) {
       return {
         url: routeUrl(route.path),
         lastModified: route.lastModified,
@@ -34,7 +46,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: route.priority,
       };
     }
-    const isChinese = Boolean(chinesePath);
+    // The topic pages are translations of each other; the other pairs are
+    // listed in twinMap.
+    const englishPath = isChinese ? topicPair ?? twin! : route.path;
+    const chinesePath = isChinese ? route.path : topicPair ?? twin!;
     return {
       url: routeUrl(route.path),
       lastModified: route.lastModified,
@@ -42,8 +57,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route.priority,
       alternates: {
         languages: {
-          en: routeUrl(isChinese ? chinesePath! : route.path),
-          'zh-Hans': routeUrl(isChinese ? route.path : englishPath!),
+          en: routeUrl(englishPath),
+          'zh-Hans': routeUrl(chinesePath),
           'x-default': routeUrl(route.path),
         },
       },

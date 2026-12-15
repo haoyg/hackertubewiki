@@ -5,10 +5,16 @@ import {staticPages} from '../lib/pages.ts';
 import {articles as zhArticles, faq as zhFaq} from '../lib/zh/content.ts';
 import {zhStaticPages} from '../lib/zh/pages.ts';
 import {buildTopicPages, rankingKinds, topicSubtitle, topicTitle} from '../lib/zh/meta.ts';
+import {
+  buildTopicPages as buildEnTopicPages,
+  topicSubtitle as enTopicSubtitle,
+  topicTitle as enTopicTitle,
+} from '../lib/en/meta.ts';
 import {readFileSync} from 'node:fs';
 
 const derived = JSON.parse(readFileSync(new URL('../data/derived.json', import.meta.url), 'utf8'));
 const topicPages = buildTopicPages(derived);
+const enTopicPages = buildEnTopicPages(derived);
 
 const W = 1200;
 const H = 630;
@@ -146,6 +152,13 @@ const targets = [
     title: topicTitle(page),
     subtitle: topicSubtitle(page),
     kicker: page.kind === 'area' ? 'HACKERTUBE 数据主题' : 'HACKERTUBE 主题分类',
+  })),
+  {file: 'public/og/topics.png', title: 'Every HackerTube topic', subtitle: `${derived.stats.areas} areas · ${derived.stats.categories} categories`, kicker: 'HACKERTUBE DATA TOPICS'},
+  ...enTopicPages.map(page => ({
+    file: `public/og/topic-${page.slug}.png`,
+    title: enTopicTitle(page),
+    subtitle: enTopicSubtitle(page),
+    kicker: page.kind === 'area' ? 'HACKERTUBE DATA TOPICS' : 'HACKERTUBE CATEGORY',
   })),
   {file: 'public/og/zh-rankings.png', title: 'HackerTube 数据榜单', subtitle: '推荐强度 · 讨论度 · 频道 · 年份分布', kicker: 'HACKERTUBE 数据榜单'},
   ...rankingKinds.map(kind => ({

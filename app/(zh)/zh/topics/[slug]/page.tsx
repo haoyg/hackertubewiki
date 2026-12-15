@@ -41,7 +41,11 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: `/zh/topics/${slug}/`,
-      languages: {'zh-Hans': `/zh/topics/${slug}/`, 'x-default': `/zh/topics/${slug}/`},
+      languages: {
+        en: `/topics/${slug}/`,
+        'zh-Hans': `/zh/topics/${slug}/`,
+        'x-default': `/zh/topics/${slug}/`,
+      },
     },
     openGraph: {
       type: 'website',
@@ -272,6 +276,9 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
                 ))}
                 <Link href={`/zh/topics/${areaSlug}/`}>
                   查看「{area.nameZh ?? area.name}」领域总览 →
+                </Link>
+                <Link href={`/topics/${slug}/`} lang="en">
+                  English page →
                 </Link>
               </div>
             </section>

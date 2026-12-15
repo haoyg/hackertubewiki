@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description,
   alternates: {
     canonical: '/zh/topics/',
-    languages: {'zh-Hans': '/zh/topics/', 'x-default': '/zh/topics/'},
+    languages: {en: '/topics/', 'zh-Hans': '/zh/topics/', 'x-default': '/zh/topics/'},
   },
   openGraph: {
     type: 'website',

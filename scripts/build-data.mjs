@@ -117,7 +117,7 @@ const sorted = [...evergreen].sort((a, b) => {
 const categoryRows = [...categoryById.values()].map((category) => {
   const members = sorted.filter((v) => (v.categories ?? []).some((c) => c.id === category.id));
   const recommended = members.filter(isRecommended);
-  const list = (recommended.length ? recommended : members).slice(0, 24);
+  const list = (recommended.length ? recommended : members).slice(0, 60);
   // Per-category facts, so every page can carry its own observations instead
   // of a sentence that only repeats the name.
   const channelCounts = new Map();
@@ -158,7 +158,7 @@ const areaRows = taxonomy.areas.map((area) => {
     categories: categoryIds,
     videoCount: members.length,
     recommendedCount: members.filter(isRecommended).length,
-    topVideos: members.slice(0, 24).map(record),
+    topVideos: members.slice(0, 40).map(record),
     years: yearHistogram(members),
   };
 });

@@ -34,6 +34,9 @@ public stats endpoint on 2026-12-14; the published dataset was generated 2026-10
 - [HackerTube vs YouTube](https://hackertube.wiki/hackertube-vs-youtube/) — discovery layer
   versus publishing platform, and when each is the better first step
 - [HackerTube FAQ](https://hackertube.wiki/faq/) — short sourced answers to common questions
+- [Every HackerTube topic](https://hackertube.wiki/topics/) — the official taxonomy in
+  English: 16 areas and 150 categories, each with its own page, the ranked videos and
+  the original Hacker News recommendation quotes
 - [About](https://hackertube.wiki/about/) · [Editorial policy](https://hackertube.wiki/editorial-policy/) ·
   [Privacy](https://hackertube.wiki/privacy/) · [Contact](https://hackertube.wiki/contact/)
 
@@ -44,7 +47,7 @@ topic pages and leaderboards generated from the official ODC-By dataset, so ever
 number on those pages is traceable to the published rows.
 
 - [中文首页](https://hackertube.wiki/zh/) — HackerTube 是什么，中文指南与数据榜单
-- [主题目录](https://hackertube.wiki/zh/topics/) — 16 个领域、150 个主题分类，其中 145 个有独立页面
+- [主题目录](https://hackertube.wiki/zh/topics/) — 16 个领域、150 个主题分类，其中 145 个有独立页面；每个主题页都有中文描述、推荐语录与「编辑观察」
 - [数据榜单](https://hackertube.wiki/zh/rankings/) — 推荐强度、讨论度、高产频道、年份分布
 - [开放数据集](https://hackertube.wiki/zh/dataset/) — 文件结构、字段说明与语义搜索用法
 - [常见问题](https://hackertube.wiki/zh/faq/) — 中文问答，含中文界面、字幕与访问相关的诚实回答

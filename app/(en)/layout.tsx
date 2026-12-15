@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   robots: {index: true, follow: true},
 };
 
-const nav = [['Overview', '/what-is-hackertube'], ['Guides', '/how-to-use-hackertube'], ['Claude Code', '/hackertube-claude-code'], ['FAQ', '/faq']];
+const nav = [['Overview', '/what-is-hackertube'], ['Guides', '/how-to-use-hackertube'], ['Topics', '/topics'], ['Claude Code', '/hackertube-claude-code'], ['FAQ', '/faq']];
 const siteLinks = [['About this wiki', '/about'], ['Editorial policy', '/editorial-policy'], ['Privacy', '/privacy'], ['Contact', '/contact']];
 
 const entity = {

@@ -50,8 +50,12 @@ export function ogImage(slug: string) {
  * - BING_SITE_VERIFICATION: the msvalidate.01 token from Bing Webmaster Tools.
  * - BAIDU_SITE_VERIFICATION: the baidu-site-verification token from 百度搜索资源平台.
  * - CF_WEB_ANALYTICS_TOKEN: the beacon token for Cloudflare Web Analytics.
+ * - CF_WEB_ANALYTICS_DASHBOARD: set to 1 when the beacon is injected by the
+ *   Cloudflare dashboard instead of by this build. The privacy pages describe
+ *   the measurement either way, but only the token puts a script in the page.
  */
 export const bingVerification = process.env.BING_SITE_VERIFICATION ?? '';
 export const baiduVerification = process.env.BAIDU_SITE_VERIFICATION ?? '';
 export const cfAnalyticsToken = process.env.CF_WEB_ANALYTICS_TOKEN ?? '';
-export const analyticsEnabled = cfAnalyticsToken !== '';
+export const cfAnalyticsViaDashboard = process.env.CF_WEB_ANALYTICS_DASHBOARD === '1';
+export const analyticsEnabled = cfAnalyticsToken !== '' || cfAnalyticsViaDashboard;

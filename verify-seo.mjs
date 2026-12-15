@@ -105,6 +105,9 @@ const sample = [
   '/zh/rankings/most-recommended/',
   '/zh/dataset/',
   '/zh/about/',
+  '/topics/',
+  '/topics/ai-and-data/',
+  '/topics/quantum-computing/',
 ];
 
 const checked = new Set();

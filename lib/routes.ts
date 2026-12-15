@@ -3,6 +3,7 @@ import {staticPages} from './pages';
 import {articles as zhArticles, faq as zhFaq, zhUpdated} from './zh/content';
 import {zhStaticPages} from './zh/pages';
 import {derived, topicPages} from './zh/topics';
+import {topicPages as enTopicPages} from './en/topics';
 
 export type Route = {
   path: string;
@@ -25,6 +26,18 @@ const englishRoutes: Route[] = [
     changeFrequency: 'monthly' as const,
   })),
   {path: 'faq', lastModified: faq.updated, priority: 0.8, changeFrequency: 'monthly'},
+  {path: 'topics', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
+  ...enTopicPages.map(page => {
+    // The bigger the category, the more of the archive it carries; the smaller
+    // ones sit lower in the sitemap.
+    const size = page.kind === 'area' ? page.area.videoCount : page.category!.videoCount;
+    return {
+      path: `topics/${page.slug}`,
+      lastModified: derived.generated,
+      priority: page.kind === 'area' ? 0.65 : size >= 100 ? 0.6 : size >= 30 ? 0.55 : 0.5,
+      changeFrequency: 'monthly' as const,
+    };
+  }),
   ...Object.entries(staticPages).map(([slug, page]) => ({
     path: slug,
     lastModified: page.updated,

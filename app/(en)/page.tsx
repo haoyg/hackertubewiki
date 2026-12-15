@@ -3,6 +3,9 @@ import Link from 'next/link';
 import {ArrowRight, ArrowUpRight, Compass, MessageSquare, Code2} from 'lucide-react';
 import {faqs, officialStats, updated} from '../../lib/content';
 import {siteUrl, siteName} from '../../lib/site';
+import {derived, publishedCategories} from '../../lib/en/topics';
+
+const topTopics = publishedCategories.slice(0, 12);
 
 export const metadata: Metadata = {
   title: 'What Is HackerTube? How to Use It and How It Differs from YouTube',
@@ -148,6 +151,31 @@ export default function Home() {
             <p><span>02</span> Validate the underlying data</p>
             <p><span>03</span> Test the whole experience</p>
             <small>Independent analysis · not a reconstruction of source code</small>
+          </div>
+        </section>
+        <section className="section">
+          <div className="sectionTop">
+            <h2>Browse by topic</h2>
+            <Link className="textLink" href="/topics/">
+              All {derived.stats.areas} areas and {derived.stats.categories} categories →
+            </Link>
+          </div>
+          <p style={{maxWidth: '760px'}}>
+            The topic pages are not a tag cloud. Each one is a full list with the original Hacker News
+            recommendation quotes, and every number on it can be traced back to the official dataset.
+          </p>
+          <div className="cards">
+            {topTopics.map(topic => (
+              <div className="card" key={topic.id}>
+                <h3>
+                  <Link href={`/topics/${topic.slug}/`}>{topic.name}</Link>
+                </h3>
+                <p>
+                  {topic.videoCount} videos collected, {topic.recommendedCount} of them recommended on
+                  Hacker News. Part of the “{topic.areaName}” area.
+                </p>
+              </div>
+            ))}
           </div>
         </section>
         <section className="section">
