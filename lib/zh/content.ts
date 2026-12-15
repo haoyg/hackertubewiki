@@ -38,8 +38,8 @@ export const articles: Record<string, Article> = {
   'what-is-hackertube': {
     title: 'HackerTube 是什么：一个由社区推荐驱动的视频站',
     description:
-      'HackerTube 是一个由 Hacker News 评论推荐驱动的视频发现站点：收录 6,454 个视频、39,834 条带标注的评论，覆盖 2007–2026 年，并按 16 个领域的 150 个主题分类整理。',
-    answer: `HackerTube 是一个视频发现站点，收录的是 Hacker News 评论者反复推荐的 YouTube 视频。截至 ${stats.readOn}，它已索引 ${stats.videos} 个视频和 ${stats.comments} 条带标注的 Hacker News 评论，覆盖 ${stats.firstYear}–${stats.lastYear} 年，并归入 ${stats.areas} 个领域下的 ${stats.categories} 个主题分类。每个视频页面都会显示原始讨论。`,
+      'HackerTube 官网为 hackertube.org：由 Hacker News 评论推荐驱动的视频发现站点，收录 6,454 个视频、39,834 条带标注的评论，覆盖 2007–2026 年，按 16 个领域的 150 个主题分类整理。',
+    answer: `HackerTube 的官方地址是 https://hackertube.org/，它是一个视频发现站点，收录的是 Hacker News 评论者反复推荐的 YouTube 视频。截至 ${stats.readOn}，它已索引 ${stats.videos} 个视频和 ${stats.comments} 条带标注的 Hacker News 评论，覆盖 ${stats.firstYear}–${stats.lastYear} 年，并归入 ${stats.areas} 个领域下的 ${stats.categories} 个主题分类。每个视频页面都会显示原始讨论。你现在读到的 hackertube.wiki 是这份独立指南，不是官方网站。`,
     facts: [
       {label: '收录视频', value: stats.videos},
       {label: '读取的 HN 评论', value: stats.comments},

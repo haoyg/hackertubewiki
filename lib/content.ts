@@ -40,8 +40,8 @@ export type Article = {
 export const articles: Record<string, Article> = {
  'what-is-hackertube': {
   title:'What Is HackerTube?',
-  description:'HackerTube is a video discovery site built from Hacker News recommendations: 6,454 videos, 39,834 labeled comments and 150 topics, plus how to use it.',
-  answer:`HackerTube is a video discovery site that collects the YouTube videos Hacker News commenters keep recommending. On ${officialStats.readOn} it indexed ${officialStats.videos.toLocaleString('en-US')} videos and ${officialStats.comments.toLocaleString('en-US')} labeled Hacker News comments from ${officialStats.firstYear}–${officialStats.lastYear}, grouped into ${officialStats.categories} topics across ${officialStats.areas} areas. Every video page shows the original discussions.`,
+  description:'HackerTube (hackertube.org) is a video discovery site built from Hacker News recommendations: 6,454 videos, 39,834 labeled comments and 150 topics, plus how to use it.',
+  answer:`HackerTube lives at https://hackertube.org/ and is a video discovery site that collects the YouTube videos Hacker News commenters keep recommending. On ${officialStats.readOn} it indexed ${officialStats.videos.toLocaleString('en-US')} videos and ${officialStats.comments.toLocaleString('en-US')} labeled Hacker News comments from ${officialStats.firstYear}–${officialStats.lastYear}, grouped into ${officialStats.categories} topics across ${officialStats.areas} areas. Every video page shows the original discussions. This wiki is an independent, unofficial guide to that project, not the project itself.`,
   facts:[
    {label:'Videos',value:officialStats.videos.toLocaleString('en-US')},
    {label:'HN comments read',value:officialStats.comments.toLocaleString('en-US')},

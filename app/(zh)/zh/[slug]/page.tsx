@@ -153,6 +153,13 @@ export default async function ZhArticle({params}: {params: Promise<{slug: string
             <p className="answerLabel">一句话回答</p>
             <p>{page.answer}</p>
           </div>
+          {slug === 'what-is-hackertube' && (
+            <p className="fine">
+              官方项目地址是 <a href="https://hackertube.org/">https://hackertube.org/</a>
+              ，官方说明页在 <a href="https://hackertube.org/about">hackertube.org/about</a>。
+              本站是这份独立指南，不是官方网站。
+            </p>
+          )}
           {page.facts.length > 0 && (
             <dl className="factGrid">
               {page.facts.map(f => (

@@ -129,6 +129,13 @@ export default async function Article({params}: {params: Promise<{slug: string}>
             <p className="answerLabel">THE SHORT ANSWER</p>
             <p>{page.answer}</p>
           </div>
+          {slug === 'what-is-hackertube' && (
+            <p className="fine">
+              The project itself is at <a href="https://hackertube.org/">hackertube.org</a>, with the{' '}
+              <a href="https://hackertube.org/about">official About page</a> behind it. HackerTube Wiki is an
+              independent, unofficial guide to that project.
+            </p>
+          )}
           {page.facts.length > 0 && (
             <dl className="factGrid">
               {page.facts.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
