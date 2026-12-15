@@ -7,6 +7,8 @@ import {
   derived,
   topicBySlug,
   topicDescription,
+  topicFaqs,
+  topicFacts,
   topicPages,
   topicTitle,
 } from '../../../../lib/en/topics';
@@ -75,11 +77,13 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
   const area = page.area;
   const category = page.category;
   const name = isArea ? area.name : category!.name;
-  const videos = isArea ? area.topVideos : category!.videos;
-  const count = isArea ? area.videoCount : category!.videoCount;
-  const recommended = isArea ? area.recommendedCount : category!.recommendedCount;
+  const facts = topicFacts(page);
+  const videos = facts.videos;
+  const count = facts.count;
+  const recommended = facts.recommended;
   const url = `${siteUrl}/topics/${slug}/`;
   const areaSlug = area.slug;
+  const faqs = topicFaqs(page, facts);
 
   const siblings = isArea ? areaTopics(area.id) : areaTopics(area.id).filter(c => c.id !== category!.id);
 
@@ -87,22 +91,10 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
     ? `HackerTube splits its videos into ${derived.stats.areas} areas and ${derived.stats.categories} categories. "${name}" is one of the areas, with ${count} videos collected and ${recommended} of them recommended on Hacker News. The list below is ordered by recommendation strength.`
     : `"${name}" is a category in the "${area.name}" area of HackerTube. It holds ${count} videos, and ${recommended} of them were recommended by at least one Hacker News user. The list below is ordered by recommendation strength (score).`;
 
-  const years = isArea
-    ? area.years
-    : [...new Set(videos.map(v => v.year).filter(Boolean))].sort((a, b) => a! - b!).map(year => ({
-        year: year!,
-        count: videos.filter(v => v.year === year).length,
-      }));
+  const years = facts.years;
 
   // Facts about this page's own subject, taken from its own rows.
-  const peak = isArea
-    ? area.years.reduce<{year: number; count: number} | null>(
-        (best, row) => (best === null || row.count > best.count ? row : best),
-        null,
-      )
-    : category!.peakYear;
-  const topChannel = isArea ? null : category!.topChannels?.[0] ?? null;
-  const top = isArea ? null : category!.videos?.[0] ?? null;
+  const {peak, topChannel, top} = facts;
 
   const json = {
     '@context': 'https://schema.org',
@@ -114,6 +106,17 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
           {'@type': 'ListItem', position: 2, name: 'Topics', item: `${siteUrl}/topics/`},
           {'@type': 'ListItem', position: 3, name, item: url},
         ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': url + '#faq',
+        inLanguage: 'en',
+        isPartOf: {'@id': `${siteUrl}/#website`},
+        mainEntity: faqs.map(item => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {'@type': 'Answer', text: item.answer},
+        })),
       },
       {
         '@type': 'CollectionPage',
@@ -173,6 +176,7 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
           <a href="#observe">Editorial note</a>
           <a href="#list">The videos</a>
           <a href="#quotes">Recommendation quotes</a>
+          <a href="#faq">Questions</a>
           <a href="#siblings">Related topics</a>
           <a href="#years">Years</a>
           <a href="#sources">Data sources</a>
@@ -311,6 +315,16 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
                 </tbody>
               </table>
             </div>
+          </section>
+
+          <section id="faq">
+            <h2>Questions about this topic</h2>
+            {faqs.map(item => (
+              <details className="faq" key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
           </section>
 
           <section id="sources" className="editorNote">

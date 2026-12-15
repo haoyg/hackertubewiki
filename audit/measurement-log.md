@@ -70,14 +70,17 @@ from here. They are listed in the order they should be done.
 - ~~Re-submit the sitemap in Google Search Console.~~ Done on December 15,
   2026, after the sitemap grew from 84 to 189 URLs. IndexNow does not cover
   Google, so this submission is what puts the 105 new topic pages in front of
-  the crawler.
+  the crawler. The English edition took the sitemap to 351 URLs the same day,
+  so it needs one more submission.
 - Verify the site in Bing Webmaster Tools and 百度搜索资源平台, then put the
   verification codes into the build (`BING_SITE_VERIFICATION`,
   `BAIDU_SITE_VERIFICATION`) and redeploy. Baidu push only works after the
   verification, and the push token comes from the same dashboard.
-- Publish the drafts in `audit/offsite-distribution-2026-12-14.md`. They are
-  written for a real byline and a working contact address, neither of which
-  exists on the site yet.
+- Publish the drafts in `audit/offsite-distribution-2026-12-14.md` (Chinese
+  platforms) and `audit/offsite-distribution-2026-12-15-en.md` (English
+  platforms: Lobsters, Reddit, Dev.to, Hacker News, X). They are written for a
+  real byline and a working contact address, neither of which exists on the
+  site yet.
 - Add an author byline and a contact address. Every page claims to be
   editorial work, and a site with no named author is weaker on both search and
   trust than one that names its author.

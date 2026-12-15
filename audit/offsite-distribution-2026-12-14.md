@@ -7,10 +7,18 @@ site owner's accounts, and each platform has its own rules about self-promotion,
 external links and repeated cross-posting — read the draft's notes before
 submitting it.
 
+> Update, December 15, 2026: the English edition went live the same day
+> (`https://hackertube.wiki/topics/` and 161 English topic pages). The drafts
+> below still stand for the Chinese platforms, but the "Hacker News — Show HN"
+> draft at the end of this file has been superseded by the English round in
+> `offsite-distribution-2026-12-15-en.md`, which also covers Lobsters, Reddit
+> and Dev.to. Post the English round to the English platforms.
+
 ## Rules that apply everywhere
 
-1. Post the Chinese edition. The English pages are the hreflang twin, not the
-   headline link.
+1. Post the Chinese edition on Chinese platforms. The English pages are the
+   hreflang twin, and the link should point at the edition in the language of
+   the post.
 2. Disclose the relationship in the first two sentences: this is an independent,
    unofficial wiki, not affiliated with Karpathy, HackerTube, YouTube or
    Hacker News.
@@ -286,7 +294,11 @@ ones I keep up to date.
 
 Notes: Do not submit the same project twice. If it is not front-page material,
 it is fine — the backlinks and the archive link are the point. Post it at a
-quiet time; the topic pages do the work later.
+quiet time; the topic pages do the work later. Superseded on December 15, 2026:
+use the English Show HN draft in `offsite-distribution-2026-12-15-en.md`, which
+describes the English edition at its current size (161 topic pages per
+language, 351 routes in total) instead of the 56 topic pages this draft still
+mentions.
 
 ## Reddit and X
 
@@ -313,5 +325,5 @@ string, so keep the platform, not only the URL.
   public GitHub repository. Inventing a name or a mailbox is not an option.
 - A working contact address. `/zh/contact/` and `/contact/` need a mailbox that
   receives mail.
-- A Search Console re-submission. The sitemap now lists 84 URLs instead of 6;
-  the December 14 submission was for the old sitemap.
+- A Search Console re-submission. The sitemap now lists 351 URLs instead of 6;
+  the December 15 submission covered 189, before the English edition.

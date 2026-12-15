@@ -10,11 +10,20 @@ import {
   datasetDate,
   publishedCategories as publishedCategoriesOf,
   areaTopics as areaTopicsOf,
+  topicFacts as topicFactsOf,
 } from '../topic-core.ts';
-import type {AreaRow, CategoryRow, Derived, TopicPage, Video} from '../topic-core.ts';
+import type {
+  AreaRow,
+  CategoryRow,
+  Derived,
+  TopicFacts,
+  TopicPage,
+  Video,
+} from '../topic-core.ts';
 
 export {datasetDate};
-export type {AreaRow, CategoryRow, Derived, TopicPage, Video};
+export type {AreaRow, CategoryRow, Derived, TopicFacts, TopicPage, Video};
+export const topicFacts = topicFactsOf;
 
 export const publishedCategories = publishedCategoriesOf;
 export const areaTopics = areaTopicsOf;
@@ -68,6 +77,48 @@ export const topicSubtitle = (page: TopicPage): string => {
   return isArea
     ? `${name}领域 · ${count} 个视频 · ${recommended} 个被 Hacker News 推荐`
     : `${name} · ${count} 个视频 · ${recommended} 个被 Hacker News 推荐`;
+};
+
+export type Faq = {question: string; answer: string};
+
+/**
+ * The questions the page answers about its own subject, written in the shape
+ * people actually ask them ("有多少个", "最好的一个是哪个"). Every answer is
+ * built from the page's own rows, so it cannot contradict the tables above.
+ */
+export const topicFaqs = (page: TopicPage, facts: TopicFacts): Faq[] => {
+  const isArea = page.kind === 'area';
+  const name = isArea
+    ? page.area.nameZh ?? page.area.name
+    : page.category!.nameZh ?? page.category!.name;
+  const share = Math.round((facts.recommended / Math.max(facts.count, 1)) * 100);
+  const items: Faq[] = [
+    {
+      question: `HackerTube 的「${name}」${isArea ? '领域' : '分类'}有多少个视频？`,
+      answer: `共收录 ${facts.count} 个视频，其中 ${facts.recommended} 个至少被一位 Hacker News 用户明确推荐过，占 ${share}%。本页列出其中 ${facts.listed} 个，排序依据是推荐强度（score）。`,
+    },
+  ];
+  if (facts.top) {
+    items.push({
+      question: `「${name}」里推荐强度最高的视频是哪一个？`,
+      answer: `《${facts.top.title}》（${facts.top.channel}），score ${facts.top.score}：被推荐了 ${facts.top.recMonths} 个月，HN 标注讨论 ${facts.top.mentions} 条。score 的算法是「被推荐的月份数 + 0.5 × 出现过强推荐的月份数」。`,
+    });
+  } else if (facts.videos.length) {
+    const best = facts.videos[0];
+    items.push({
+      question: `「${name}」领域里推荐强度最高的视频是哪一个？`,
+      answer: `《${best.title}》（${best.channel}），score ${best.score}：被推荐了 ${best.recMonths} 个月，HN 标注讨论 ${best.mentions} 条。本页按推荐强度列出该领域得分最高的 ${facts.listed} 个视频。`,
+    });
+  }
+  items.push({
+    question: `「${name}」的视频最早从哪一年开始出现在 Hacker News 上？`,
+    answer: `最早 ${facts.firstYear ?? '—'} 年，最晚 ${facts.lastYear ?? '—'} 年；被推荐的高峰在 ${facts.peak?.year ?? '—'} 年，那一年有 ${facts.peak?.count ?? 0} 个视频。`,
+  });
+  items.push({
+    question: '这些数字是怎么统计出来的？可以自己核对吗？',
+    answer: `全部来自 HackerTube 官方开放数据集（ODC-By 1.0，生成于 ${datasetDate}）。口径写在页面末尾：按标题去重、剔除 shelf_life 为 news 的时效性内容、只统计至少被推荐过一次的视频，因此每个数字都能在公开的原始行里找到。`,
+  });
+  return items;
 };
 
 export type RankingKind = {

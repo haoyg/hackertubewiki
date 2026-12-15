@@ -7,6 +7,8 @@ import {
   publishedCategories as publishedCategoriesOf,
   topicDescription as topicDescriptionOf,
   topicTitle as topicTitleOf,
+  topicFaqs as topicFaqsOf,
+  topicFacts as topicFactsOf,
 } from './meta';
 import type {AreaRow, CategoryRow, Derived, TopicPage, Video} from './meta';
 
@@ -41,4 +43,6 @@ export const topicDescription = (page: TopicPage, areaCategoryNames: string[] = 
   topicDescriptionOf(page, areaCategoryNames);
 
 export {contentTypeLabel, levelLabel};
+export const topicFacts = topicFactsOf;
+export const topicFaqs = topicFaqsOf;
 export type {AreaRow, CategoryRow, Derived, TopicPage, Video};

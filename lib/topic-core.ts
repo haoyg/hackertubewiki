@@ -113,3 +113,69 @@ export const buildTopicPages = (derived: Derived): TopicPage[] => [
     category,
   })),
 ];
+
+export type TopicFacts = {
+  /** Videos in the whole area or category. */
+  count: number;
+  /** How many of them were recommended on Hacker News. */
+  recommended: number;
+  /** How many videos the page actually lists. */
+  listed: number;
+  /** The videos the page lists. */
+  videos: Video[];
+  /** Year of first recommendation, with the number of videos. */
+  peak: {year: number; count: number} | null;
+  /** The highest-scoring video on the page. */
+  top: Video | null;
+  /** The channel with the most videos in the category. */
+  topChannel: {channel: string; count: number} | null;
+  /** Year distribution of the listed videos. */
+  years: {year: number; count: number}[];
+  firstYear: number | null;
+  lastYear: number | null;
+};
+
+/**
+ * The facts a topic page states about its own subject, taken from its own rows.
+ *
+ * Both editions read the same numbers through this function, so the Chinese
+ * page, the English page and the FAQ entries on them cannot drift apart.
+ */
+export const topicFacts = (page: TopicPage): TopicFacts => {
+  const isArea = page.kind === 'area';
+  const area = page.area;
+  const category = page.category;
+
+  const videos = isArea ? area.topVideos : category!.videos;
+  const count = isArea ? area.videoCount : category!.videoCount;
+  const recommended = isArea ? area.recommendedCount : category!.recommendedCount;
+
+  const years = isArea
+    ? area.years
+    : [...new Set(videos.map(v => v.year).filter(Boolean))]
+        .sort((a, b) => a! - b!)
+        .map(year => ({
+          year: year!,
+          count: videos.filter(v => v.year === year).length,
+        }));
+
+  const peak = isArea
+    ? years.reduce<{year: number; count: number} | null>(
+        (best, row) => (best === null || row.count > best.count ? row : best),
+        null,
+      )
+    : category!.peakYear;
+
+  return {
+    count,
+    recommended,
+    listed: videos.length,
+    videos,
+    peak,
+    top: isArea ? null : category!.videos?.[0] ?? null,
+    topChannel: isArea ? null : category!.topChannels?.[0] ?? null,
+    years,
+    firstYear: years.length ? years[0].year : null,
+    lastYear: years.length ? years[years.length - 1].year : null,
+  };
+};

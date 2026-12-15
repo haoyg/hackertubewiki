@@ -7,6 +7,8 @@ import {
   derived,
   topicBySlug,
   topicDescription,
+  topicFaqs,
+  topicFacts,
   topicPages,
   topicTitle,
 } from '../../../../../lib/zh/topics';
@@ -74,11 +76,13 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
   const area = page.area;
   const category = page.category;
   const name = isArea ? area.nameZh ?? area.name : category!.nameZh ?? category!.name;
-  const videos = isArea ? area.topVideos : category!.videos;
-  const count = isArea ? area.videoCount : category!.videoCount;
-  const recommended = isArea ? area.recommendedCount : category!.recommendedCount;
+  const facts = topicFacts(page);
+  const videos = facts.videos;
+  const count = facts.count;
+  const recommended = facts.recommended;
   const url = `${siteUrl}/zh/topics/${slug}/`;
   const areaSlug = area.slug;
+  const faqs = topicFaqs(page, facts);
 
   const siblings = isArea ? areaTopics(area.id) : areaTopics(area.id).filter(c => c.id !== category!.id);
 
@@ -86,22 +90,10 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
     ? `HackerTube 把视频分成 16 个领域、150 个主题。「${name}」是其中之一，收录 ${count} 个视频，其中 ${recommended} 个被 Hacker News 用户明确推荐过。下面按推荐强度排序列出该领域的代表视频。`
     : `「${name}」属于 HackerTube 的「${area.nameZh ?? area.name}」领域，共收录 ${count} 个视频，其中 ${recommended} 个至少被一位 Hacker News 用户推荐过。下面按推荐强度（score）排序。`;
 
-  const years = isArea
-    ? area.years
-    : [...new Set(videos.map(v => v.year).filter(Boolean))].sort((a, b) => a! - b!).map(year => ({
-        year: year!,
-        count: videos.filter(v => v.year === year).length,
-      }));
+  const years = facts.years;
 
   // Facts about this page's own subject, taken from its own rows.
-  const peak = isArea
-    ? area.years.reduce<{year: number; count: number} | null>(
-        (best, row) => (best === null || row.count > best.count ? row : best),
-        null,
-      )
-    : category!.peakYear;
-  const topChannel = isArea ? null : category!.topChannels?.[0] ?? null;
-  const top = isArea ? null : category!.videos?.[0] ?? null;
+  const {peak, topChannel, top} = facts;
 
   const json = {
     '@context': 'https://schema.org',
@@ -113,6 +105,17 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
           {'@type': 'ListItem', position: 2, name: '主题', item: `${siteUrl}/zh/topics/`},
           {'@type': 'ListItem', position: 3, name, item: url},
         ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': url + '#faq',
+        inLanguage: 'zh-CN',
+        isPartOf: {'@id': `${siteUrl}/#website`},
+        mainEntity: faqs.map(item => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {'@type': 'Answer', text: item.answer},
+        })),
       },
       {
         '@type': 'CollectionPage',
@@ -178,6 +181,7 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
           <a href="#observe">编辑观察</a>
           <a href="#list">视频清单</a>
           <a href="#quotes">推荐语录</a>
+          <a href="#faq">常见问题</a>
           {!isArea && <a href="#siblings">同领域主题</a>}
           <a href="#years">年份分布</a>
           <a href="#sources">数据来源</a>
@@ -320,6 +324,16 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
                 </tbody>
               </table>
             </div>
+          </section>
+
+          <section id="faq">
+            <h2>常见问题</h2>
+            {faqs.map(item => (
+              <details className="faq" key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
           </section>
 
           <section id="sources" className="editorNote">

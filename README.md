@@ -98,7 +98,7 @@ Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexin
 
 The site covers the branded and adjacent queries around HackerTube, the open dataset and the Claude Code build. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised. Google retired FAQ rich results for most sites in August 2023, so the FAQ structured data is kept for machine extraction rather than for rich snippets.
 
-The first round of off-site posts is drafted in `audit/offsite-distribution-2026-12-14.md`. Nothing there has been published; posting needs the site owner's accounts.
+The first round of off-site posts is drafted in `audit/offsite-distribution-2026-12-14.md` for the Chinese platforms, and `audit/offsite-distribution-2026-12-15-en.md` for the English ones (Lobsters, Reddit, Dev.to, Hacker News, X) — the English edition went live on December 15, 2026, so the English platforms get a link to the English pages. Nothing there has been published; posting needs the site owner's accounts.
 
 ### IndexNow
 
