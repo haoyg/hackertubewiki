@@ -130,14 +130,26 @@ Everything in this group is off unless the build sets the matching variable, so 
 | `BING_SITE_VERIFICATION` | Adds `<meta name="msvalidate.01">` to every page, for Bing Webmaster Tools. |
 | `BAIDU_SITE_VERIFICATION` | Adds `<meta name="baidu-site-verification">` to every page, for 百度搜索资源平台. |
 | `CF_WEB_ANALYTICS_TOKEN` | Adds the Cloudflare Web Analytics beacon. The privacy pages read the same flag and describe it, so the disclosure and the script cannot disagree. |
+| `CF_WEB_ANALYTICS_DASHBOARD` | Set to `1` when Cloudflare injects the beacon itself (Web Analytics enabled for the Pages project). The privacy pages then describe the same measurement without the site shipping a script. |
 
-Because the export is static, the variables have to be present at build time. Cloudflare can also inject the analytics beacon itself when Web Analytics is enabled for the Pages project; use that or the token, never both, or every request is counted twice. If the dashboard toggle is used instead of the token, the privacy page needs the same paragraph added by hand.
+Because the export is static, the variables have to be present at build time. Cloudflare can also inject the analytics beacon itself when Web Analytics is enabled for the Pages project; use that or the token, never both, or every request is counted twice.
+
+To turn it on without touching the build: in the Cloudflare dashboard open **Workers & Pages → hackertube-wiki → Metrics → Web Analytics**, switch it on, and rebuild with `CF_WEB_ANALYTICS_DASHBOARD=1`. The wrangler OAuth token in this environment has no RUM scope, so the API route (`POST /accounts/{account_id}/rum/v2/sites`) answers `10001 Unable to authenticate request`; an account-scoped API token can do it instead:
+
+```
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/rum/v2/sites" \
+  -H "Authorization: Bearer $CF_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data '{"name":"hackertube.wiki","domain":["hackertube.wiki"]}'
+```
+
+The token needs the Account Analytics Read permission. The site name it returns is the beacon token for `CF_WEB_ANALYTICS_TOKEN`.
 
 ### Weekly check
 
 `node scripts/weekly-check.mjs` reads the live sitemap and checks every URL for the failures that are silent by nature: a page that stopped returning 200, a missing canonical, a lost hreflang pair, a social image that 404s, a stale `lastmod`. It prints one row for the table in `audit/measurement-log.md`. Run it once a week, on the same weekday.
 
-Every request carries a 20 second deadline and is retried up to five times, and the run uses four parallel workers. Without the deadline a single stalled connection hangs the whole check, and without the cap the site sees a burst that it answers slowly.
+Every request carries a 60 second deadline and is retried up to three times, and the run uses four parallel workers. Without the deadline a single stalled connection hangs the whole check, and without the cap the site sees a burst that it answers slowly. The deadline is long because the link from this machine to Cloudflare's edge has been answering legitimate requests in 15–60 seconds; a shorter one counts transport timeouts as broken pages, which is what the run used to do.
 
 The measurement log keeps the script-checked site health and the hand-copied search numbers in two separate tables, because they come from two different systems and only one of them can be checked by a script.
 
