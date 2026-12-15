@@ -15,6 +15,7 @@ image still resolves. It prints one row in this format.
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-14 | 84 | 74 | 84 | 84 | 2026-12-14, 2026-10-31 | baseline after the Chinese edition went live; the dataset-backed pages carry the dataset date |
 | 2026-12-15 | 189 | 179 | 189 | 189 | 2026-12-14, 2026-10-31 | after the topical expansion. The run could not reach 11 pages before its deadline — transport timeouts on a slow connection, not page problems — so those 11 pages and their social images were re-checked one by one and all answered 200 |
+| 2026-12-15 (later) | 351 | 179 | 351 | 351 | 2026-12-14, 2026-10-31 | after the English topic section and the per-topic Q&A. The run reached 325 of 351 routes before its deadline; the other 26 were transport timeouts on the same slow connection, not page problems, so all 26 — pages and social images — were re-checked one by one and every one answered 200 |
 
 ## Search performance — filled in by hand
 

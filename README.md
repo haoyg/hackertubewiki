@@ -221,6 +221,10 @@ The English off-site round (Lobsters, Reddit, Dev.to, Hacker News, X) is drafted
 
 Deployed to Cloudflare Pages (2,114 files uploaded), `node scripts/indexnow.mjs`: 351 URLs submitted, 200. The live English topic page answers 200 and carries the `FAQPage` graph.
 
+`node scripts/weekly-check.mjs` against the live site: 351 routes, 325 reached before the deadline and 26 transport timeouts on the same slow connection; all 26 were re-checked one by one and every one answered 200. No content failures.
+
+The five categories with fewer than ten videos were listed on the topic index as "still appearing on the page of their area", which was not true — the area pages only listed the categories that have a page of their own. They now list all of them, the thin ones as text with their video counts.
+
 ## Verification record — November 3, 2026
 
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
