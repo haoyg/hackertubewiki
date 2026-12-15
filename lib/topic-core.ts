@@ -104,6 +104,16 @@ export const publishedCategories = (derived: Derived) =>
 export const areaTopics = (derived: Derived, areaId: string) =>
   publishedCategories(derived).filter(c => c.areaId === areaId);
 
+/**
+ * Every category of an area, including the ones too thin for a page of their
+ * own. The area pages list the thin ones as text, so the taxonomy is complete
+ * on the page and the claim on the topic index stays true.
+ */
+export const areaCategories = (derived: Derived, areaId: string) =>
+  derived.categories
+    .filter(c => c.areaId === areaId)
+    .sort((a, b) => b.videoCount - a.videoCount || a.name.localeCompare(b.name));
+
 export const buildTopicPages = (derived: Derived): TopicPage[] => [
   ...derived.areas.map(area => ({slug: area.slug, kind: 'area' as const, area})),
   ...publishedCategories(derived).map(category => ({

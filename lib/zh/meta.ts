@@ -9,6 +9,7 @@ import {
   buildTopicPages as buildTopicPagesOf,
   datasetDate,
   publishedCategories as publishedCategoriesOf,
+  areaCategories as areaCategoriesOf,
   areaTopics as areaTopicsOf,
   topicFacts as topicFactsOf,
 } from '../topic-core.ts';
@@ -27,6 +28,7 @@ export const topicFacts = topicFactsOf;
 
 export const publishedCategories = publishedCategoriesOf;
 export const areaTopics = areaTopicsOf;
+export const areaCategories = areaCategoriesOf;
 export const buildTopicPages = buildTopicPagesOf;
 
 export const topicTitle = (page: TopicPage): string => {

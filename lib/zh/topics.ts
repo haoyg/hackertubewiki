@@ -1,5 +1,6 @@
 import raw from '../../data/derived.json';
 import {
+  areaCategories as areaCategoriesOf,
   areaTopics as areaTopicsOf,
   buildTopicPages,
   contentTypeLabel,
@@ -37,6 +38,7 @@ export const topicPages: TopicPage[] = buildTopicPages(derived);
 export const topicBySlug = new Map(topicPages.map(page => [page.slug, page]));
 
 export const areaTopics = (areaId: string) => areaTopicsOf(derived, areaId);
+export const areaCategories = (areaId: string) => areaCategoriesOf(derived, areaId);
 
 export const topicTitle = (page: TopicPage) => topicTitleOf(page);
 export const topicDescription = (page: TopicPage) => topicDescriptionOf(page);

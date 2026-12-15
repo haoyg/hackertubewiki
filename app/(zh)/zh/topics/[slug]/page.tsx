@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {siteUrl, siteName} from '../../../../../lib/site';
 import {
+  areaCategories,
   areaTopics,
   derived,
   topicBySlug,
@@ -83,6 +84,7 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
   const url = `${siteUrl}/zh/topics/${slug}/`;
   const areaSlug = area.slug;
   const faqs = topicFaqs(page, facts);
+  const thinCategories = isArea ? areaCategories(area.id).filter(c => !c.published) : [];
 
   const siblings = isArea ? areaTopics(area.id) : areaTopics(area.id).filter(c => c.id !== category!.id);
 
@@ -291,12 +293,17 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
           {isArea && (
             <section id="siblings">
               <h2>该领域下的主题</h2>
-              <p>下面是「{name}」领域中视频数量最多的主题：</p>
+              <p>下面是「{name}」领域下的全部主题。视频数不足 10 个的主题内容较薄，没有单独开页，列在这里：</p>
               <div className="related">
                 {areaTopics(area.id).map(c => (
                   <Link key={c.id} href={`/zh/topics/${c.slug}/`}>
                     {c.nameZh ?? c.name}（{c.videoCount} 个视频） →
                   </Link>
+                ))}
+                {thinCategories.map(c => (
+                  <span key={c.id}>
+                    {c.nameZh ?? c.name}（{c.videoCount} 个视频 · 内容较薄，暂无独立页面）
+                  </span>
                 ))}
               </div>
             </section>

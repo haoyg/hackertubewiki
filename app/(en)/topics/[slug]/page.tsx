@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {siteUrl, siteName} from '../../../../lib/site';
 import {
+  areaCategories,
   areaTopics,
   derived,
   topicBySlug,
@@ -84,6 +85,7 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
   const url = `${siteUrl}/topics/${slug}/`;
   const areaSlug = area.slug;
   const faqs = topicFaqs(page, facts);
+  const thinCategories = isArea ? areaCategories(area.id).filter(c => !c.published) : [];
 
   const siblings = isArea ? areaTopics(area.id) : areaTopics(area.id).filter(c => c.id !== category!.id);
 
@@ -272,7 +274,7 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
             <h2>{isArea ? `Categories in ${name}` : `Other topics in the same area`}</h2>
             <p>
               {isArea
-                ? `These are the categories in the ${name} area that have their own page.`
+                ? `These are the categories in the ${name} area that have their own page. The ones with fewer than ten videos are too thin for a page of their own, so they are listed here as text.`
                 : `"${name}" belongs to the "${area.name}" area. These are the other published topics in it:`}
             </p>
             <div className="related">
@@ -280,6 +282,11 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
                 <Link key={c.id} href={`/topics/${c.slug}/`}>
                   {c.name} ({c.videoCount} videos) →
                 </Link>
+              ))}
+              {thinCategories.map(c => (
+                <span key={c.id}>
+                  {c.name} ({c.videoCount} videos · too thin for a page of its own)
+                </span>
               ))}
               <Link href={`/topics/${areaSlug}/`}>
                 See the whole {area.name} area →
