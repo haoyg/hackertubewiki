@@ -55,7 +55,7 @@ A category gets its own page when it holds at least `HT_MIN_CATEGORY_VIDEOS` vid
 
 The official taxonomy ships one English description per category and Chinese names but no Chinese descriptions. The Chinese text is maintained in `data/category-descriptions.zh.json`, keyed by category id, and the build warns when a published category has no translation. The English topic pages use the official English description as it is, so the two editions are translations of each other and are declared as hreflang pairs.
 
-The committed `data/derived.json` covers 6,427 unique rows, 6,023 of them evergreen, and 4,636 recommended videos. Every category row also carries `topChannels` (the three most frequent channels), `peakYear` (the year with the most first-time recommendations) and `descriptionZh` (the Chinese text), and the topic pages render those as an editorial note. A topic page lists up to 60 videos, or 40 for an area.
+The committed `data/derived.json` covers 6,427 unique rows, 6,023 of them evergreen, and 4,636 recommended videos. Every category row also carries `topChannels` (the three most frequent channels), `peakYear` (the year with the most first-time recommendations) and `descriptionZh` (the Chinese text), and the topic pages render those as an editorial note. A topic page lists up to 60 videos, or 40 for an area. Every topic page also answers its own four most-asked questions at the end, with `FAQPage` structured data, in both editions.
 
 ## Deployment
 
@@ -206,6 +206,20 @@ The English homepage now links to the twelve largest categories and to the topic
 `SEO_BASE_URL=http://127.0.0.1:4173 node verify-seo.mjs`: PASS on the local export, all 351 routes.
 
 `node verify.mjs`: PASS against the local export at 1440px and 390px across 34 paths, including the new English topic pages.
+
+## Verification record — December 15, 2026 (topic pages answer their own questions)
+
+Every topic page now ends with the questions people actually ask about that subject — how many videos it holds, which one scores highest, when the videos first showed up on Hacker News, where the numbers come from — answered from the page's own rows and marked up as `FAQPage` structured data in both editions. The answers are built from one function (`topicFacts` in `lib/topic-core.ts`), so the Chinese page, the English page and the FAQ entries on them cannot drift apart.
+
+The English off-site round (Lobsters, Reddit, Dev.to, Hacker News, X) is drafted in `audit/offsite-distribution-2026-12-15-en.md`; the Chinese round in `audit/offsite-distribution-2026-12-14.md` still stands, with its Hacker News draft superseded by the English one.
+
+`npm run lint`: PASS, 0 problems. `npx tsc --noEmit`: PASS. `npm run build`: PASS.
+
+`SEO_BASE_URL=http://127.0.0.1:4173 node verify-seo.mjs`: PASS on the local export, all 351 routes, including the new FAQ structured data.
+
+`node verify.mjs`: PASS against the local export at 1440px and 390px across 34 paths.
+
+Deployed to Cloudflare Pages (2,114 files uploaded), `node scripts/indexnow.mjs`: 351 URLs submitted, 200. The live English topic page answers 200 and carries the `FAQPage` graph.
 
 ## Verification record — November 3, 2026
 

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {notFound} from 'next/navigation';
 import {siteUrl, siteName} from '../../../../lib/site';
 import {articles, faq, faqs} from '../../../../lib/zh/content';
+import {publishedCategories} from '../../../../lib/zh/topics';
 
 export const dynamicParams = false;
 
@@ -195,6 +196,21 @@ export default async function ZhArticle({params}: {params: Promise<{slug: string
               本 wiki 的技术建议属于独立编辑分析，我们不声称接触过私有代码或完整的开发历史。
               本页有对应的英文版本，两份内容的事实保持一致。
             </p>
+          </section>
+          <section>
+            <h2>热门主题</h2>
+            <p>
+              每个主题页按 Hacker News 推荐强度排出该主题下的视频，并附原始推荐语录。
+              中英文各 161 个主题页。
+            </p>
+            <div className="related">
+              <Link href="/zh/topics/">全部主题 →</Link>
+              {publishedCategories.slice(0, 8).map(topic => (
+                <Link key={topic.slug} href={`/zh/topics/${topic.slug}/`}>
+                  {topic.nameZh ?? topic.name} →
+                </Link>
+              ))}
+            </div>
           </section>
           <section>
             <h2>继续浏览</h2>

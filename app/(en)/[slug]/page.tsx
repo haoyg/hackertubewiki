@@ -3,6 +3,7 @@ import Link from 'next/link';
 import {GuideFigure, GuideSummary} from '../../../components/guide-figure';
 import {notFound} from 'next/navigation';
 import {articles, faq, faqs, official, primary, dataUrl, officialStats} from '../../../lib/content';
+import {publishedCategories} from '../../../lib/en/topics';
 import {siteUrl, siteName} from '../../../lib/site';
 
 export const dynamicParams = false;
@@ -175,6 +176,22 @@ export default async function Article({params}: {params: Promise<{slug: string}>
               duration and pricing terms are not asserted. Technical recommendations on this wiki are independent editorial
               analysis; we do not claim access to private code or a complete development history.
             </p>
+          </section>
+          <section>
+            <h2>Popular topics</h2>
+            <p>
+              Each topic page lists the videos of one subject, ranked by Hacker News recommendation
+              strength, with the original recommendation quotes. There are 161 of them, in English and
+              in Chinese.
+            </p>
+            <div className="related">
+              <Link href="/topics/">Every topic →</Link>
+              {publishedCategories.slice(0, 8).map(topic => (
+                <Link key={topic.slug} href={`/topics/${topic.slug}/`}>
+                  {topic.name} →
+                </Link>
+              ))}
+            </div>
           </section>
           <section>
             <h2>Continue exploring</h2>
