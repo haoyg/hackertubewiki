@@ -32,6 +32,12 @@ async function get(url) {
 
 const sitemap = await (await get(`${base}/sitemap.xml`)).body;
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+// The sitemap always carries the production host. When the check runs against a
+// local export, the URLs are moved onto the host that is being checked.
+const targets =
+  base === 'https://hackertube.wiki'
+    ? routes
+    : routes.map(url => base + url.replace('https://hackertube.wiki', ''));
 const lastmods = [...sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
 const zhRoutes = routes.filter(url => url.includes('/zh/'));
 
@@ -45,7 +51,7 @@ let done = 0;
 const started = Date.now();
 async function worker() {
   while (cursor < routes.length) {
-    const url = routes[cursor++];
+    const url = targets[cursor++];
     const path = url.replace(base, '') || '/';
     done++;
     if (done % 10 === 0) {
@@ -81,7 +87,14 @@ async function worker() {
       continue;
     }
     try {
-      const image = await get(og[1].startsWith('http') ? og[1] : base + og[1]);
+      // The social image URL in the page is absolute. When the check runs
+      // against a local export, the image is fetched from that same host.
+      const imageUrl = og[1].startsWith('http')
+        ? base === 'https://hackertube.wiki'
+          ? og[1]
+          : base + og[1].replace('https://hackertube.wiki', '')
+        : base + og[1];
+      const image = await get(imageUrl);
       if (image.response.status === 200) socialOk++;
       else failures.push(`${path} og:image ${image.response.status}`);
     } catch (error) {

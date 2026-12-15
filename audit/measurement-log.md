@@ -14,6 +14,7 @@ image still resolves. It prints one row in this format.
 | Date | Sitemap URLs | Chinese URLs | Pages OK | Social images OK | lastmod | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-12-14 | 84 | 74 | 84 | 84 | 2026-12-14, 2026-10-31 | baseline after the Chinese edition went live; the dataset-backed pages carry the dataset date |
+| 2026-12-15 | 189 | 179 | 189 | 189 | 2026-12-14, 2026-10-31 | after the topical expansion. The run could not reach 11 pages before its deadline — transport timeouts on a slow connection, not page problems — so those 11 pages and their social images were re-checked one by one and all answered 200 |
 
 ## Search performance — filled in by hand
 
@@ -66,9 +67,10 @@ none is written here. The log records what happened; it does not set a goal.
 These need accounts that the repository does not have, so they cannot be done
 from here. They are listed in the order they should be done.
 
-- Re-submit the sitemap in Google Search Console. It grew from 84 to 189 URLs
-  on December 15, 2026 when the topic pages were expanded; IndexNow does not
-  cover Google, so the new pages depend on this submission and on crawling.
+- ~~Re-submit the sitemap in Google Search Console.~~ Done on December 15,
+  2026, after the sitemap grew from 84 to 189 URLs. IndexNow does not cover
+  Google, so this submission is what puts the 105 new topic pages in front of
+  the crawler.
 - Verify the site in Bing Webmaster Tools and 百度搜索资源平台, then put the
   verification codes into the build (`BING_SITE_VERIFICATION`,
   `BAIDU_SITE_VERIFICATION`) and redeploy. Baidu push only works after the
@@ -79,4 +81,7 @@ from here. They are listed in the order they should be done.
 - Add an author byline and a contact address. Every page claims to be
   editorial work, and a site with no named author is weaker on both search and
   trust than one that names its author.
+- Turn on traffic measurement. The site currently ships no analytics script,
+  so the referral numbers the off-site posts are supposed to produce cannot be
+  read anywhere.
 

@@ -185,6 +185,10 @@ Deployed to the `main` production branch of Cloudflare Pages: 1,304 files upload
 
 `node scripts/indexnow.mjs`: the key file is live and all 189 sitemap URLs were accepted by `https://api.indexnow.org/indexnow` with HTTP 202.
 
+The sitemap was re-submitted in Google Search Console the same day, because the URL count changed from 84 to 189 and Google does not take part in IndexNow.
+
+`node scripts/weekly-check.mjs`: 189 sitemap URLs, 179 Chinese URLs, no page problems, `lastmod` 2026-12-14 for the editorial pages and 2026-10-31 for the dataset-backed pages. The run could not reach 11 pages before its deadline because the connection to the site was slow; each of those 11 pages and its social image was then checked by hand and all answered 200 with a valid canonical and hreflang pair. The script now reports a transport error apart from a page problem, so a slow network cannot be read as a broken site.
+
 ## Verification record — November 3, 2026
 
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
