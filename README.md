@@ -109,6 +109,15 @@ The site publishes an IndexNow key at `https://hackertube.wiki/<key>.txt`, so a 
 
 Google does not participate in IndexNow, and neither do Baidu, 360 or Sogou. For those engines the sitemap submission still has to be done by hand.
 
+`scripts/submit-sitemap.mjs` submits the sitemap to the two engines that take one over an API, when the account token is available:
+
+```
+GSC_ACCESS_TOKEN=ya29.xxxxx node scripts/submit-sitemap.mjs   # Google Search Console
+BING_API_KEY=xxxx node scripts/submit-sitemap.mjs             # Bing Webmaster Tools
+```
+
+The Google token needs the `https://www.googleapis.com/auth/webmasters` scope on the `hackertube.wiki` property; the Bing key comes from Bing Webmaster Tools → Access → API keys. Note that `www.googleapis.com` is not reachable from the machine that deploys this site (the network it sits on cannot reach Google), so the Search Console submission has to be done from a browser on a network that can. Bing, Cloudflare and Baidu's push endpoint are all reachable from here.
+
 ### Baidu URL submission
 
 Baidu has its own push API, and for a Chinese-first site it matters more than IndexNow does.
@@ -134,16 +143,13 @@ Everything in this group is off unless the build sets the matching variable, so 
 
 Because the export is static, the variables have to be present at build time. Cloudflare can also inject the analytics beacon itself when Web Analytics is enabled for the Pages project; use that or the token, never both, or every request is counted twice.
 
-To turn it on without touching the build: in the Cloudflare dashboard open **Workers & Pages → hackertube-wiki → Metrics → Web Analytics**, switch it on, and rebuild with `CF_WEB_ANALYTICS_DASHBOARD=1`. The wrangler OAuth token in this environment has no RUM scope, so the API route (`POST /accounts/{account_id}/rum/v2/sites`) answers `10001 Unable to authenticate request`; an account-scoped API token can do it instead:
+To turn it on without touching the build: in the Cloudflare dashboard open **Workers & Pages → hackertube-wiki → Metrics → Web Analytics**, switch it on, and rebuild with `CF_WEB_ANALYTICS_DASHBOARD=1`. The wrangler OAuth token in this environment has no RUM scope, so the API route answers `10001 Unable to authenticate request`; an account-scoped token can do it instead:
 
 ```
-curl -X POST "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/rum/v2/sites" \
-  -H "Authorization: Bearer $CF_API_TOKEN" \
-  -H "Content-Type: application/json" \
-  --data '{"name":"hackertube.wiki","domain":["hackertube.wiki"]}'
+CF_API_TOKEN=xxxx CF_ACCOUNT_ID=xxxx node scripts/enable-web-analytics.mjs
 ```
 
-The token needs the Account Analytics Read permission. The site name it returns is the beacon token for `CF_WEB_ANALYTICS_TOKEN`.
+The token needs the Account Analytics Read permission. The script prints the site token that Cloudflare generates, and that token is the beacon token for `CF_WEB_ANALYTICS_TOKEN`.
 
 ### Weekly check
 

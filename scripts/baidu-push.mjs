@@ -12,7 +12,7 @@ import {fileURLToPath} from 'node:url';
  *   BAIDU_PUSH_TOKEN=xxxx node scripts/baidu-push.mjs
  *
  * Run it after a deployment. Baidu's endpoint accepts up to 2,000 URLs per
- * request; the sitemap is 84, so one call is enough.
+ * request; the sitemap is 351, so one call is enough.
  */
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const token = process.env.BAIDU_PUSH_TOKEN ?? '';

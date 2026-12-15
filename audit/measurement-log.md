@@ -77,6 +77,12 @@ from here. They are listed in the order they should be done.
   verification codes into the build (`BING_SITE_VERIFICATION`,
   `BAIDU_SITE_VERIFICATION`) and redeploy. Baidu push only works after the
   verification, and the push token comes from the same dashboard.
+  With the tokens in hand the rest is one command each:
+  `BING_API_KEY=... node scripts/submit-sitemap.mjs`,
+  `BAIDU_PUSH_TOKEN=... node scripts/baidu-push.mjs`,
+  `CF_API_TOKEN=... CF_ACCOUNT_ID=... node scripts/enable-web-analytics.mjs`.
+  The Google side has to be done in a browser: `www.googleapis.com` is not
+  reachable from the network this site is deployed and checked from.
 - Publish the drafts in `audit/offsite-distribution-2026-12-14.md` (Chinese
   platforms) and `audit/offsite-distribution-2026-12-15-en.md` (English
   platforms: Lobsters, Reddit, Dev.to, Hacker News, X). They are written for a
