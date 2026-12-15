@@ -1,4 +1,4 @@
-import {articles, faq, updated} from './content';
+import {articles, faq, homeUpdated} from './content';
 import {staticPages} from './pages';
 import {articles as zhArticles, faq as zhFaq, zhUpdated} from './zh/content';
 import {zhStaticPages} from './zh/pages';
@@ -18,7 +18,7 @@ export type Route = {
  * place and forgotten in another.
  */
 const englishRoutes: Route[] = [
-  {path: '', lastModified: updated, priority: 1, changeFrequency: 'weekly'},
+  {path: '', lastModified: homeUpdated, priority: 1, changeFrequency: 'weekly'},
   ...Object.entries(articles).map(([slug, article]) => ({
     path: slug,
     lastModified: article.updated,

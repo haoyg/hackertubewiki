@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {siteUrl, siteName} from '../../../lib/site';
 import {derived, publishedCategories, rankings} from '../../../lib/zh/topics';
-import {articles} from '../../../lib/zh/content';
+import {articles, zhUpdated} from '../../../lib/zh/content';
 
 const title = 'HackerTube 是什么：中文指南、数据榜单与开放数据集';
 const description = `HackerTube 是一个由 Hacker News 推荐驱动的视频发现站点，收录 ${derived.stats.evergreen.toLocaleString('en-US')} 个常青视频、${derived.stats.categories} 个主题分类。本中文站提供完整使用指南、基于官方 ODC-By 数据集的榜单与主题页。`;
@@ -47,7 +47,7 @@ export default function ZhHome() {
         inLanguage: 'zh-CN',
         isPartOf: {'@id': `${siteUrl}/#website`},
         publisher: {'@id': `${siteUrl}/#organization`},
-        dateModified: derived.generated,
+        dateModified: zhUpdated,
       },
       {
         '@type': 'ItemList',

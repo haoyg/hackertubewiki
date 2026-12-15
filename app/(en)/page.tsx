@@ -1,7 +1,7 @@
 import type {Metadata} from 'next';
 import Link from 'next/link';
 import {ArrowRight, ArrowUpRight, Compass, MessageSquare, Code2} from 'lucide-react';
-import {faqs, officialStats, updated} from '../../lib/content';
+import {faqs, officialStats, homeUpdated} from '../../lib/content';
 import {siteUrl, siteName} from '../../lib/site';
 import {derived, publishedCategories} from '../../lib/en/topics';
 
@@ -39,7 +39,7 @@ export default function Home() {
         url: siteUrl + '/',
         name: 'HackerTube Wiki — The Unofficial Guide to HackerTube',
         description: 'An independent, source-backed guide to HackerTube: what it is, how to use it, and how it compares to YouTube.',
-        dateModified: updated,
+        dateModified: homeUpdated,
         inLanguage: 'en',
         isPartOf: {'@id': siteUrl + '/#website'},
         publisher: {'@id': siteUrl + '/#organization'},
@@ -185,7 +185,7 @@ export default function Home() {
         <section className="editorNote">
           <h3>A Wiki grounded in sources</h3>
           <p>
-            Last updated: {updated}. The official About page, the live interface and the public stats endpoint were
+            Last updated: {homeUpdated}. The official About page, the live interface and the public stats endpoint were
             reviewed for this edition. The dataset behind the counters is published under ODC-By 1.0. Development duration
             and pricing terms are not asserted, and the separate personal blog could not be retrieved.
           </p>

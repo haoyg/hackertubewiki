@@ -6,6 +6,11 @@ export const published = '2026-11-03';
  * date instead of the shared one.
  */
 export const overviewUpdated = '2026-12-16';
+/**
+ * The English homepage changed on December 15, when the English topic section
+ * went live, so it carries its own date as well.
+ */
+export const homeUpdated = '2026-12-15';
 export const official = 'https://hackertube.org/';
 export const primary = 'https://hackertube.org/about';
 export const dataUrl = 'https://hackertube.org/data';
