@@ -124,6 +124,8 @@ One browser profile is kept for this work, at `C:\Users\haoyg\hackertubewiki-chr
 
 What can be moved is the other way round: a sign-in performed *inside* the profile folder belongs to that folder, and every later run that opens the same folder is authenticated. So the profile is signed in once, by hand, and the rest of the work is done from the terminal against it. The passwords are typed by the owner into the browser and are never read by a script.
 
+One consequence of that arrangement: the window has to be closed the way a browser is meant to be closed. Killing the browser process throws the session away, because the sign-in cookies are only written to disk when it exits properly — three sign-ins were lost that way once already. Close the window with its own close button, or let the script close it.
+
 ### Baidu URL submission
 
 Baidu has its own push API, and for a Chinese-first site it matters more than IndexNow does.
