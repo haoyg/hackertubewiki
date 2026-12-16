@@ -69,6 +69,25 @@ const files = [
   },
 ];
 
+const faqs = [
+  {
+    question: 'How do I download the HackerTube dataset?',
+    answer: 'Download the whole archive as hackertube-data.zip (about 17 MB) from hackertube.org/data, or fetch a single file such as videos.jsonl or mentions.jsonl directly. No API key is needed, and the license is ODC-By 1.0, so it can be used and redistributed freely.',
+  },
+  {
+    question: 'What does the score mean and how is it computed?',
+    answer: 'score = the number of months the video was recommended + 0.5 × the number of those months with a strong recommendation. A video recommended in 5 separate months, 2 of them strong, scores 6. This is HackerTube’s own ranking signal.',
+  },
+  {
+    question: 'Does the dataset include YouTube view counts and likes?',
+    answer: 'No. YouTube’s own metadata is not redistributed with the dataset, because the YouTube API terms do not allow it. Getting those numbers means applying for a free YouTube Data API key yourself.',
+  },
+  {
+    question: 'Can I build semantic search on this dataset?',
+    answer: 'Yes. embeddings.npy is a 6,454 × 384 float16 matrix, L2-normalized, produced with BAAI/bge-small-en-v1.5. Encode your query with the same model and the dot product is the similarity. No API key is involved.',
+  },
+];
+
 export default function EnDatasetPage() {
   const json = {
     '@context': 'https://schema.org',
@@ -108,6 +127,17 @@ export default function EnDatasetPage() {
             url: derived.source,
           },
         ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${siteUrl}/dataset/#faq`,
+        inLanguage: 'en',
+        isPartOf: {'@id': `${siteUrl}/#website`},
+        mainEntity: faqs.map(item => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {'@type': 'Answer', text: item.answer},
+        })),
       },
       {
         '@type': 'WebPage',
@@ -154,6 +184,7 @@ export default function EnDatasetPage() {
           <a href="#embedding">Semantic search</a>
           <a href="#pitfalls">Before you use it</a>
           <a href="#api">Official stats endpoints</a>
+          <a href="#faq">Questions</a>
           <a href="#sources">Source and license</a>
         </aside>
         <article>
@@ -406,6 +437,16 @@ print([ids[i] for i in np.argsort(-sims)[1:6]])`}</code>
               you read it. Every number on this wiki is labelled as the{' '}
               {derived.generated} snapshot of the dataset.
             </p>
+          </section>
+
+          <section id="faq">
+            <h2>Questions about the dataset</h2>
+            {faqs.map(item => (
+              <details className="faq" key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
           </section>
 
           <section id="sources" className="editorNote">
