@@ -321,6 +321,8 @@ A topic page says which talks belong to a field; a video page says what one famo
 
 `SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 586 routes. The orphan check over the same export reports only the error pages — every channel page is linked from the index, the footer and the home page.
 
+The two dataset sections also publish feeds, so the pages can be followed without coming back to the site: `/videos/rss.xml` (72 items), `/zh/videos/rss.xml` (72), `/channels/rss.xml` (40) and `/zh/channels/rss.xml` (40). The layouts declare them with `rel="alternate"`, and the index pages link to them. The sitemap carries the hreflang pair for the video and channel pages now as well, so the two editions are declared as one page in two languages in the sitemap too, not only in the page metadata.
+
 ## Verification record — November 3, 2026
 
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.

@@ -180,7 +180,8 @@ export default function ZhVideosIndex() {
             <p>
               HackerTube 官方开放数据集（ODC-By 1.0），生成于 {derived.generated}，见于{' '}
               <a href={derived.source}>hackertube.org/data</a>。怎么读这份数据写在{' '}
-              <Link href="/zh/dataset/">数据集说明页</Link>。英文版索引见{' '}
+              <Link href="/zh/dataset/">数据集说明页</Link>。整份名单另有订阅源：
+              <a href="/zh/videos/rss.xml">/zh/videos/rss.xml</a>。英文版索引见{' '}
               <Link href="/videos/" lang="en">
                 /videos/
               </Link>

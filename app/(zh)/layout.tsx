@@ -19,6 +19,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/zh/',
     languages: {en: '/', 'zh-Hans': '/zh/', 'x-default': '/zh/'},
+    types: {
+      'application/rss+xml': [
+        {url: '/zh/rss.xml', title: `${siteName} 中文站 — 文章`},
+        {url: '/zh/videos/rss.xml', title: `${siteName} 中文站 — 精选视频页`},
+        {url: '/zh/channels/rss.xml', title: `${siteName} 中文站 — 频道页`},
+      ],
+    },
   },
   openGraph: {
     type: 'website',

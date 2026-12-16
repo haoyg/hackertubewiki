@@ -18,6 +18,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/',
     languages: {en: '/', 'zh-Hans': '/zh/', 'x-default': '/'},
+    types: {
+      'application/rss+xml': [
+        {url: '/rss.xml', title: `${siteName} — articles`},
+        {url: '/videos/rss.xml', title: `${siteName} — video pages`},
+        {url: '/channels/rss.xml', title: `${siteName} — channel pages`},
+      ],
+    },
   },
   openGraph: {
     type: 'website',

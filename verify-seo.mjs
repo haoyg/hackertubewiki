@@ -167,6 +167,10 @@ assert.ok((await (await get(base + '/robots.txt')).text()).includes(origin + '/s
 for (const [feed, items] of [
   ['/rss.xml', 5],
   ['/zh/rss.xml', 5],
+  ['/videos/rss.xml', 72],
+  ['/zh/videos/rss.xml', 72],
+  ['/channels/rss.xml', 40],
+  ['/zh/channels/rss.xml', 40],
 ]) {
   const rss = await get(base + feed);
   assert.equal(rss.status(), 200, feed);

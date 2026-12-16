@@ -67,6 +67,15 @@ number on those pages is traceable to the published rows.
 - [频道页](https://hackertube.wiki/zh/channels/) — 数据集中视频最多的频道，每个一页：这个频道是什么、哪些视频被推荐、推荐分与所属主题
 - [常见问题](https://hackertube.wiki/zh/faq/) — 中文问答，含中文界面、字幕与访问相关的诚实回答
 
+## Feeds
+
+- https://hackertube.wiki/rss.xml — the editorial articles (English)
+- https://hackertube.wiki/zh/rss.xml — the editorial articles (Chinese)
+- https://hackertube.wiki/videos/rss.xml — one item per video page (English)
+- https://hackertube.wiki/zh/videos/rss.xml — one item per video page (Chinese)
+- https://hackertube.wiki/channels/rss.xml — one item per channel page (English)
+- https://hackertube.wiki/zh/channels/rss.xml — one item per channel page (Chinese)
+
 ## Sources
 
 - Official project: https://hackertube.org/

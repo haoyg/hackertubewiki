@@ -33,12 +33,26 @@ const topicTwin = (path: string) => {
   return null;
 };
 
+/**
+ * The video pages and the channel pages exist in both editions too: the two
+ * are translations of each other, so the sitemap declares the pair the pages
+ * declare in their metadata.
+ */
+const sectionTwin = (path: string) => {
+  for (const section of ['videos', 'channels']) {
+    if (path.startsWith(`${section}/`)) return `zh/${path}`;
+    if (path.startsWith(`zh/${section}/`)) return path.replace(`zh/${section}/`, `${section}/`);
+  }
+  return null;
+};
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map(route => {
     const isChinese = route.path.startsWith('zh/');
     const twin = isChinese ? reverseMap.get(route.path) : twinMap.get(route.path);
     const topicPair = topicTwin(route.path);
-    if (!twin && !topicPair) {
+    const sectionPair = sectionTwin(route.path);
+    if (!twin && !topicPair && !sectionPair) {
       return {
         url: routeUrl(route.path),
         lastModified: route.lastModified,
@@ -48,8 +62,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
     // The topic pages are translations of each other; the other pairs are
     // listed in twinMap.
-    const englishPath = isChinese ? topicPair ?? twin! : route.path;
-    const chinesePath = isChinese ? route.path : topicPair ?? twin!;
+    const englishPath = isChinese ? topicPair ?? sectionPair ?? twin! : route.path;
+    const chinesePath = isChinese ? route.path : topicPair ?? sectionPair ?? twin!;
     return {
       url: routeUrl(route.path),
       lastModified: route.lastModified,

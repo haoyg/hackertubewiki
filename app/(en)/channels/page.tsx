@@ -188,7 +188,9 @@ export default function EnChannelsIndex() {
               HackerTube&rsquo;s official open dataset (ODC-By 1.0), generated {derived.generated},
               published at <a href={derived.source}>hackertube.org/data</a>. How to read it is
               explained on the <Link href="/dataset/">open dataset page</Link>. The Chinese edition
-              of this index is at <Link href="/zh/channels/" lang="zh-Hans">/zh/channels/</Link>.
+              of this index is at <Link href="/zh/channels/" lang="zh-Hans">/zh/channels/</Link>. The
+              whole list is also published as a feed:{' '}
+              <a href="/channels/rss.xml">/channels/rss.xml</a>.
             </p>
           </section>
 

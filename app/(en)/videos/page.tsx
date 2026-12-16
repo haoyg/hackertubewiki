@@ -184,7 +184,9 @@ export default function EnVideosIndex() {
               HackerTube&rsquo;s official open dataset (ODC-By 1.0), generated {derived.generated},
               published at <a href={derived.source}>hackertube.org/data</a>. How to read it is
               explained on the <Link href="/dataset/">open dataset page</Link>. The Chinese edition
-              of this index is at <Link href="/zh/videos/" lang="zh-Hans">/zh/videos/</Link>.
+              of this index is at <Link href="/zh/videos/" lang="zh-Hans">/zh/videos/</Link>. The
+              whole list is also published as a feed:{' '}
+              <a href="/videos/rss.xml">/videos/rss.xml</a>.
             </p>
           </section>
 

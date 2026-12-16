@@ -181,7 +181,8 @@ export default function ZhChannelsIndex() {
             <p>
               HackerTube 官方开放数据集（ODC-By 1.0），生成于 {derived.generated}，发布于{' '}
               <a href={derived.source}>hackertube.org/data</a>。数据怎么读见
-              <Link href="/zh/dataset/">开放数据集页面</Link>。本页的英文版在{' '}
+              <Link href="/zh/dataset/">开放数据集页面</Link>。整份名单另有订阅源：
+              <a href="/zh/channels/rss.xml">/zh/channels/rss.xml</a>。本页的英文版在{' '}
               <Link href="/channels/" lang="en">
                 /channels/
               </Link>
