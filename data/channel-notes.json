@@ -1,0 +1,162 @@
+{
+  "TED": {
+    "en": "The stage is the point: short talks on one idea, filmed in front of an audience, and almost always worth the next twenty minutes.",
+    "zh": "TED 的看点是舞台：围绕一个想法的短演讲，台下有观众，二十分钟往往就够把一件事讲透。"
+  },
+  "Veritasium": {
+    "en": "Physics misconceptions taken apart one experiment at a time — the channel almost always starts from what everybody believes and then shows why it is wrong.",
+    "zh": "Veritasium 把物理学的常见误解一个实验一个实验地拆开，通常先从「大家都以为是这样」出发，再说明为什么不对。"
+  },
+  "Technology Connections": {
+    "en": "The hidden engineering behind ordinary objects: how a light switch, a microwave or a lens actually works, explained without a formula in sight.",
+    "zh": "Technology Connections 讲日常物品背后的工程：开关、微波炉、透镜到底怎么工作，全程看不到一个公式。"
+  },
+  "Tom Scott": {
+    "en": "On-location reporting from unusual places, with the detail that only shows up when somebody goes there and measures it.",
+    "zh": "Tom Scott 常年出现在不太寻常的现场，把只有亲自去了、亲自量了才会知道的细节讲出来。"
+  },
+  "CGP Grey": {
+    "en": "Maps, borders and logistics, drawn on screen: the show treats geography as the hidden machinery behind politics and war.",
+    "zh": "CGP Grey 用屏幕上的地图讲边界与物流，把地理当成政治与战争背后那台看不见的机器。"
+  },
+  "Strange Loop Conference": {
+    "en": "The conference for people who build programming languages: language design, type systems, and the history of software told by the people who were there.",
+    "zh": "Strange Loop 是给语言设计者开的会议：语言设计、类型系统，以及由亲历者讲述的软件史。"
+  },
+  "Google TechTalks": {
+    "en": "Talks given inside Google, on systems, compilers and machine learning, by the engineers who work on them.",
+    "zh": "Google TechTalks 是 Google 内部的技术讲座，由做这些系统的工程师讲系统、编译器与机器学习。"
+  },
+  "LastWeekTonight": {
+    "en": "One episode a week on what happened in the world, edited fast enough to keep up with the news cycle.",
+    "zh": "LastWeekTonight 每周一期讲世界发生了什么，剪辑速度跟得上新闻周期。"
+  },
+  "3Blue1Brown": {
+    "en": "Mathematics drawn as animation, where the point is not that the maths is beautiful but that you can watch it work.",
+    "zh": "3Blue1Brown 把数学画成动画，重点不是「数学很美」，而是让你能看着它一步步推出来。"
+  },
+  "Kurzgesagt – In a Nutshell": {
+    "en": "Animated explainers on biology, ecology and society, produced at a level of polish that made the channel a household name in the field.",
+    "zh": "Kurzgesagt 用动画讲生物、生态与社会，制作水准之高让它在这个领域几乎无人不知。"
+  },
+  "Lex Fridman": {
+    "en": "Long-form interviews with researchers and engineers, most of them about artificial intelligence, and mostly conducted in Russian and English.",
+    "zh": "Lex Fridman 做的是长访谈，对象多为研究者与工程师，多数围绕人工智能展开，常用俄语和英语。"
+  },
+  "TEDx Talks": {
+    "en": "The independent cousin of TED: the same format of one idea in a short talk, given by people who are not the famous names on the main stage.",
+    "zh": "TEDx 是 TED 的独立版本：同样是一个想法、一场短演讲，但讲的人不是主舞台上的那些熟脸。"
+  },
+  "CppCon": {
+    "en": "The C++ conference, where the language's designers explain what the next standard will contain and why the old code still has to compile.",
+    "zh": "CppCon 是 C++ 的会议：语言设计者在这里解释下一个标准会包含什么，以及旧代码为什么还得能编译。"
+  },
+  "Talks at Google": {
+    "en": "Another shelf of Google's public talks, this one weighted towards research talks given at universities and conferences.",
+    "zh": "Talks at Google 是 Google 公开讲座的另一批，偏重于在各大学与会议上做的研究型演讲。"
+  },
+  "PBS Space Time": {
+    "en": "Cosmology and space physics without the fireworks: the questions are harder than the answers are comfortable.",
+    "zh": "PBS Space Time 讲宇宙学与空间物理却不堆特效，问题往往比答案更让人不安。"
+  },
+  "Not Just Bikes": {
+    "en": "A campaign for better street design, argued from the point of view of the people who ride: the video essays are unusually good at making the case.",
+    "zh": "Not Just Bikes 主张更好的街道设计，站在骑车的人的立场论证，它的视频论说是这一题材里最有说服力的。"
+  },
+  "GDC Festival of Gaming": {
+    "en": "The Game Developers Conference: engine architecture, netcode, art direction, and the honest post-mortems of games that flopped.",
+    "zh": "GDC 是游戏开发者大会：引擎架构、网络同步、美术方向，也包括那些失败游戏的坦诚复盘。"
+  },
+  "ClojureTV": {
+    "en": "The community archive of Clojure and other Lisps: conference talks, screencasts and the occasional argument about persistent data structures.",
+    "zh": "ClojureTV 是 Clojure 与其他 Lisp 的社区档案：会议演讲、录屏，以及关于持久化数据结构的偶尔争论。"
+  },
+  "Wendover Productions": {
+    "en": "Transport and infrastructure explained as systems: why a rail line, a shipping route or a road keeps failing in the same way.",
+    "zh": "Wendover Productions 把交通与基础设施当成系统来解释：一条铁路、一条航道或一条路，为什么总是以同样的方式出问题。"
+  },
+  "SmarterEveryDay": {
+    "en": "Small engineering questions with large answers, filmed in a workshop, usually starting from something you touch every day without noticing.",
+    "zh": "SmarterEveryDay 讲小问题与大答案，镜头通常在车间里，开头往往是某样你每天接触却没注意过的东西。"
+  },
+  "DEFCONConference": {
+    "en": "The hackers' conference: talks about security research, embedded devices and the parts of the system everyone else forgot to check.",
+    "zh": "DEFCON 是黑客大会：谈安全研究、嵌入式设备，以及其他所有人都忘了检查的那部分系统。"
+  },
+  "Stanford": {
+    "en": "Course lectures from Stanford, recorded for decades: the long-form teaching that made a lot of fields legible to people outside them.",
+    "zh": "斯坦福的课程录像保留了几十年：这种长课让许多专业领域对外行也变得可读。"
+  },
+  "Numberphile": {
+    "en": "Mathematicians talking about the numbers they love, usually standing next to a board of diagrams, and it is remarkably hard to watch without learning something.",
+    "zh": "Numberphile 让数学家讲他们热爱的数，通常就站在一板图示旁边——很难在看的时候什么都不学到。"
+  },
+  "Confreaks": {
+    "en": "A long catalogue of conference talks on software development, from JVM languages to delivery pipelines, mostly practical and mostly unglamorous.",
+    "zh": "Confreaks 收录大量软件开发会议演讲，从 JVM 语言到交付流水线，多数务实而不华丽。"
+  },
+  "Computerphile": {
+    "en": "Short videos where computer scientists explain one idea of their field to a camera, often for a general audience and often without slides.",
+    "zh": "Computerphile 是短小的视频，计算机科学家对着镜头讲本领域的一个想法，常常面向大众，也常常没有幻灯片。"
+  },
+  "media.ccc.de": {
+    "en": "The Chaos Communication Congress: the oldest hacker gathering, where security, privacy and the politics of technology are argued about in public.",
+    "zh": "media.ccc.de 是 Chaos Communication Congress 的频道：最老牌的黑客聚会，安全、隐私与技术政治在那里公开辩论。"
+  },
+  "Computer History Museum": {
+    "en": "Tellers from the Computer History Museum explaining how machines that no longer exist actually worked.",
+    "zh": "计算机历史博物馆的讲述者们解释那些已经不存在的机器究竟是怎么工作的。"
+  },
+  "The Royal Institution": {
+    "en": "The Royal Institution's Christmas Lectures and public talks: a hundred and ninety years of science on film, in a lecture theatre in London.",
+    "zh": "皇家学会的圣诞讲座与公开演讲：一百九十年的科学影像，在伦敦的讲堂里录下。"
+  },
+  "MIT OpenCourseWare": {
+    "en": "MIT's open course material, complete with problem sets: the reason many working engineers learned their field from lecture recordings.",
+    "zh": "MIT 的公开课材料，连习题一起开放：很多在职工程师是从这些讲课录像里学会本专业的。"
+  },
+  "O'Reilly": {
+    "en": "The publisher's conference channel, where practitioners talk about the tools they use in production, often before the tools are famous.",
+    "zh": "O'Reilly 的会议频道，从业者讲他们在生产环境里用的工具，很多是在这些工具还没出名时。"
+  },
+  "PowerfulJRE": {
+    "en": "Joe Rogan's long-form guest interviews, where scientists and doctors are pressed on their claims rather than asked for a soundbite.",
+    "zh": "Joe Rogan 的长访谈，科学家和医生在这里被追问自己的说法，而不是只给一句金句。"
+  },
+  "GOTO Conferences": {
+    "en": "Software architecture and engineering conferences: the talks about designing systems that other people have to maintain for years.",
+    "zh": "GOTO 会议谈软件架构与工程：关于设计出要由别人维护多年的系统。"
+  },
+  "Molly Rocket": {
+    "en": "Rust's core team on the channel that made the language's early adopters stay: borrow checker explanations, async runtimes and a lot of live coding.",
+    "zh": "Rust 核心团队所在的频道，早期采用者因此留了下来：借用检查器的解释、异步运行时，以及大量现场编码。"
+  },
+  "Y Combinator": {
+    "en": "Startup classes and recorded office hours: the operational advice of a startup accelerator, from how to talk to users to how to price a product.",
+    "zh": "Y Combinator 的创业课与办公时间录像：一家加速器的运营建议，从怎么和用户聊到怎么给产品定价。"
+  },
+  "Practical Engineering": {
+    "en": "Civil engineering explained through the structures people actually build: bridges, dams, towers, and the loads they carry.",
+    "zh": "Practical Engineering 用人们真的建起来的结构讲土木工程：桥、坝、塔，以及它们承受的荷载。"
+  },
+  "Linus Tech Tips": {
+    "en": "Hardware reviews and build videos, with a bias for stress tests: the channel that turned building a PC into a mainstream hobby.",
+    "zh": "Linus Tech Tips 做硬件评测与装机视频，偏向压力测试：这个频道让装电脑成为主流爱好。"
+  },
+  "Real Engineering": {
+    "en": "Documentary engineering: the infrastructure behind ordinary life, filmed at full scale and usually with a working expert on site.",
+    "zh": "Real Engineering 是工程纪录片：日常生活背后的基础设施，按真实尺度拍摄，现场通常有在职工程师。"
+  },
+  "Sabine Hossenfelder": {
+    "en": "A physicist who spends her videos arguing with the way physics is funded and communicated, and who is unusually good at explaining what the disputes are actually about.",
+    "zh": "萨拜娜·霍森费尔德是一位物理学家，她的视频大量用来质疑物理学的资助与传播方式，也很擅长解释争议究竟争的是什么。"
+  },
+  "Mark Rober": {
+    "en": "An engineer who builds large, slightly absurd machines to answer a question, and who shows the failures with the same enthusiasm as the successes.",
+    "zh": "马克·罗伯是位工程师，他造大型、略显荒诞的机器来回答一个问题，展示失败时的热情和展示成功时一样大。"
+  },
+  "Louis Rossmann": {
+    "en": "Repair videos: taking broken machines apart, finding the fault, and putting them back together, often with a channel of followers checking the work.",
+    "zh": "路易·罗斯曼做维修视频：拆开坏掉的机器、找到故障、再装回去，常常还有一群频道粉丝帮他验工。"
+  }
+}

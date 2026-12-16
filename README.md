@@ -1,6 +1,6 @@
 # HackerTube Wiki
 
-Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 504 statically rendered routes: editorial articles, trust pages, 322 topic pages in two languages, 10 leaderboards, 2 dataset reference pages, 144 video pages in two languages and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
+Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 586 statically rendered routes: editorial articles, trust pages, 322 topic pages in two languages, 10 leaderboards, 2 dataset reference pages, 144 video pages in two languages, 80 channel pages in two languages and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
 
 The Chinese edition is the primary one. Every number on the topic pages and leaderboards comes from the official ODC-By dataset and is reproducible with `scripts/build-data.mjs`.
 
@@ -94,7 +94,7 @@ Update editorial dates only after an actual review.
 
 ## Search operations
 
-Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 504 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
+Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 586 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
 
 The site covers the branded and adjacent queries around HackerTube, the open dataset and the Claude Code build. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised. Google retired FAQ rich results for most sites in August 2023, so the FAQ structured data is kept for machine extraction rather than for rich snippets.
 
@@ -308,6 +308,18 @@ The topic pages answer which talks sit in which field, and the leaderboards answ
 Deployed to Cloudflare Pages, deployments `fe3f25db` (the first 60) and `40660130` (the twelve the leaderboard missed). Live checks: `/videos/`, `/videos/fNk_zzaMoSs/`, `/videos/PUv66718DII/` and their social images answer 200.
 
 `node scripts/indexnow.mjs`: 504 URLs submitted to IndexNow, 200.
+
+## Verification record — December 16, 2026 (one page per channel)
+
+A topic page says which talks belong to a field; a video page says what one famous talk is. Neither answered the publisher question: *which videos did this channel make, and which of them does Hacker News actually recommend*. That is what the 40 channels with the most videos in the dataset now have.
+
+- `/channels/<slug>/` and `/zh/channels/<slug>/` — 40 channels, two languages, 80 routes. Each page carries the number of the channel's videos in the dataset, how many of them Hacker News recommended, the labeled comments that mention them, the recommendation scores added up, the busiest year, the highest-scoring talk, the topics the channel appears in and the thirty videos at the top of its table.
+- `/channels/` and `/zh/channels/` — the index of them, with the whole list and its own questions.
+- Every channel carries a written description in `data/channel-notes.json`, one paragraph in English and one in Chinese. A generated table without a line about the channel would be a list, not a page, so a channel without a note does not get one.
+- The channels that rank high enough inside the video pages are linked to their video page from the channel table, and the channel pages link back to the topic pages the videos sit in, so the two sets of pages share their weight instead of standing apart.
+- 82 new social images (`/og/channel-<slug>.png`, `/og/zh-channel-<slug>.png` and the two index images), one per page.
+
+`SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 586 routes. The orphan check over the same export reports only the error pages — every channel page is linked from the index, the footer and the home page.
 
 ## Verification record — November 3, 2026
 

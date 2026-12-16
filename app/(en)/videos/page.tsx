@@ -191,6 +191,7 @@ export default function EnVideosIndex() {
           <section>
             <h2>Keep browsing</h2>
             <div className="related">
+              <Link href="/channels/">Browse by channel →</Link>
               <Link href="/rankings/">Every leaderboard →</Link>
               <Link href="/topics/">Browse by topic →</Link>
               <Link href="/dataset/">How to use the dataset →</Link>

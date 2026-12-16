@@ -191,6 +191,7 @@ export default function ZhVideosIndex() {
           <section>
             <h2>继续浏览</h2>
             <div className="related">
+              <Link href="/zh/channels/">按频道浏览 →</Link>
               <Link href="/zh/rankings/">全部榜单 →</Link>
               <Link href="/zh/topics/">按主题浏览 →</Link>
               <Link href="/zh/dataset/">数据集怎么用 →</Link>

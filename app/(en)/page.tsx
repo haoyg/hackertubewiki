@@ -95,6 +95,7 @@ export default function Home() {
             <Link href="/hackertube-claude-code"><span><strong>Understand the AI-assisted build</strong><small>Public facts and engineering lessons</small></span><ArrowRight size={18}/></Link>
             <Link href="/dataset"><span><strong>Work with the open dataset</strong><small>The files, the score formula, semantic search</small></span><ArrowRight size={18}/></Link>
             <Link href="/videos"><span><strong>Read the strongest videos</strong><small>The 72 strongest talks, one page each</small></span><ArrowRight size={18}/></Link>
+            <Link href="/channels"><span><strong>Browse the channels</strong><small>What Hacker News recommends, by publisher</small></span><ArrowRight size={18}/></Link>
           </aside>
         </div>
       </section>

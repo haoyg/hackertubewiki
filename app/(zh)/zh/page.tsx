@@ -129,6 +129,7 @@ export default function ZhHome() {
               <Link href="/zh/hackertube-claude-code/">它是怎么用 Claude Code 搭的 →</Link>
               <Link href="/zh/hackertube-vs-youtube/">和 YouTube 有什么区别 →</Link>
               <Link href="/zh/videos/">最强的 72 个视频 →</Link>
+              <Link href="/zh/channels/">最常被推荐的频道 →</Link>
               <Link href="/zh/faq/">常见问题（{24} 条）→</Link>
             </div>
             <p className="fine" style={{marginTop: '20px'}}>

@@ -20,6 +20,25 @@ const featuredVideos = [
     video => !derived.rankings.mostRecommended.some(other => other.vid === video.vid),
   ),
 ];
+const channelNotes = JSON.parse(readFileSync(new URL('../data/channel-notes.json', import.meta.url), 'utf8'));
+const channelList = Object.entries(channelNotes)
+  .map(([channel, note]) => {
+    const videos = new Map();
+    for (const category of derived.categories) {
+      for (const video of category.videos) {
+        if (video.channel === channel && !videos.has(video.vid)) videos.set(video.vid, video);
+      }
+    }
+    const list = [...videos.values()].sort((a, b) => b.score - a.score);
+    return {
+      channel,
+      slug: channel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
+      count: list.length,
+      top: list[0],
+    };
+  })
+  .filter(row => row.count >= 10)
+  .sort((a, b) => b.count - a.count);
 const topicPages = buildTopicPages(derived);
 const enTopicPages = buildEnTopicPages(derived);
 
@@ -181,6 +200,20 @@ const targets = [
     title: kind.title,
     subtitle: kind.description,
     kicker: 'HACKERTUBE 数据榜单',
+  })),
+  {file: 'public/og/channels.png', title: `The ${channelList.length} most recommended channels`, subtitle: 'Which channels Hacker News recommends — and which of their talks score highest', kicker: 'HACKERTUBE CHANNELS'},
+  {file: 'public/og/zh-channels.png', title: `最常被推荐的 ${channelList.length} 个频道`, subtitle: 'Hacker News 推荐了哪些频道 · 它们哪场演讲得分最高', kicker: 'HACKERTUBE 频道'},
+  ...channelList.map(row => ({
+    file: `public/og/channel-${row.slug}.png`,
+    title: row.channel,
+    subtitle: `${row.count} videos in the dataset · top: ${row.top?.title ?? ''}`,
+    kicker: 'HACKERTUBE CHANNEL',
+  })),
+  ...channelList.map(row => ({
+    file: `public/og/zh-channel-${row.slug}.png`,
+    title: row.channel,
+    subtitle: `数据集收录 ${row.count} 场视频 · 最高分：${row.top?.title ?? ''}`,
+    kicker: 'HACKERTUBE 频道',
   })),
   {file: 'public/og/videos.png', title: `The ${featuredVideos.length} strongest videos`, subtitle: 'One page each · the score · the Hacker News comments', kicker: 'HACKERTUBE VIDEOS'},
   {file: 'public/og/zh-videos.png', title: `最强的 ${featuredVideos.length} 个视频`, subtitle: '每个视频一页 · 推荐分 · HN 评论', kicker: 'HACKERTUBE 视频'},

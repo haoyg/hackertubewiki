@@ -46,6 +46,9 @@ public stats endpoint on 2026-12-14; the published dataset was generated 2026-10
 - [The 72 strongest videos](https://hackertube.wiki/videos/) — one page per video for the
   highest-scoring talks in the dataset: what the talk is, why Hacker News recommends it,
   its score and the comment people left
+- [The channels](https://hackertube.wiki/channels/) — one page per channel for the publishers
+  with the most videos in the dataset: what the channel is, which of its talks Hacker News
+  recommends and how they score
 - [About](https://hackertube.wiki/about/) · [Editorial policy](https://hackertube.wiki/editorial-policy/) ·
   [Privacy](https://hackertube.wiki/privacy/) · [Contact](https://hackertube.wiki/contact/)
 
@@ -61,6 +64,7 @@ number on those pages is traceable to the published rows.
 - [数据榜单](https://hackertube.wiki/zh/rankings/) — 推荐强度、讨论度、高产频道、年份分布
 - [开放数据集](https://hackertube.wiki/zh/dataset/) — 文件结构、字段说明与语义搜索用法
 - [精选视频页](https://hackertube.wiki/zh/videos/) — 得分最高的 72 个视频，每个一页：讲的是什么、为什么被推荐、推荐分与 HN 评论
+- [频道页](https://hackertube.wiki/zh/channels/) — 数据集中视频最多的频道，每个一页：这个频道是什么、哪些视频被推荐、推荐分与所属主题
 - [常见问题](https://hackertube.wiki/zh/faq/) — 中文问答，含中文界面、字幕与访问相关的诚实回答
 
 ## Sources

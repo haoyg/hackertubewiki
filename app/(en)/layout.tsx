@@ -103,6 +103,7 @@ export default function Layout({children}: {children: React.ReactNode}) {
               <Link href="/hackertube-vs-youtube">HackerTube vs YouTube</Link>
               <Link href="/rankings">Leaderboards</Link>
               <Link href="/videos">Video pages</Link>
+              <Link href="/channels">Channel pages</Link>
               <Link href="/dataset">Open dataset guide</Link>
               <Link href="/zh/" lang="zh-Hans">中文版</Link>
             </div>
