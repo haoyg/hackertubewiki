@@ -134,7 +134,8 @@ export default function EnRankingsIndex() {
             <p>
               HackerTube&rsquo;s official open dataset (ODC-By 1.0), generated {derived.generated},
               published at <a href={derived.source}>hackertube.org/data</a>. How to read and use it
-              is explained on the <Link href="/dataset/">open dataset page</Link>.
+              is explained on the <Link href="/dataset/">open dataset page</Link>. The strongest
+              videos also have <Link href="/videos/">a page of their own</Link>.
             </p>
           </section>
         </article>

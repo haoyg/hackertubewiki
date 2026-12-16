@@ -17,8 +17,23 @@ const videoTableLabels: VideoTableLabels = {
   level: levelLabel,
 };
 
-export function VideoTable({videos, caption}: {videos: Video[]; caption: string}) {
-  return <SharedVideoTable videos={videos} caption={caption} labels={videoTableLabels} />;
+export function VideoTable({
+  videos,
+  caption,
+  videoHref,
+}: {
+  videos: Video[];
+  caption: string;
+  videoHref?: (video: Video) => string | undefined;
+}) {
+  return (
+    <SharedVideoTable
+      videos={videos}
+      caption={caption}
+      labels={videoTableLabels}
+      videoHref={videoHref}
+    />
+  );
 }
 
 const quoteLabels: QuoteLabels = {

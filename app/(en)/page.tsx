@@ -94,6 +94,7 @@ export default function Home() {
             <Link href="/hackertube-vs-youtube"><span><strong>Decide when to use it</strong><small>HackerTube and YouTube compared</small></span><ArrowRight size={18}/></Link>
             <Link href="/hackertube-claude-code"><span><strong>Understand the AI-assisted build</strong><small>Public facts and engineering lessons</small></span><ArrowRight size={18}/></Link>
             <Link href="/dataset"><span><strong>Work with the open dataset</strong><small>The files, the score formula, semantic search</small></span><ArrowRight size={18}/></Link>
+            <Link href="/videos"><span><strong>Read the strongest videos</strong><small>The 60 highest-scoring talks, one page each</small></span><ArrowRight size={18}/></Link>
           </aside>
         </div>
       </section>

@@ -4,6 +4,7 @@ import {articles as zhArticles, faq as zhFaq, zhUpdated} from './zh/content';
 import {zhStaticPages} from './zh/pages';
 import {derived, topicPages} from './zh/topics';
 import {topicPages as enTopicPages} from './en/topics';
+import {featuredVideos} from './video-pages';
 
 export type Route = {
   path: string;
@@ -29,6 +30,13 @@ const englishRoutes: Route[] = [
   {path: 'topics', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
   {path: 'dataset', lastModified: derived.generated, priority: 0.7, changeFrequency: 'monthly'},
   {path: 'rankings', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
+  {path: 'videos', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
+  ...featuredVideos.map(video => ({
+    path: `videos/${video.vid}`,
+    lastModified: derived.generated,
+    priority: 0.6,
+    changeFrequency: 'monthly' as const,
+  })),
   ...['most-recommended', 'most-discussed', 'top-channels', 'by-year', 'recent'].map(kind => ({
     path: `rankings/${kind}`,
     lastModified: derived.generated,
@@ -88,6 +96,13 @@ const chineseRoutes: Route[] = [
     changeFrequency: 'weekly' as const,
   })),
   {path: 'zh/dataset', lastModified: derived.generated, priority: 0.7, changeFrequency: 'monthly'},
+  {path: 'zh/videos', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
+  ...featuredVideos.map(video => ({
+    path: `zh/videos/${video.vid}`,
+    lastModified: derived.generated,
+    priority: 0.6,
+    changeFrequency: 'monthly' as const,
+  })),
   ...Object.entries(zhStaticPages).map(([slug, page]) => ({
     path: `zh/${slug}`,
     lastModified: page.updated,

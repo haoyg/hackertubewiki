@@ -14,6 +14,7 @@ import {
   topicTitle,
 } from '../../../../lib/en/topics';
 import {EnBreadcrumb, QuoteList, VideoTable} from '../../parts';
+import {featuredPath} from '../../../../lib/video-pages';
 
 export const dynamicParams = false;
 
@@ -249,7 +250,8 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
               The order comes from the <code>score</code> field in the official dataset: the number of
               months in which the video was recommended, with a strong recommendation counting extra.
               HN comments are the number of labeled comments. The links point at the original YouTube
-              videos; this page hosts none of them.
+              videos; this page hosts none of them. The strongest videos also have a page of their
+              own on this wiki, and those titles link to it.
             </p>
             <VideoTable
               videos={videos}
@@ -258,6 +260,7 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
                   ? `Videos in the ${name} area, by Hacker News recommendation strength`
                   : `Videos in the ${name} category, by Hacker News recommendation strength`
               }
+              videoHref={video => featuredPath(video.vid, 'en')}
             />
           </section>
 
@@ -351,6 +354,7 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
             </p>
             <div className="related">
               <Link href="/rankings/">The leaderboards →</Link>
+              <Link href="/videos/">The 60 strongest videos →</Link>
               <Link href="/dataset/">How to use the open dataset →</Link>
             </div>
           </section>

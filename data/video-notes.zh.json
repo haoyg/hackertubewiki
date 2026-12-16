@@ -1,0 +1,182 @@
+{
+  "fNk_zzaMoSs": {
+    "note": "Hacker News 上公认的线性代数入门首选：3Blue1Brown 用动画把向量、投影这些概念讲得直观，很多人说看完才真正看懂课本里的公式，正好与教材互补。"
+  },
+  "FITJMJjASUs": {
+    "note": "Hacker News 反复推荐的编程演讲之一，也被列为最好看、最有意思的一场：Jim Weirich 用讲 Y combinator 的方式讲函数式编程，即使不用 Ruby 的人也会觉得 Y combinator 一下子讲通了。"
+  },
+  "NGFhc8R_uO4": {
+    "note": "Hacker News 多次称它是讲芯片制造最深入的一次入门：独立工程师 Andor Gafotas 亲自主讲，有一种敬畏感；被抱怨的唯一一点，是没有更新版本。"
+  },
+  "Unzc731iCUY": {
+    "note": "Hacker News 把它当成讲演讲与表达的教科书级课程，几乎人人都推荐。"
+  },
+  "VMj-3S1tku0": {
+    "note": "Hacker News 认为这是真正理解反向传播与神经网络的最佳起点：Karpathy 先用直觉讲清「为什么」，再把每一步都写成代码。"
+  },
+  "aMcJ1Jvtef0": {
+    "note": "Hacker News 多次推荐为限色调像素美术与调色板循环的大师课，讲者是《Loom》与《猴岛》之后的艺术家。"
+  },
+  "qCGofLIzX6g": {
+    "note": "这是 Hacker News 回答「为什么 Python 很难再快」时的标准答案，也常被做 JIT 与替代运行时的工程师推荐。"
+  },
+  "DovunOxlY1k": {
+    "note": "Hacker News 多次称它是讲波与传输线行为最清楚的一次入门，比很多现代的科普视频都更好。"
+  },
+  "JTfhYyTuT44": {
+    "note": "Hacker News 把它当成解释人为什么会落入阴谋论的权威而温和的纪录片。"
+  },
+  "NNnIGh9g6fA": {
+    "note": "Hacker News 上被持续推荐的斯坦福讲座系列之一，被誉为既有趣又让人大开眼界：从多个尺度看人类行为。"
+  },
+  "PHe0bXAIuk0": {
+    "note": "Hacker News 多次推荐为普通人理解债务、信用与经济周期的最佳科普。"
+  },
+  "8bZh5LMaSmE": {
+    "note": "Hacker News 把它列为学习重构与「错误抽象」原则的一线演讲，十年来被反复推荐。"
+  },
+  "spUNpyF58BY": {
+    "note": "Hacker News 默认的傅里叶变换直觉解释，很多人说正是这个视频让它终于讲通了。"
+  },
+  "yYAw79386WI": {
+    "note": "被公认为教学杰作，也是解释差速器最好的视频之一，被一次又一次地推荐。"
+  },
+  "JvBT4XBdoUE": {
+    "note": "Hacker News 最喜欢的 Elixir 与 BEAM 入门演讲，被认为说服了许多人改用它们。"
+  },
+  "SxdOUGdseq4": {
+    "note": "公认的「软件复杂度」经典演讲，被不断分享，也被推荐给任何语言的程序员。"
+  },
+  "dEaecUuEqfc": {
+    "note": "Hacker News 评论者反复推荐，说这是终于让量子力学讲通的那一场，对程序员尤其如此。"
+  },
+  "rStL7niR7gs": {
+    "note": "Hacker News 把它当成解释权力与政治激励如何运作的标准短片，可以套用到政府、公司与职场。"
+  },
+  "vtIzMaLkCaM": {
+    "note": "Hacker News 用户多次说它改变了自己写东西的方式，称之为远超学术用途的大师课。"
+  },
+  "SCAGc-rkIfo": {
+    "note": "被反复称为理解 ADHD 的最佳方式，也被推荐给任何打算评论它的人先看一遍。"
+  },
+  "8aGhZQkoFbQ": {
+    "note": "Hacker News 评论者反复称它是解释 JavaScript 事件循环最好的视频，也是动手写异步代码之前该先看的一个。"
+  },
+  "xAoljeRJ3lU": {
+    "note": "Hacker News 上关于配色与色彩感知问题的首选推荐，评论者说它有趣、简短、清楚，是最爱的演讲之一。"
+  },
+  "aircAruvnKk": {
+    "note": "Hacker News 把它当成学习神经网络的标准第一站，因为它把数学讲得直观。"
+  },
+  "7J52mDjZzto": {
+    "note": "Hacker News 默认推荐：用友好而透彻的方式讲热泵，以及它们为什么这么高效。"
+  },
+  "XXBxV6-zamM": {
+    "note": "Hacker News 常推荐，视为有意思又真实的辛克莱与 Acorn 之争的戏剧化再现——ARM 正是从这段故事里长出来的。"
+  },
+  "aVwxzDHniEw": {
+    "note": "Hacker News 多次称其为 YouTube 上最好的数学与图形讲解之一，架起了游戏开发与数学之间的桥。"
+  },
+  "eJ3RzGoQC4s": {
+    "note": "Hacker News 强烈推荐的开窍之作：讲透了营销心理学，以及消费社会是如何被设计出来的。"
+  },
+  "o_AIw9bGogo": {
+    "note": "关于 systemd 最受推荐、也最平衡的解读，出自 BSD 的视角，systemd 之争里常被转给吵得不可开交的人。"
+  },
+  "5f9R9MtkpqM": {
+    "note": "Hacker News 评论者多次说它改变了自己听政治演讲的方式，也推荐它来理解：对手并不只是愚蠢。"
+  },
+  "AdNJ3fydeao": {
+    "note": "最受推荐的 Svelte 入门演讲，被认为直接推动了它的流行。"
+  },
+  "LQRAfJyEsko": {
+    "note": "Hacker News 评论者常常用力推荐，说这是想看清工厂化养殖真相该看的那部片子，有人说它改变了自己的饮食习惯。"
+  },
+  "cIQ9IXSUzuM": {
+    "note": "Hacker News 称它是拆穿发烧友迷思与「阶梯式」误解的金标准，也被推荐为数字音频的入门。"
+  },
+  "kpk2tdsPh0A": {
+    "note": "被公认为挖游戏内部机制的传奇深挖，讲得清楚又幽默，也是这个频道的入门作。"
+  },
+  "IcgmSRJHu_8": {
+    "note": "Hacker News 反复推荐，认为它改变了人们建模数据的方式，思路远远超出 Elm，适用于任何类型化语言。"
+  },
+  "L0KuAx1COEk": {
+    "note": "被反复推荐为最好的聚变物理入门：既能看懂聚变相关的新闻，也能理解高温超导磁体为什么重要。"
+  },
+  "NOAgplgTxfc": {
+    "note": "Hacker News 一次次回到这场讲座，认为它是理解临床抑郁最好的单次介绍。"
+  },
+  "jvPPXbo87ds": {
+    "note": "想真正搞懂贝塞尔曲线与样条的人的首选推荐，评论者反复称其为最好的编程类科普视频之一。"
+  },
+  "HyznrdDSSGM": {
+    "note": "Hacker News 反复推荐这个系列，认为它是理解 CPU 如何工作的最好方式，Ben Eater 的教学尤其清楚。"
+  },
+  "kBdfcR-8hEY": {
+    "note": "Hacker News 上被最频繁推荐的在线讲座系列之一，因为它给人提供了审视伦理立场的词汇，以及桑德尔出色的教学。"
+  },
+  "5SaFTm2bcac": {
+    "note": "HN 常青推荐：每当谈到采样、版权或音乐史就会被提起来，常被形容为必看。"
+  },
+  "QNznD9hMEh0": {
+    "note": "Hacker News 推荐为目前最容易找到的西蒙斯访谈，其中他谈运气、以及谦逊地对待成功的方式尤其突出。"
+  },
+  "ar9WRwCiSr0": {
+    "note": "被称赞为天才、冷幽默又有创意的硬件 hack，也是入门 Tom7 视频的好起点。"
+  },
+  "dBnniua6-oM": {
+    "note": "Hacker News 上被转发最多的 YouTube 视频，被推荐为深入解释果糖代谢的材料。"
+  },
+  "otbnC2zE2rw": {
+    "note": "Hacker News 评论者推荐给所有在问「要不要自举创业」的人：关于自举、SaaS 定价，以及自举与融资之间的取舍。"
+  },
+  "LIb3L4vKZ7U": {
+    "note": "Hacker News 反复推荐：一场关于分配器设计与可组合泛型编程的、有趣又开脑的演讲。"
+  },
+  "040ejWnFkj0": {
+    "note": "在自动驾驶与 Waymo 的讨论串里常被当作主要反方观点推荐：篇幅偏长但值得的、关于无人驾驶如何改变城市的视频随笔。"
+  },
+  "F_Riqjdh2oM": {
+    "note": "Hacker News 上最常被推荐的量子计算起点，因为它不靠民科说辞，只需要一点线性代数。"
+  },
+  "Fy0aCDmgnxg": {
+    "note": "关于游戏手感与打磨的首选推荐，被 Hacker News 列为做交互的人最该看的演讲之一。"
+  },
+  "HxaD_trXwRE": {
+    "note": "Hacker News 多年来不断回看它，把它当作写词法分析器的优雅入门，即使没有解析器背景也跟得上。"
+  },
+  "RjD1aLm4Thg": {
+    "note": "Hacker News 常称它令人脑洞大开，并推荐它作为 Levin 关于生物电与再生的入门。"
+  },
+  "_rBO8neWw04": {
+    "note": "Hacker News 反复推荐为关于洗碗机用法的权威解读，看了会改变想法，虽然超过 30 分钟。"
+  },
+  "D1R-jKKp3NA": {
+    "note": "Hacker News 多年来一直回看，把它当作送给毕业生、创始人，以及处在职业路口的人的励志演讲。"
+  },
+  "OyfBQmvr2Hc": {
+    "note": "Hacker News 反复推荐这场精彩的演讲：它推导出 Lisp 的精髓，并展示了 miniKanren 式的程序合成。"
+  },
+  "ZK3O402wf1c": {
+    "note": "Hacker News 默认推荐的线性代数学习路径，Strang 的教学被广泛称赞，也被认为能建立对机器学习真正有用的理解。"
+  },
+  "B1J2RMorJXM": {
+    "note": "Hacker News 称它是了解阿波罗制导计算机的必修内容，赞赏讲者的热情，以及对可重启、健壮软件设计的清晰叙述。"
+  },
+  "LnzuMJLZRdU": {
+    "note": "Hacker News 反复推荐为从第一性原理理解 CPU 与计算机的最佳动手教程。"
+  },
+  "4fFDFbi3toc": {
+    "note": "Hacker News 把它当成模拟测试的经典演讲，也是严谨测试能走多远的惊人例子。"
+  },
+  "7Pq-S557XQU": {
+    "note": "Hacker News 十年来一直推荐为解释自动化与失业的标准说明，不过也有人以过度自信的预测为例提出质疑。"
+  },
+  "BLGFriOKz6U": {
+    "note": "Hacker News 反复推荐为公开资料中对 iCloud 钥匙串、以及苹果设备与云端安全设计最深入的剖析。"
+  },
+  "EZ05e7EMOLM": {
+    "note": "Hacker News 多次称它为最好的测试主题演讲，很多人说它改变了自己对待测试、mock 与「单元」意义的方式。"
+  }
+}

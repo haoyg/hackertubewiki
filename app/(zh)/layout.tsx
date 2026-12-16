@@ -157,6 +157,7 @@ export default function ZhLayout({children}: {children: React.ReactNode}) {
                 </Link>
               ))}
               <Link href="/zh/dataset/">开放数据集说明</Link>
+              <Link href="/zh/videos/">精选视频页</Link>
             </div>
             <div>
               <strong>本站信息</strong>

@@ -14,6 +14,7 @@ import {
 import {readFileSync} from 'node:fs';
 
 const derived = JSON.parse(readFileSync(new URL('../data/derived.json', import.meta.url), 'utf8'));
+const featuredVideos = derived.rankings.mostRecommended;
 const topicPages = buildTopicPages(derived);
 const enTopicPages = buildEnTopicPages(derived);
 
@@ -175,6 +176,20 @@ const targets = [
     title: kind.title,
     subtitle: kind.description,
     kicker: 'HACKERTUBE 数据榜单',
+  })),
+  {file: 'public/og/videos.png', title: 'The 60 most recommended videos', subtitle: 'One page each · the score · the Hacker News comments', kicker: 'HACKERTUBE VIDEOS'},
+  {file: 'public/og/zh-videos.png', title: '被推荐最多的 60 个视频', subtitle: '每个视频一页 · 推荐分 · HN 评论', kicker: 'HACKERTUBE 视频'},
+  ...featuredVideos.map(video => ({
+    file: `public/og/video-${video.vid}.png`,
+    title: video.title,
+    subtitle: `${video.channel}${video.year ? ` · ${video.year}` : ''} · score ${video.score} · ${video.mentions} HN comments`,
+    kicker: 'HACKERTUBE VIDEO',
+  })),
+  ...featuredVideos.map(video => ({
+    file: `public/og/zh-video-${video.vid}.png`,
+    title: video.title,
+    subtitle: `${video.channel}${video.year ? ` · ${video.year}` : ''} · score ${video.score} · ${video.mentions} 条 HN 评论`,
+    kicker: 'HACKERTUBE 视频',
   })),
 ];
 

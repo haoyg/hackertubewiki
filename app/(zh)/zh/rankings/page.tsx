@@ -131,7 +131,8 @@ export default function ZhRankingsIndex() {
             <p>
               HackerTube 官方开放数据集（ODC-By 1.0），生成于 {derived.generated}，见{' '}
               <a href={derived.source}>hackertube.org/data</a>。用法说明见{' '}
-              <Link href="/zh/dataset/">数据集怎么用</Link>。
+              <Link href="/zh/dataset/">数据集怎么用</Link>。得分最高的那些视频另有{' '}
+              <Link href="/zh/videos/">单独的页面</Link>。
             </p>
           </section>
         </article>

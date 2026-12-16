@@ -5,6 +5,7 @@ import {siteUrl, siteName} from '../../../../../lib/site';
 import {derived, rankings} from '../../../../../lib/zh/topics';
 import {rankingBySlug, rankingKinds} from '../../../../../lib/zh/meta';
 import {QuoteList, VideoTable, ZhBreadcrumb} from '../../parts';
+import {featuredPath} from '../../../../../lib/video-pages';
 
 export const dynamicParams = false;
 
@@ -265,6 +266,7 @@ export default async function ZhRankingPage({params}: {params: Promise<{kind: st
                 <VideoTable
                   videos={list}
                   caption={`${page.label}（按${kind === 'most-discussed' ? 'HN 提及数' : '推荐强度'}排序）`}
+                  videoHref={video => featuredPath(video.vid, 'zh')}
                 />
                 <QuoteList videos={list} />
               </>
@@ -303,6 +305,7 @@ export default async function ZhRankingPage({params}: {params: Promise<{kind: st
             <h2>继续浏览</h2>
             <div className="related">
               <Link href="/zh/rankings/">全部榜单 →</Link>
+              <Link href="/zh/videos/">最强的 60 个视频 →</Link>
               <Link href="/zh/topics/">按主题浏览 →</Link>
               <Link href="/zh/dataset/">数据集怎么用 →</Link>
             </div>

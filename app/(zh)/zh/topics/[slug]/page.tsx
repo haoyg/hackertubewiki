@@ -14,6 +14,7 @@ import {
   topicTitle,
 } from '../../../../../lib/zh/topics';
 import {QuoteList, VideoTable, ZhBreadcrumb} from '../../parts';
+import {featuredPath} from '../../../../../lib/video-pages';
 
 export const dynamicParams = false;
 
@@ -248,7 +249,8 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
             <p>
               排序依据是官方数据集中的 <code>score</code> 字段：视频被推荐的月份数，
               强推荐（strong recommendation）额外加权。HN 讨论是标注过的评论条数。
-              视频链接指向 YouTube 原片，本页不托管任何视频。
+              视频链接指向 YouTube 原片，本页不托管任何视频。得分最高的那些视频在本站另有单独页面，
+              这些标题会直接链过去。
             </p>
             <VideoTable
               videos={videos}
@@ -257,6 +259,7 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
                   ? `${name}领域视频排行（按 Hacker News 推荐强度）`
                   : `${name}分类视频排行（按 Hacker News 推荐强度）`
               }
+              videoHref={video => featuredPath(video.vid, 'zh')}
             />
           </section>
 
@@ -358,6 +361,7 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
             </p>
             <div className="related">
               <Link href="/zh/rankings/">数据榜单 →</Link>
+              <Link href="/zh/videos/">最强的 60 个视频 →</Link>
               <Link href="/zh/dataset/">开放数据集怎么用 →</Link>
             </div>
           </section>

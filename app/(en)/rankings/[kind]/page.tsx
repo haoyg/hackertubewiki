@@ -5,6 +5,7 @@ import {siteUrl, siteName} from '../../../../lib/site';
 import {derived, rankings} from '../../../../lib/en/topics';
 import {rankingBySlug, rankingKinds} from '../../../../lib/en/meta';
 import {EnBreadcrumb, QuoteList, VideoTable} from '../../parts';
+import {featuredPath} from '../../../../lib/video-pages';
 
 export const dynamicParams = false;
 
@@ -272,6 +273,7 @@ export default async function EnRankingPage({params}: {params: Promise<{kind: st
                   caption={`${page.label}, ordered by ${
                     kind === 'most-discussed' ? 'Hacker News mentions' : 'recommendation strength'
                   }`}
+                  videoHref={video => featuredPath(video.vid, 'en')}
                 />
                 <QuoteList videos={list} />
               </>
@@ -313,6 +315,7 @@ export default async function EnRankingPage({params}: {params: Promise<{kind: st
             <h2>Keep browsing</h2>
             <div className="related">
               <Link href="/rankings/">Every leaderboard →</Link>
+              <Link href="/videos/">The 60 strongest videos →</Link>
               <Link href="/topics/">Browse by topic →</Link>
               <Link href="/dataset/">How to use the dataset →</Link>
             </div>

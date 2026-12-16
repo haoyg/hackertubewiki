@@ -50,10 +50,13 @@ export function VideoTable({
   videos,
   caption,
   labels,
+  videoHref,
 }: {
   videos: Video[];
   caption: string;
   labels: VideoTableLabels;
+  /** The page of this video inside the wiki, when it has one. */
+  videoHref?: (video: Video) => string | undefined;
 }) {
   return (
     <div className="tableScroll">
@@ -69,21 +72,33 @@ export function VideoTable({
           </tr>
         </thead>
         <tbody>
-          {videos.map(video => (
-            <tr key={video.vid}>
-              <th scope="row">
-                <a href={video.url} rel="nofollow noopener" target="_blank">{video.title}</a>
-                {video.level && <span className="tag">{labels.level[video.level] ?? video.level}</span>}
-                {video.contentType && (
-                  <span className="tag">{labels.contentType[video.contentType] ?? video.contentType}</span>
-                )}
-              </th>
-              <td>{video.channel}</td>
-              <td>{video.year ?? '—'}</td>
-              <td className="num">{video.score}</td>
-              <td className="num">{video.mentions}</td>
-            </tr>
-          ))}
+          {videos.map(video => {
+            const page = videoHref?.(video);
+            return (
+              <tr key={video.vid}>
+                <th scope="row">
+                  {page ? (
+                    <>
+                      <Link href={page}>{video.title}</Link>{' '}
+                      <a className="fine" href={video.url} rel="nofollow noopener" target="_blank">
+                        YouTube
+                      </a>
+                    </>
+                  ) : (
+                    <a href={video.url} rel="nofollow noopener" target="_blank">{video.title}</a>
+                  )}
+                  {video.level && <span className="tag">{labels.level[video.level] ?? video.level}</span>}
+                  {video.contentType && (
+                    <span className="tag">{labels.contentType[video.contentType] ?? video.contentType}</span>
+                  )}
+                </th>
+                <td>{video.channel}</td>
+                <td>{video.year ?? '—'}</td>
+                <td className="num">{video.score}</td>
+                <td className="num">{video.mentions}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

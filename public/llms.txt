@@ -43,6 +43,9 @@ public stats endpoint on 2026-12-14; the published dataset was generated 2026-10
   year distribution and the videos still being recommended
 - [The open dataset](https://hackertube.wiki/dataset/) — the seven files, the score formula,
   the stance labels, the semantic vectors and the official stats endpoints
+- [The 60 strongest videos](https://hackertube.wiki/videos/) — one page per video for the
+  highest-scoring talks in the dataset: what the talk is, why Hacker News recommends it,
+  its score and the comment people left
 - [About](https://hackertube.wiki/about/) · [Editorial policy](https://hackertube.wiki/editorial-policy/) ·
   [Privacy](https://hackertube.wiki/privacy/) · [Contact](https://hackertube.wiki/contact/)
 
@@ -57,6 +60,7 @@ number on those pages is traceable to the published rows.
 - [主题目录](https://hackertube.wiki/zh/topics/) — 16 个领域、150 个主题分类，其中 145 个有独立页面；每个主题页都有中文描述、推荐语录与「编辑观察」
 - [数据榜单](https://hackertube.wiki/zh/rankings/) — 推荐强度、讨论度、高产频道、年份分布
 - [开放数据集](https://hackertube.wiki/zh/dataset/) — 文件结构、字段说明与语义搜索用法
+- [精选视频页](https://hackertube.wiki/zh/videos/) — 得分最高的 60 个视频，每个一页：讲的是什么、为什么被推荐、推荐分与 HN 评论
 - [常见问题](https://hackertube.wiki/zh/faq/) — 中文问答，含中文界面、字幕与访问相关的诚实回答
 
 ## Sources
