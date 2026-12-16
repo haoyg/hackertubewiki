@@ -69,6 +69,25 @@ const files = [
   },
 ];
 
+const faqs = [
+  {
+    question: 'HackerTube 的开放数据集怎么下载？',
+    answer: '在 hackertube.org/data 下载整包 hackertube-data.zip（约 17 MB），也可以直接取单个文件，比如 videos.jsonl 或 mentions.jsonl。不需要 API key，许可 ODC-By 1.0，可自由使用和再分发。',
+  },
+  {
+    question: 'score 是什么意思，是怎么算出来的？',
+    answer: 'score = 被推荐过的月份数 + 0.5 × 出现过强推荐的月份数。一个视频在 5 个不同月份被推荐、其中 2 个月是强推荐，score 就是 6。这是 HackerTube 自己的排序信号。',
+  },
+  {
+    question: '数据集里有 YouTube 的播放量、点赞数吗？',
+    answer: '没有。YouTube 自己的元数据没有随数据集分发，因为 YouTube API 的条款不允许。要拿到这些数据，需要自己申请一个免费的 YouTube Data API key。',
+  },
+  {
+    question: '用这个数据集能做语义搜索吗？',
+    answer: '可以。embeddings.npy 是 6,454 × 384 的 float16 矩阵，已做 L2 归一化，来自 BAAI/bge-small-en-v1.5。用同一个模型把查询句编码成向量，点积就是相似度，不需要任何 API key。',
+  },
+];
+
 export default function ZhDatasetPage() {
   const json = {
     '@context': 'https://schema.org',
@@ -78,6 +97,46 @@ export default function ZhDatasetPage() {
         itemListElement: [
           {'@type': 'ListItem', position: 1, name: '首页', item: `${siteUrl}/zh/`},
           {'@type': 'ListItem', position: 2, name: '开放数据集', item: `${siteUrl}/zh/dataset/`},
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${siteUrl}/zh/dataset/#faq`,
+        inLanguage: 'zh-CN',
+        isPartOf: {'@id': `${siteUrl}/#website`},
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'HackerTube 的开放数据集怎么下载？',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: '在 hackertube.org/data 下载整包 hackertube-data.zip（约 17 MB），也可以直接取单个文件，比如 videos.jsonl 或 mentions.jsonl。不需要 API key，许可 ODC-By 1.0，可自由使用和再分发。',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'score 是什么意思，是怎么算出来的？',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'score = 被推荐过的月份数 + 0.5 × 出现过强推荐的月份数。一个视频在 5 个不同月份被推荐、其中 2 个月是强推荐，score 就是 6。这是 HackerTube 自己的排序信号。',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: '数据集里有 YouTube 的播放量、点赞数吗？',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: '没有。YouTube 自己的元数据没有随数据集分发，因为 YouTube API 的条款不允许。要拿到这些数据，需要自己申请一个免费的 YouTube Data API key。',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: '用这个数据集能做语义搜索吗？',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: '可以。embeddings.npy 是 6,454 × 384 的 float16 矩阵，已做 L2 归一化，来自 BAAI/bge-small-en-v1.5。用同一个模型把查询句编码成向量，点积就是相似度，不需要任何 API key。',
+            },
+          },
         ],
       },
       {
@@ -140,6 +199,7 @@ export default function ZhDatasetPage() {
           <a href="#embedding">语义搜索</a>
           <a href="#pitfalls">使用前要知道的事</a>
           <a href="#api">官方统计接口</a>
+          <a href="#faq">常见问题</a>
         </aside>
         <article>
           <div className="answerBox">
@@ -348,6 +408,16 @@ print([ids[i] for i in np.argsort(-sims)[1:6]])`}</code>
               计数会随归档重跑而变化，所以引用时必须带上读取日期。本 wiki 的数字统一标注为{' '}
               {derived.generated} 的数据集快照。
             </p>
+          </section>
+
+          <section id="faq">
+            <h2>关于数据集的常见问题</h2>
+            {faqs.map(item => (
+              <details className="faq" key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
           </section>
 
           <section id="sources" className="editorNote">
