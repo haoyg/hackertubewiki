@@ -291,6 +291,8 @@ Deployed to Cloudflare Pages (2,214 files uploaded, 363 of them already uploaded
 
 One question that stayed unanswered for the analytics: enabling Cloudflare Web Analytics through the API. The Pages project write accepts `build_config.web_analytics_tag` as a string and then answers `8000000` (unknown error), and every RUM endpoint answers `10001` — the deploy token carries `pages:write` but no analytics scope, so the dashboard toggle remains the only route in.
 
+The leaderboards and the two dataset pages answer their own questions. Each list carries four questions built from the rows on the page — which video leads, how the score is computed, whether the mention count is the whole discussion — and the `FAQPage` graph is declared for the machine readers. The Chinese edition got the same blocks, which is the version Baidu reads.
+
 ## Verification record — November 3, 2026
 
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
