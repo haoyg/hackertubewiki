@@ -45,7 +45,7 @@ repeated cross-posting — read the notes before submitting.
 | English area page (example) | `https://hackertube.wiki/topics/ai-and-data/?utm_source=lobsters&utm_medium=post&utm_campaign=p1` |
 | English topic page (example) | `https://hackertube.wiki/topics/machine-learning/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
 | What HackerTube is | `https://hackertube.wiki/what-is-hackertube/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
-| The open dataset reference | `https://hackertube.wiki/zh/dataset/?utm_source=devto&utm_medium=post&utm_campaign=p1` |
+| The open dataset reference | `https://hackertube.wiki/dataset/?utm_source=devto&utm_medium=post&utm_campaign=p1` |
 | Chinese edition | `https://hackertube.wiki/zh/` |
 
 Swap `utm_source` for the platform actually used. The campaign stays `p1`.
@@ -213,7 +213,7 @@ I built a topic-by-topic reader for it - 161 topic pages, each with the
 official category description, the videos ranked by that score, and the original
 recommendation comments quoted verbatim. Independent and unofficial.
 
-https://hackertube.wiki/zh/dataset/
+https://hackertube.wiki/dataset/
 ```
 
 Notes: Dev.to's default canonical is the post itself, which is correct here.

@@ -27,6 +27,7 @@ const englishRoutes: Route[] = [
   })),
   {path: 'faq', lastModified: faq.updated, priority: 0.8, changeFrequency: 'monthly'},
   {path: 'topics', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
+  {path: 'dataset', lastModified: derived.generated, priority: 0.7, changeFrequency: 'monthly'},
   ...enTopicPages.map(page => {
     // The bigger the category, the more of the archive it carries; the smaller
     // ones sit lower in the sitemap.

@@ -154,6 +154,7 @@ const targets = [
     kicker: page.kind === 'area' ? 'HACKERTUBE 数据主题' : 'HACKERTUBE 主题分类',
   })),
   {file: 'public/og/topics.png', title: 'Every HackerTube topic', subtitle: `${derived.stats.areas} areas · ${derived.stats.categories} categories`, kicker: 'HACKERTUBE DATA TOPICS'},
+  {file: 'public/og/dataset.png', title: 'The HackerTube open dataset', subtitle: 'The files · the score formula · semantic search', kicker: 'HACKERTUBE OPEN DATA'},
   ...enTopicPages.map(page => ({
     file: `public/og/topic-${page.slug}.png`,
     title: enTopicTitle(page),

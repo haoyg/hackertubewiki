@@ -104,6 +104,7 @@ const sample = [
   '/zh/rankings/',
   '/zh/rankings/most-recommended/',
   '/zh/dataset/',
+  '/dataset/',
   '/zh/about/',
   '/topics/',
   '/topics/ai-and-data/',
