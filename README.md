@@ -1,6 +1,6 @@
 # HackerTube Wiki
 
-Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 351 statically rendered routes: editorial articles, trust pages, 322 topic pages in two languages, 5 leaderboards, a dataset reference and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
+Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 358 statically rendered routes: editorial articles, trust pages, 322 topic pages in two languages, 10 leaderboards, 2 dataset reference pages and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
 
 The Chinese edition is the primary one. Every number on the topic pages and leaderboards comes from the official ODC-By dataset and is reproducible with `scripts/build-data.mjs`.
 
@@ -94,7 +94,7 @@ Update editorial dates only after an actual review.
 
 ## Search operations
 
-Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 351 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
+Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 358 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
 
 The site covers the branded and adjacent queries around HackerTube, the open dataset and the Claude Code build. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised. Google retired FAQ rich results for most sites in August 2023, so the FAQ structured data is kept for machine extraction rather than for rich snippets.
 
@@ -273,6 +273,23 @@ Two things had to be untangled to get here, and both are worth writing down:
 - **The search consoles.** Chrome binds an encrypted session cookie to the profile folder it was created in, so a copy of the owner's profile opens signed out and the copied cookies are discarded (3,533 cookies in the original, 3 in the copy, all of them anonymous). The workable arrangement is a profile that is signed in *once, in place* and then reused — see "Signing in to the search engines" above.
 
 Two facts about this machine that were wrong before and are now settled: `www.googleapis.com` cannot be reached directly from this network, but the local proxy on `127.0.0.1:7897` does reach it, so the Search Console API and the Search Console interface are both usable from here; and Cloudflare's Web Analytics cannot be switched on with the OAuth token, because the RUM endpoints need the Account Analytics Read scope and the Pages project write answers `8000000` for `build_config.web_analytics_tag`. The dashboard toggle is the remaining route for analytics.
+
+## Verification record — December 16, 2026 (the English edition gets the dataset page and the leaderboards)
+
+The English site was missing the two parts of the Chinese edition that answer the most direct English questions: the reference page for the open dataset, and the leaderboards. Both are live now, and the site grew from 351 to 358 routes.
+
+- `/dataset/` — the English counterpart of `/zh/dataset/`, with its own title, description, social image and hreflang pair. The English off-site draft used to point at the Chinese URL; it points at the English one now.
+- `/rankings/` and the five lists under it — the same derived data as the Chinese leaderboards, with the English titles, answers and counting rules in `lib/en/meta.ts`. The Chinese pages now declare their English counterparts as hreflang.
+
+The English FAQ entry about the open data now points at `/dataset/`, the page is in the navigation and the footer, and the topic index links to the leaderboards.
+
+`SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 358 routes — unique metadata, per-page social images, `html lang`, hreflang pairs, the entity/article/FAQ JSON-LD, the internal links, the sitemap, robots, the RSS feeds, llms.txt and the social image assets.
+
+Deployed to Cloudflare Pages (2,214 files uploaded, 363 of them already uploaded), deployment `90a3f1f1` serving commit `700466c`. Live checks: `/dataset/`, `/rankings/` and `/rankings/most-recommended/` answer 200.
+
+`node scripts/indexnow.mjs`: 358 URLs submitted to IndexNow, 200.
+
+One question that stayed unanswered for the analytics: enabling Cloudflare Web Analytics through the API. The Pages project write accepts `build_config.web_analytics_tag` as a string and then answers `8000000` (unknown error), and every RUM endpoint answers `10001` — the deploy token carries `pages:write` but no analytics scope, so the dashboard toggle remains the only route in.
 
 ## Verification record — November 3, 2026
 

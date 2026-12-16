@@ -38,13 +38,19 @@ public stats endpoint on 2026-12-14; the published dataset was generated 2026-10
   English: 16 areas and 150 categories, each with its own page, the ranked videos, the
   original Hacker News recommendation quotes and the questions that page answers about
   its own subject
+- [HackerTube leaderboards](https://hackertube.wiki/rankings/) — the same five lists the
+  Chinese edition has, in English: most recommended, most discussed, top channels, the
+  year distribution and the videos still being recommended
+- [The open dataset](https://hackertube.wiki/dataset/) — the seven files, the score formula,
+  the stance labels, the semantic vectors and the official stats endpoints
 - [About](https://hackertube.wiki/about/) · [Editorial policy](https://hackertube.wiki/editorial-policy/) ·
   [Privacy](https://hackertube.wiki/privacy/) · [Contact](https://hackertube.wiki/contact/)
 
 ## 中文站（Chinese edition）
 
-The Chinese edition at https://hackertube.wiki/zh/ is the primary one. It adds
-topic pages and leaderboards generated from the official ODC-By dataset, so every
+The Chinese edition at https://hackertube.wiki/zh/ is the primary one. It carries the
+topic pages and leaderboards generated from the official ODC-By dataset first; the English
+edition now publishes the same leaderboards and the dataset reference as well, so every
 number on those pages is traceable to the published rows.
 
 - [中文首页](https://hackertube.wiki/zh/) — HackerTube 是什么，中文指南与数据榜单

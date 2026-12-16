@@ -46,6 +46,8 @@ repeated cross-posting — read the notes before submitting.
 | English topic page (example) | `https://hackertube.wiki/topics/machine-learning/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
 | What HackerTube is | `https://hackertube.wiki/what-is-hackertube/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
 | The open dataset reference | `https://hackertube.wiki/dataset/?utm_source=devto&utm_medium=post&utm_campaign=p1` |
+| The leaderboards | `https://hackertube.wiki/rankings/?utm_source=devto&utm_medium=post&utm_campaign=p1` |
+| The most recommended list | `https://hackertube.wiki/rankings/most-recommended/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
 | Chinese edition | `https://hackertube.wiki/zh/` |
 
 Swap `utm_source` for the platform actually used. The campaign stays `p1`.
@@ -88,7 +90,8 @@ Facts from the published rows, not from scraping:
   and get their own page
 
 Every number is reproducible from the published dataset. There is a Chinese
-edition of the same pages, paired with hreflang.
+edition of the same pages, paired with hreflang, and the leaderboards at
+hackertube.wiki/rankings/ rank the whole catalogue the same way.
 
 Independent and unofficial - not affiliated with Karpathy, HackerTube, YouTube
 or Hacker News.

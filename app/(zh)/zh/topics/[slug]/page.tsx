@@ -356,6 +356,10 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
               榜单只收录至少被一位用户推荐过的视频，仅被引用（reference）的视频不参与排行。
               每次重新处理归档数据后这些数字都会变化。
             </p>
+            <div className="related">
+              <Link href="/zh/rankings/">数据榜单 →</Link>
+              <Link href="/zh/dataset/">开放数据集怎么用 →</Link>
+            </div>
           </section>
         </article>
       </div>
