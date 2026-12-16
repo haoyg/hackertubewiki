@@ -5,8 +5,8 @@ import {derived} from '../../../lib/en/topics';
 import {featuredVideos, videoPath} from '../../../lib/video-pages';
 import {EnBreadcrumb} from '../parts';
 
-const title = 'The 60 most recommended HackerTube videos, one page each';
-const description = `A page for each of the 60 highest-scoring videos in the HackerTube open dataset: what the talk is, why Hacker News recommends it, its score and the comments people left. Dataset dated ${derived.generated}.`;
+const title = 'The 72 strongest HackerTube videos, one page each';
+const description = `A page for each of the 72 highest-scoring videos in the HackerTube open dataset: what the talk is, why Hacker News recommends it, its score and the comments people left. Dataset dated ${derived.generated}.`;
 
 export const metadata: Metadata = {
   title,
@@ -47,8 +47,8 @@ export default function EnVideosIndex() {
       answer: 'Yes. Every video page has a Chinese edition with the same numbers written in Chinese, and the Chinese edition of this index is at /zh/videos/. The two are linked to each other so a search engine can tell they are the same page in two languages.',
     },
     {
-      question: 'Why only 60 videos and not all 6,000?',
-      answer: 'These are the 60 highest-scoring videos in the dataset — the ones Hacker News recommends most strongly. The rest of the catalogue is browsable by topic, and the leaderboards rank it by discussion, channel and year.',
+      question: 'Why only 72 videos and not all 6,000?',
+      answer: 'These are the 72 videos the project ranks highest — the ones Hacker News recommends most strongly, plus the ones it discusses most. The rest of the catalogue is browsable by topic, and the leaderboards rank it by discussion, channel and year.',
     },
   ];
 
@@ -106,7 +106,7 @@ export default function EnVideosIndex() {
       <EnBreadcrumb items={[['Home', '/'], ['Videos', '']]} />
       <div className="articleHeader">
         <p className="indexLabel">HACKERTUBE VIDEOS</p>
-        <h1>The 60 most recommended videos</h1>
+        <h1>The 72 strongest videos</h1>
         <p className="lead">
           One page per video: what the talk is, why Hacker News keeps recommending it, the score it
           earned and the comments people left. Every page is written from the official open
@@ -128,8 +128,8 @@ export default function EnVideosIndex() {
           <div className="answerBox">
             <p className="answerLabel">THE SHORT ANSWER</p>
             <p>
-              These are the 60 videos Hacker News recommends most strongly, in the order the
-              project&rsquo;s own score puts them. The score counts the months a video was
+              These are the 72 videos Hacker News recommends most strongly or discusses most, in
+              the order the project&rsquo;s own score puts them. The score counts the months a video was
               recommended in and gives strong recommendations extra weight — the same signal that
               powers the <Link href="/rankings/most-recommended/">leaderboard</Link>.
             </p>
@@ -139,7 +139,7 @@ export default function EnVideosIndex() {
             <h2>The list</h2>
             <div className="tableScroll">
               <table>
-                <caption>The 60 highest-scoring videos in the dataset</caption>
+                <caption>The 72 highest-scoring videos in the dataset</caption>
                 <thead>
                   <tr>
                     <th scope="col">#</th>

@@ -354,7 +354,7 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
             </p>
             <div className="related">
               <Link href="/rankings/">The leaderboards →</Link>
-              <Link href="/videos/">The 60 strongest videos →</Link>
+              <Link href="/videos/">The 72 strongest videos →</Link>
               <Link href="/dataset/">How to use the open dataset →</Link>
             </div>
           </section>

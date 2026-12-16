@@ -16,8 +16,20 @@ import type {CategoryRow, Derived, Video} from './topic-core';
 
 const derived = raw as unknown as Derived;
 
-/** The videos with a page of their own, strongest recommendation first. */
-export const featuredVideos: Video[] = derived.rankings.mostRecommended;
+/**
+ * The videos with a page of their own.
+ *
+ * The most recommended ones first, because the score is what the project
+ * itself ranks on; then the most discussed ones that are not in that list
+ * already, because the two lists do not pick the same talks and both hold
+ * videos worth their own page.
+ */
+export const featuredVideos: Video[] = [
+  ...derived.rankings.mostRecommended,
+  ...derived.rankings.mostDiscussed.filter(
+    video => !derived.rankings.mostRecommended.some(other => other.vid === video.vid),
+  ),
+];
 
 export const featuredByVid = new Map(featuredVideos.map(video => [video.vid, video]));
 

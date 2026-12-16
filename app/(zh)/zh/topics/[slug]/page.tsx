@@ -361,7 +361,7 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
             </p>
             <div className="related">
               <Link href="/zh/rankings/">数据榜单 →</Link>
-              <Link href="/zh/videos/">最强的 60 个视频 →</Link>
+              <Link href="/zh/videos/">最强的 72 个视频 →</Link>
               <Link href="/zh/dataset/">开放数据集怎么用 →</Link>
             </div>
           </section>

@@ -14,7 +14,12 @@ import {
 import {readFileSync} from 'node:fs';
 
 const derived = JSON.parse(readFileSync(new URL('../data/derived.json', import.meta.url), 'utf8'));
-const featuredVideos = derived.rankings.mostRecommended;
+const featuredVideos = [
+  ...derived.rankings.mostRecommended,
+  ...derived.rankings.mostDiscussed.filter(
+    video => !derived.rankings.mostRecommended.some(other => other.vid === video.vid),
+  ),
+];
 const topicPages = buildTopicPages(derived);
 const enTopicPages = buildEnTopicPages(derived);
 
@@ -177,8 +182,8 @@ const targets = [
     subtitle: kind.description,
     kicker: 'HACKERTUBE 数据榜单',
   })),
-  {file: 'public/og/videos.png', title: 'The 60 most recommended videos', subtitle: 'One page each · the score · the Hacker News comments', kicker: 'HACKERTUBE VIDEOS'},
-  {file: 'public/og/zh-videos.png', title: '被推荐最多的 60 个视频', subtitle: '每个视频一页 · 推荐分 · HN 评论', kicker: 'HACKERTUBE 视频'},
+  {file: 'public/og/videos.png', title: `The ${featuredVideos.length} strongest videos`, subtitle: 'One page each · the score · the Hacker News comments', kicker: 'HACKERTUBE VIDEOS'},
+  {file: 'public/og/zh-videos.png', title: `最强的 ${featuredVideos.length} 个视频`, subtitle: '每个视频一页 · 推荐分 · HN 评论', kicker: 'HACKERTUBE 视频'},
   ...featuredVideos.map(video => ({
     file: `public/og/video-${video.vid}.png`,
     title: video.title,

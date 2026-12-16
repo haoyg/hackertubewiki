@@ -5,8 +5,8 @@ import {derived} from '../../../../lib/zh/topics';
 import {featuredVideos, zhVideoPath} from '../../../../lib/video-pages';
 import {ZhBreadcrumb} from '../parts';
 
-const title = 'HackerTube 最被推荐的 60 个视频，每个一页';
-const description = `HackerTube 开放数据集中得分最高的 60 个视频，每个视频一页：讲的是什么、Hacker News 为什么推荐、它的 score 和人们留下的评论。数据截至 ${derived.generated}。`;
+const title = 'HackerTube 最强的 72 个视频，每个一页';
+const description = `HackerTube 开放数据集中得分最高的 72 个视频，每个视频一页：讲的是什么、Hacker News 为什么推荐、它的 score 和人们留下的评论。数据截至 ${derived.generated}。`;
 
 export const metadata: Metadata = {
   title,
@@ -47,8 +47,8 @@ export default function ZhVideosIndex() {
       answer: '有。每个视频页都有英文版，数字完全相同，只是文字换成英文；本索引的英文版在 /videos/。两个版本互相标注为同一页面的中英文版本，搜索引擎据此区分语言而不是当成重复内容。',
     },
     {
-      question: '为什么只有 60 个视频，不是全部六千多个？',
-      answer: '这 60 个是数据集中得分最高的视频，也就是 Hacker News 推荐得最有力的那些。目录里的其它内容可以按主题浏览，榜单则按讨论度、频道和年份排序。',
+      question: '为什么只有 72 个视频，不是全部六千多个？',
+      answer: '这 72 个是项目自己排在前面的视频：Hacker News 推荐得最有力的那些，加上被讨论最多的那些。目录里的其它内容可以按主题浏览，榜单则按讨论度、频道和年份排序。',
     },
   ];
 
@@ -106,7 +106,7 @@ export default function ZhVideosIndex() {
       <ZhBreadcrumb items={[['首页', '/zh/'], ['视频', '']]} />
       <div className="articleHeader">
         <p className="indexLabel">HACKERTUBE 视频</p>
-        <h1>被推荐最多的 60 个视频</h1>
+        <h1>最强的 72 个视频</h1>
         <p className="lead">
           每个视频一页：讲的是什么、Hacker News 为什么反复推荐、它拿到的 score，以及人们留下的评论。
           每一页都写自官方开放数据集，所以数字任何人都能核对。
@@ -126,7 +126,7 @@ export default function ZhVideosIndex() {
           <div className="answerBox">
             <p className="answerLabel">一句话回答</p>
             <p>
-              这 60 个视频是 Hacker News 推荐得最有力的，按项目自己的 score 排序。score 统计的是
+              这 72 个视频是 Hacker News 推荐得最有力、也被讨论最多的，按项目自己的 score 排序。score 统计的是
               被推荐的月份数，并给强推荐额外加权——这正是{' '}
               <Link href="/zh/rankings/most-recommended/">推荐强度榜</Link>背后的同一个信号。
             </p>
@@ -136,7 +136,7 @@ export default function ZhVideosIndex() {
             <h2>榜单</h2>
             <div className="tableScroll">
               <table>
-                <caption>数据集中得分最高的 60 个视频</caption>
+                <caption>数据集中得分最高的 72 个视频</caption>
                 <thead>
                   <tr>
                     <th scope="col">#</th>

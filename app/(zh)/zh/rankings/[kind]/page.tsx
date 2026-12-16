@@ -305,7 +305,7 @@ export default async function ZhRankingPage({params}: {params: Promise<{kind: st
             <h2>继续浏览</h2>
             <div className="related">
               <Link href="/zh/rankings/">全部榜单 →</Link>
-              <Link href="/zh/videos/">最强的 60 个视频 →</Link>
+              <Link href="/zh/videos/">最强的 72 个视频 →</Link>
               <Link href="/zh/topics/">按主题浏览 →</Link>
               <Link href="/zh/dataset/">数据集怎么用 →</Link>
             </div>

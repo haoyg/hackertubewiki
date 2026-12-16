@@ -315,7 +315,7 @@ export default async function EnRankingPage({params}: {params: Promise<{kind: st
             <h2>Keep browsing</h2>
             <div className="related">
               <Link href="/rankings/">Every leaderboard →</Link>
-              <Link href="/videos/">The 60 strongest videos →</Link>
+              <Link href="/videos/">The 72 strongest videos →</Link>
               <Link href="/topics/">Browse by topic →</Link>
               <Link href="/dataset/">How to use the dataset →</Link>
             </div>
