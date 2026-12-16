@@ -17,6 +17,7 @@ image still resolves. It prints one row in this format.
 | 2026-12-15 | 189 | 179 | 189 | 189 | 2026-12-14, 2026-10-31 | after the topical expansion. The run could not reach 11 pages before its deadline — transport timeouts on a slow connection, not page problems — so those 11 pages and their social images were re-checked one by one and all answered 200 |
 | 2026-12-15 (later) | 351 | 179 | 351 | 351 | 2026-12-14, 2026-10-31 | after the English topic section and the per-topic Q&A. The run reached 325 of 351 routes before its deadline; the other 26 were transport timeouts on the same slow connection, not page problems, so all 26 — pages and social images — were re-checked one by one and every one answered 200 |
 | 2026-12-16 | 351 | 179 | 351 | 351 | 2026-12-16, 2026-12-15, 2026-12-14, 2026-10-31 | after the deployments that brought the live site up to the branch tip. The run reached all 351 routes this time, in 91 seconds, with nothing to report — the previous runs had stopped at 325 because the link was busy. The export built from the same commit also passes `verify-seo` on all 351 routes, and IndexNow took all 351 URLs (200) |
+| 2026-12-16 (later) | 358 | 179 | 358 | 358 | 2026-12-16, 2026-12-15, 2026-12-14, 2026-10-31 | after the English dataset page and the five English leaderboards went live. The first run of the day was cut short by transport failures on the same slow connection — three URLs did not answer and all three answered 200 when they were asked again one by one; the re-run is recorded above. `verify-seo` passes on all 358 routes, IndexNow took all 358 URLs (200), and the export has no orphan page: every page is linked from somewhere else in the site except the two error pages |
 
 ## Search performance — filled in by hand
 
@@ -80,6 +81,14 @@ should be done.
   are typed by the owner in the browser and are never read by a script.
   The four tabs that need a sign-in: Google (Search Console), Cloudflare
   (dashboard), 百度搜索资源平台, Bing Webmaster Tools.
+  **What the first window actually produced.** The window was left open for
+  45 minutes and closed itself. Afterwards the profile held a Baidu session
+  (`__cas__id__`, `PHPSESSID`) and a Bing session (`ai_user`), but no Google
+  session cookie at all, and the Cloudflare tab had never been signed in.
+  So Baidu and Bing were done in that window and Google and Cloudflare were
+  not. The sign-in has to be done again in the two tabs that are missing it,
+  and the window closed with its own X button — a killed browser throws the
+  session away.
 - ~~Re-submit the sitemap in Google Search Console.~~ Done on December 15,
   2026, after the sitemap grew from 84 to 189 URLs. IndexNow does not cover
   Google, so this submission is what puts the 105 new topic pages in front of
