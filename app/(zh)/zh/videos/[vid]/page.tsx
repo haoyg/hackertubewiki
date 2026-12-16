@@ -121,7 +121,7 @@ export default async function ZhVideoPage({params}: {params: Promise<{vid: strin
         name: video.title,
         description: why,
         thumbnailUrl: [`https://i.ytimg.com/vi/${video.vid}/hqdefault.jpg`],
-        uploadDate: video.year ? `${video.year}-01-01` : undefined,
+        uploadDate: video.year ? `${video.year}` : undefined,
         embedUrl: `https://www.youtube-nocookie.com/embed/${video.vid}`,
         contentUrl: video.url,
         url,
