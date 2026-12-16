@@ -158,3 +158,72 @@ export const levelLabel: Record<string, string> = {
   intermediate: 'Intermediate',
   advanced: 'Advanced',
 };
+
+export type RankingKind = {
+  slug: string;
+  label: string;
+  title: string;
+  description: string;
+  answer: string;
+  criterion: string;
+};
+
+/**
+ * The five leaderboards, in English. The titles, descriptions and the
+ * criterion wording live here so the page, the social image and the sitemap
+ * all read the same strings.
+ */
+export const rankingKinds: RankingKind[] = [
+  {
+    slug: 'most-recommended',
+    label: 'Most recommended',
+    title: 'Most recommended HackerTube videos: the top 60 by recommendation strength',
+    description: `The 60 HackerTube videos with the highest score in the official dataset. The score is the number of months a video was recommended, with strong recommendations weighted extra. Dataset dated ${datasetDate}.`,
+    answer:
+      'Recommendation strength is the signal HackerTube sorts by: the score counts the months in which a video was recommended, and a strong recommendation adds half a month. These are the 60 highest-scoring videos.',
+    criterion:
+      'score = the number of months the video was recommended + 0.5 × the number of those months with a strong recommendation. Only videos that at least one person recommended are listed.',
+  },
+  {
+    slug: 'most-discussed',
+    label: 'Most discussed',
+    title: 'Most discussed HackerTube videos: the top 60 by Hacker News mentions',
+    description: `The 60 HackerTube videos with the most labeled Hacker News comments, which measures how often a video was mentioned rather than how strongly it was recommended. Dataset dated ${datasetDate}.`,
+    answer:
+      'Discussion volume counts how often a video came up on Hacker News, not how strongly it was recommended. The dataset keeps at most 20 labeled comments per video, so this is a floor, not the full amount of discussion.',
+    criterion:
+      'mentions = the number of labeled Hacker News comments the dataset records for a video. At most 20 are kept per video, so the number is a lower bound rather than the whole discussion.',
+  },
+  {
+    slug: 'top-channels',
+    label: 'Top channels',
+    title: 'Top HackerTube channels by number of videos in the dataset',
+    description: `The YouTube channels with the most videos in HackerTube's dataset, with the total recommendation score of those videos. Dataset dated ${datasetDate}.`,
+    answer:
+      "HackerTube's selection comes from recommendations on Hacker News, so the channels that get recommended again and again rank near the top. These are the channels with the most videos in the dataset.",
+    criterion:
+      'The count is the number of video rows in the dataset (titles deduplicated, time-sensitive items removed); the score is the sum of those videos’ scores, which measures how densely a channel gets recommended.',
+  },
+  {
+    slug: 'by-year',
+    label: 'By year',
+    title: 'HackerTube videos by year, from 2007 to today',
+    description: `The full distribution of the years in which HackerTube videos were first recommended, from 2007 to 2026. Dataset dated ${datasetDate}.`,
+    answer:
+      'The videos HackerTube collects span 2007 to today. The recent years are well represented, so this is not only an archive of old material — it keeps taking in new content.',
+    criterion:
+      'Counted by the year a video was first recommended on Hacker News (first_year), each video counted once.',
+  },
+  {
+    slug: 'recent',
+    label: 'Recently active',
+    title: 'HackerTube videos that are still being recommended right now',
+    description: `The HackerTube videos that were still recommended or discussed on Hacker News after 2025. Dataset dated ${datasetDate}.`,
+    answer:
+      'This is the list of content that is still alive: the videos are not new, but they kept coming up in Hacker News recommendation threads over the last two years.',
+    criterion:
+      'Videos with last_year ≥ 2025 — that is, still recommended or mentioned in the last two years — ordered by the most recent year and then by score.',
+  },
+];
+
+export const rankingBySlug = new Map(rankingKinds.map(k => [k.slug, k]));

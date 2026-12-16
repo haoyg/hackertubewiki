@@ -103,6 +103,11 @@ export default function EnTopicsIndex() {
               them were recommended by at least one Hacker News user.
             </p>
           </div>
+          <p>
+            Looking for the videos themselves rather than the taxonomy? The{' '}
+            <Link href="/rankings/">leaderboards</Link> rank the whole catalogue by recommendation
+            strength, discussion volume, channel and year.
+          </p>
           {areas.map(area => {
             const categories = publishedCategories.filter(c => c.areaId === area.id);
             return (

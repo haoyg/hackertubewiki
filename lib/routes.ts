@@ -28,6 +28,13 @@ const englishRoutes: Route[] = [
   {path: 'faq', lastModified: faq.updated, priority: 0.8, changeFrequency: 'monthly'},
   {path: 'topics', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
   {path: 'dataset', lastModified: derived.generated, priority: 0.7, changeFrequency: 'monthly'},
+  {path: 'rankings', lastModified: derived.generated, priority: 0.7, changeFrequency: 'weekly'},
+  ...['most-recommended', 'most-discussed', 'top-channels', 'by-year', 'recent'].map(kind => ({
+    path: `rankings/${kind}`,
+    lastModified: derived.generated,
+    priority: 0.6,
+    changeFrequency: 'weekly' as const,
+  })),
   ...enTopicPages.map(page => {
     // The bigger the category, the more of the archive it carries; the smaller
     // ones sit lower in the sitemap.

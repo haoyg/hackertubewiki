@@ -31,7 +31,7 @@ export async function generateMetadata({
     description: page.description,
     alternates: {
       canonical: `/zh/rankings/${kind}/`,
-      languages: {'zh-Hans': `/zh/rankings/${kind}/`, 'x-default': `/zh/rankings/${kind}/`},
+      languages: {en: `/rankings/${kind}/`, 'zh-Hans': `/zh/rankings/${kind}/`, 'x-default': `/rankings/${kind}/`},
     },
     openGraph: {
       type: 'website',

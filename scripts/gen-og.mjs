@@ -7,6 +7,7 @@ import {zhStaticPages} from '../lib/zh/pages.ts';
 import {buildTopicPages, rankingKinds, topicSubtitle, topicTitle} from '../lib/zh/meta.ts';
 import {
   buildTopicPages as buildEnTopicPages,
+  rankingKinds as enRankingKinds,
   topicSubtitle as enTopicSubtitle,
   topicTitle as enTopicTitle,
 } from '../lib/en/meta.ts';
@@ -155,6 +156,13 @@ const targets = [
   })),
   {file: 'public/og/topics.png', title: 'Every HackerTube topic', subtitle: `${derived.stats.areas} areas · ${derived.stats.categories} categories`, kicker: 'HACKERTUBE DATA TOPICS'},
   {file: 'public/og/dataset.png', title: 'The HackerTube open dataset', subtitle: 'The files · the score formula · semantic search', kicker: 'HACKERTUBE OPEN DATA'},
+  {file: 'public/og/rankings.png', title: 'HackerTube leaderboards', subtitle: 'Recommendation strength · discussion · channels · years', kicker: 'HACKERTUBE LEADERBOARDS'},
+  ...enRankingKinds.map(kind => ({
+    file: `public/og/ranking-${kind.slug}.png`,
+    title: kind.title,
+    subtitle: kind.description,
+    kicker: 'HACKERTUBE LEADERBOARDS',
+  })),
   ...enTopicPages.map(page => ({
     file: `public/og/topic-${page.slug}.png`,
     title: enTopicTitle(page),

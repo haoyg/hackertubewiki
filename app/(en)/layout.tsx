@@ -101,6 +101,8 @@ export default function Layout({children}: {children: React.ReactNode}) {
               <strong>Keep exploring</strong>
               {nav.map(([n, h]) => <Link key={h} href={h}>{n}</Link>)}
               <Link href="/hackertube-vs-youtube">HackerTube vs YouTube</Link>
+              <Link href="/rankings">Leaderboards</Link>
+              <Link href="/dataset">Open dataset guide</Link>
               <Link href="/zh/" lang="zh-Hans">中文版</Link>
             </div>
             <div>
