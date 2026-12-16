@@ -48,14 +48,16 @@ repeated cross-posting — read the notes before submitting.
 | The open dataset reference | `https://hackertube.wiki/dataset/?utm_source=devto&utm_medium=post&utm_campaign=p1` |
 | The leaderboards | `https://hackertube.wiki/rankings/?utm_source=devto&utm_medium=post&utm_campaign=p1` |
 | The most recommended list | `https://hackertube.wiki/rankings/most-recommended/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
-| The 60 strongest videos | `https://hackertube.wiki/videos/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
+| The 72 strongest videos | `https://hackertube.wiki/videos/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
 | One video page (example: Karpathy's micrograd) | `https://hackertube.wiki/videos/VMj-3S1tku0/?utm_source=lobsters&utm_medium=post&utm_campaign=p1` |
+| The channels | `https://hackertube.wiki/channels/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
+| One channel page (example: Veritasium) | `https://hackertube.wiki/channels/veritasium/?utm_source=reddit&utm_medium=post&utm_campaign=p1` |
 | Chinese edition | `https://hackertube.wiki/zh/` |
 
 Swap `utm_source` for the platform actually used. The campaign stays `p1`.
 
 **Link a single video page, not the index, when the post names a talk.** Each of
-the 60 strongest videos has a page of its own: what the talk is, why Hacker News
+the 72 strongest videos has a page of its own: what the talk is, why Hacker News
 keeps recommending it, its score and the comment people left. A post that mentions
 a specific conference talk can link straight at that page. The famous ones —
 Karpathy's micrograd, MIT's *How to Speak*, the 3Blue1Brown linear algebra series,
