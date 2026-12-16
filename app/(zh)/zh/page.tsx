@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import Link from 'next/link';
 import {siteUrl, siteName} from '../../../lib/site';
 import {derived, publishedCategories, rankings} from '../../../lib/zh/topics';
+import {channelHref} from '../../../lib/channels';
 import {articles, zhUpdated} from '../../../lib/zh/content';
 
 const title = 'HackerTube 是什么：中文指南、数据榜单与开放数据集';
@@ -208,13 +209,18 @@ export default function ZhHome() {
                     </tr>
                   </thead>
                   <tbody>
-                    {topChannels.map(row => (
+                    {topChannels.map(row => {
+                      const href = channelHref(row.channel, 'zh');
+                      return (
                       <tr key={row.channel}>
-                        <th scope="row">{row.channel}</th>
+                        <th scope="row">
+                          {href ? <Link href={href}>{row.channel}</Link> : row.channel}
+                        </th>
                         <td className="num">{row.count}</td>
                         <td className="num">{row.score}</td>
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

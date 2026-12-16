@@ -123,9 +123,24 @@ export const channelRows: ChannelRow[] = Object.entries(
 
 export const channelBySlug = new Map(channelRows.map(row => [row.slug, row]));
 
+/** The same pages, found by the name the dataset writes. */
+export const channelByName = new Map(channelRows.map(row => [row.channel, row]));
+
 /** The public URL of a channel page in each edition. */
 export const channelPath = (slug: string) => `/channels/${slug}/`;
 export const zhChannelPath = (slug: string) => `/zh/channels/${slug}/`;
+
+/**
+ * The page of a channel, when it has one.
+ *
+ * The tables on the topic pages and the leaderboards name channels that do
+ * not have a page of their own; those names stay plain text.
+ */
+export const channelHref = (channel: string, lang: 'en' | 'zh'): string | undefined => {
+  const row = channelByName.get(channel);
+  if (!row) return undefined;
+  return lang === 'en' ? channelPath(row.slug) : zhChannelPath(row.slug);
+};
 
 /** The page of a video that has one, or nothing if it does not. */
 export const videoPageFor = (video: Video, lang: 'en' | 'zh'): string | undefined =>

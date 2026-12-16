@@ -15,6 +15,7 @@ import {
 } from '../../../../../lib/zh/topics';
 import {QuoteList, VideoTable, ZhBreadcrumb} from '../../parts';
 import {featuredPath} from '../../../../../lib/video-pages';
+import {channelHref} from '../../../../../lib/channels';
 
 export const dynamicParams = false;
 
@@ -97,6 +98,7 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
 
   // Facts about this page's own subject, taken from its own rows.
   const {peak, topChannel, top} = facts;
+  const topChannelHref = topChannel ? channelHref(topChannel.channel, 'zh') : undefined;
 
   const json = {
     '@context': 'https://schema.org',
@@ -234,7 +236,17 @@ export default async function ZhTopicPage({params}: {params: Promise<{slug: stri
                 ? `「${name}」领域共 ${count} 个视频，其中 ${recommended} 个被明确推荐过，占比 ${Math.round((recommended / Math.max(count, 1)) * 100)}%。`
                 : `「${name}」共 ${count} 个视频，其中 ${recommended} 个被明确推荐过，占比 ${Math.round((recommended / Math.max(count, 1)) * 100)}%。`}
               {peak && ` 首次被推荐的高峰年份是 ${peak.year} 年，有 ${peak.count} 个视频。`}
-              {topChannel && ` 收录最多的频道是 ${topChannel.channel}，有 ${topChannel.count} 个视频。`}
+              {topChannel && (
+                <>
+                  {' 收录最多的频道是 '}
+                  {topChannelHref ? (
+                    <Link href={topChannelHref}>{topChannel.channel}</Link>
+                  ) : (
+                    topChannel.channel
+                  )}
+                  {`，有 ${topChannel.count} 个视频。`}
+                </>
+              )}
             </p>
             {!isArea && top && (
               <p>

@@ -6,6 +6,7 @@ import {derived, rankings} from '../../../../lib/en/topics';
 import {rankingBySlug, rankingKinds} from '../../../../lib/en/meta';
 import {EnBreadcrumb, QuoteList, VideoTable} from '../../parts';
 import {featuredPath} from '../../../../lib/video-pages';
+import {channelHref} from '../../../../lib/channels';
 
 export const dynamicParams = false;
 
@@ -236,13 +237,18 @@ export default async function EnRankingPage({params}: {params: Promise<{kind: st
                     </tr>
                   </thead>
                   <tbody>
-                    {rankings.topChannels.map(row => (
+                    {rankings.topChannels.map(row => {
+                      const href = channelHref(row.channel, 'en');
+                      return (
                       <tr key={row.channel}>
-                        <th scope="row">{row.channel}</th>
+                        <th scope="row">
+                          {href ? <Link href={href}>{row.channel}</Link> : row.channel}
+                        </th>
                         <td className="num">{row.count}</td>
                         <td className="num">{row.score}</td>
                       </tr>
-                    ))}
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

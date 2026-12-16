@@ -15,6 +15,7 @@ import {
 } from '../../../../lib/en/topics';
 import {EnBreadcrumb, QuoteList, VideoTable} from '../../parts';
 import {featuredPath} from '../../../../lib/video-pages';
+import {channelHref} from '../../../../lib/channels';
 
 export const dynamicParams = false;
 
@@ -98,6 +99,7 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
 
   // Facts about this page's own subject, taken from its own rows.
   const {peak, topChannel, top} = facts;
+  const topChannelHref = topChannel ? channelHref(topChannel.channel, 'en') : undefined;
 
   const json = {
     '@context': 'https://schema.org',
@@ -234,7 +236,17 @@ export default async function EnTopicPage({params}: {params: Promise<{slug: stri
                 ? `The ${name} area holds ${count} videos, ${recommended} of them recommended on Hacker News — ${Math.round((recommended / Math.max(count, 1)) * 100)}% of the area.`
                 : `${name} holds ${count} videos, ${recommended} of them recommended on Hacker News — ${Math.round((recommended / Math.max(count, 1)) * 100)}% of the category.`}
               {peak && ` The peak year for first-time recommendations is ${peak.year}, with ${peak.count} videos.`}
-              {topChannel && ` The most represented channel is ${topChannel.channel}, with ${topChannel.count} videos.`}
+              {topChannel && (
+                <>
+                  {' The most represented channel is '}
+                  {topChannelHref ? (
+                    <Link href={topChannelHref}>{topChannel.channel}</Link>
+                  ) : (
+                    topChannel.channel
+                  )}
+                  {`, with ${topChannel.count} videos.`}
+                </>
+              )}
             </p>
             {!isArea && top && (
               <p>
