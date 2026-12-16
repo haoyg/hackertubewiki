@@ -40,8 +40,15 @@ submitting it.
 | Topic index | `https://hackertube.wiki/zh/topics/?utm_source=v2ex&utm_medium=post&utm_campaign=p1` |
 | Leaderboards | `https://hackertube.wiki/zh/rankings/?utm_source=v2ex&utm_medium=post&utm_campaign=p1` |
 | Dataset reference | `https://hackertube.wiki/zh/dataset/?utm_source=v2ex&utm_medium=post&utm_campaign=p1` |
+| 精选视频索引 | `https://hackertube.wiki/zh/videos/?utm_source=v2ex&utm_medium=post&utm_campaign=p1` |
+| 单个视频页（示例：Karpathy 的 micrograd） | `https://hackertube.wiki/zh/videos/VMj-3S1tku0/?utm_source=v2ex&utm_medium=post&utm_campaign=p1` |
 
 Swap `utm_source` for the platform actually used. The campaign stays `p1`.
+
+**用视频页做深链。** 帖子正文里提到某个具体演讲时，直接链到那个视频页（`/zh/videos/<vid>/`），
+而不是链到索引页：读者点进来就能看到这场演讲是什么、为什么被推荐、HN 怎么评价，
+页面本身也就是那段中文说明。60 个视频页里有《Simple Made Easy》、Karpathy 的 micrograd、
+MIT 的 How to Speak 这些知名内容，是最容易让人愿意点进来的链接。
 
 ## V2EX — topic in 分享 or 酷工作-free 技术区
 
