@@ -1,6 +1,6 @@
 # HackerTube Wiki
 
-Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 480 statically rendered routes: editorial articles, trust pages, 322 topic pages in two languages, 10 leaderboards, 2 dataset reference pages, 120 video pages in two languages and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
+Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 504 statically rendered routes: editorial articles, trust pages, 322 topic pages in two languages, 10 leaderboards, 2 dataset reference pages, 144 video pages in two languages and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
 
 The Chinese edition is the primary one. Every number on the topic pages and leaderboards comes from the official ODC-By dataset and is reproducible with `scripts/build-data.mjs`.
 
@@ -94,7 +94,7 @@ Update editorial dates only after an actual review.
 
 ## Search operations
 
-Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 480 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
+Submit https://hackertube.wiki/sitemap.xml in Search Console and monitor indexing and actual queries. The sitemap lists all 504 routes with per-page `lastmod`, `changefreq` and `priority`. RSS feeds are published at https://hackertube.wiki/rss.xml and https://hackertube.wiki/zh/rss.xml, and `public/llms.txt` describes both editions for machine readers.
 
 The site covers the branded and adjacent queries around HackerTube, the open dataset and the Claude Code build. No ranking, traffic, rich-result eligibility or Core Web Vitals score is promised. Google retired FAQ rich results for most sites in August 2023, so the FAQ structured data is kept for machine extraction rather than for rich snippets.
 
@@ -295,19 +295,19 @@ The leaderboards and the two dataset pages answer their own questions. Each list
 
 ## Verification record — December 16, 2026 (one page per video)
 
-The topic pages answer which talks sit in which field, and the leaderboards answer which ones rank highest. Neither answered the question a person actually types into a search box for a single famous talk: *what is this video, and why does Hacker News keep recommending it*. That is what the 60 highest-scoring videos now have.
+The topic pages answer which talks sit in which field, and the leaderboards answer which ones rank highest. Neither answered the question a person actually types into a search box for a single famous talk: *what is this video, and why does Hacker News keep recommending it*. That is what the 72 strongest videos now have.
 
-- `/videos/<vid>/` and `/zh/videos/<vid>/` — 60 videos, two languages, 120 routes. Each page carries the recommendation score, the months it was recommended in, the strong-recommendation count, the labeled comments, the people who recommended it, the topics it belongs to, one Hacker News comment verbatim with a link back to the thread, and four questions the page answers about itself.
+- `/videos/<vid>/` and `/zh/videos/<vid>/` — 72 videos, two languages, 144 routes. Each page carries the recommendation score, the months it was recommended in, the strong-recommendation count, the labeled comments, the people who recommended it, the topics it belongs to, one Hacker News comment verbatim with a link back to the thread, and four questions the page answers about itself.
 - `/videos/` and `/zh/videos/` — the index of them, with the whole list and its own questions.
 - The Chinese pages carry a written Chinese note for every video (`data/video-notes.zh.json`); the English pages carry the note the dataset itself holds. The two editions declare each other as hreflang, so they are one page in two languages and not two copies.
 - The leaderboard rows and the topic tables now link to the video page where a video has one, and keep the YouTube link beside it, so the video pages are reachable from the pages that already rank.
 - 122 new social images (`/og/video-<vid>.png`, `/og/zh-video-<vid>.png`), one per page.
 
-`SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 480 routes. The orphan check over the same export reports only the error pages — every video page is linked from the index, the leaderboards and the topic tables.
+`SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 504 routes. The orphan check over the same export reports only the error pages — every video page is linked from the index, the leaderboards and the topic tables.
 
-Deployed to Cloudflare Pages, deployment `fe3f25db`. Live checks: `/videos/`, `/videos/fNk_zzaMoSs/` and `/zh/videos/` answer 200.
+Deployed to Cloudflare Pages, deployments `fe3f25db` (the first 60) and `40660130` (the twelve the leaderboard missed). Live checks: `/videos/`, `/videos/fNk_zzaMoSs/`, `/videos/PUv66718DII/` and their social images answer 200.
 
-`node scripts/indexnow.mjs`: 480 URLs submitted to IndexNow, 200.
+`node scripts/indexnow.mjs`: 504 URLs submitted to IndexNow, 200.
 
 ## Verification record — November 3, 2026
 
