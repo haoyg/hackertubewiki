@@ -12,6 +12,8 @@ import {
   zhVideoPath,
 } from '../../../../../lib/video-pages';
 import notes from '../../../../../data/video-notes.zh.json';
+import {channelHref} from '../../../../../lib/channels';
+
 import {ZhBreadcrumb} from '../../parts';
 
 export const dynamicParams = false;
@@ -84,6 +86,7 @@ export default async function ZhVideoPage({params}: {params: Promise<{vid: strin
   const categories = videoCategories(video);
   const related = relatedVideos(video);
   const why = zhNotes[video.vid]?.note ?? video.why ?? 'Hacker News 反复推荐这个视频。';
+  const channelUrl = channelHref(video.channel, 'zh');
   const sourceNote = `这些数字全部来自 HackerTube 官方开放数据集（ODC-By 1.0，生成于 ${derived.generated}）。统计口径与榜单一致：按标题去重、剔除 shelf_life 为 news 的时效性内容、只统计至少被推荐过一次的视频，因此每个数字都能在公开的原始行里找到。`;
 
   const faqs: {question: string; answer: string}[] = [
@@ -166,7 +169,7 @@ export default async function ZhVideoPage({params}: {params: Promise<{vid: strin
         <p className="indexLabel">HACKERTUBE 视频</p>
         <h1>{video.title}</h1>
         <p className="lead">
-          {video.channel}
+          {channelUrl ? <Link href={channelUrl}>{video.channel}</Link> : video.channel}
           {video.year ? ` · ${video.year}` : ''} ·{' '}
           {video.contentType ? (contentTypeLabel[video.contentType] ?? video.contentType) : '视频'}
           {video.level ? ` · ${levelLabel[video.level] ?? video.level}` : ''}

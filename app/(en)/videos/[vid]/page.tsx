@@ -10,6 +10,8 @@ import {
   videoCategories,
   videoPath,
 } from '../../../../lib/video-pages';
+import {channelHref} from '../../../../lib/channels';
+
 import {EnBreadcrumb} from '../../parts';
 
 export const dynamicParams = false;
@@ -82,6 +84,7 @@ export default async function EnVideoPage({params}: {params: Promise<{vid: strin
   const categories = videoCategories(video);
   const related = relatedVideos(video);
   const why = video.why ?? 'Hacker News keeps recommending this video.';
+  const channelUrl = channelHref(video.channel, 'en');
   const sourceNote = `The numbers come from HackerTube's official open dataset (ODC-By 1.0, generated ${derived.generated}). The counting rules are the same as on the leaderboards: titles are deduplicated, videos marked shelf_life: news are left out as time-sensitive, and only videos that somebody recommended are counted.`;
 
   const faqs: {question: string; answer: string}[] = [
@@ -168,7 +171,7 @@ export default async function EnVideoPage({params}: {params: Promise<{vid: strin
         <p className="indexLabel">HACKERTUBE VIDEO</p>
         <h1>{video.title}</h1>
         <p className="lead">
-          {video.channel}
+          {channelUrl ? <Link href={channelUrl}>{video.channel}</Link> : video.channel}
           {video.year ? ` · ${video.year}` : ''} ·{' '}
           {video.contentType ? (contentTypeLabel[video.contentType] ?? video.contentType) : 'video'}
           {video.level ? ` · ${levelLabel[video.level] ?? video.level}` : ''}
