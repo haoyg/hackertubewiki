@@ -198,20 +198,34 @@ export const rankingKinds: RankingKind[] = [
 
 export const rankingBySlug = new Map(rankingKinds.map(k => [k.slug, k]));
 
-/** Chinese label for a content type from the official dataset. */
+/**
+ * Chinese label for a content type from the official dataset.
+ *
+ * The dataset uses fourteen of them; a type missing from this table would be
+ * printed raw on the page — an English word in the middle of a Chinese table.
+ */
 export const contentTypeLabel: Record<string, string> = {
   course: '系列课程',
   talk: '演讲 / 讲座',
-  essay: '长文讲解',
-  documentary: '纪录片',
+  lecture: '课程讲座',
   demo: '演示',
+  explainer: '讲解视频',
+  tutorial: '教程',
+  commentary: '观点评论',
   interview: '访谈',
+  podcast: '播客',
+  comedy: '喜剧',
   music: '音乐',
+  documentary: '纪录片',
+  news: '新闻',
+  essay: '长文讲解',
   entertainment: '娱乐内容',
+  other: '其他',
 };
 
 export const levelLabel: Record<string, string> = {
   intro: '入门',
+  general: '通用',
   intermediate: '进阶',
   advanced: '高级',
 };

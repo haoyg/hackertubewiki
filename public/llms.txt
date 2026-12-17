@@ -35,9 +35,9 @@ public stats endpoint on 2026-12-14; the published dataset was generated 2026-10
   versus publishing platform, and when each is the better first step
 - [HackerTube FAQ](https://hackertube.wiki/faq/) — short sourced answers to common questions
 - [Every HackerTube topic](https://hackertube.wiki/topics/) — the official taxonomy in
-  English: 16 areas and 150 categories, each with its own page, the ranked videos, the
-  original Hacker News recommendation quotes and the questions that page answers about
-  its own subject
+  English: 16 areas and 150 categories, 145 of which have a page of their own, with the
+  ranked videos, the original Hacker News recommendation quotes and the questions that
+  page answers about its own subject
 - [HackerTube leaderboards](https://hackertube.wiki/rankings/) — the same five lists the
   Chinese edition has, in English: most recommended, most discussed, top channels, the
   year distribution and the videos still being recommended

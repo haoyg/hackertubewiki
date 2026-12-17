@@ -141,20 +141,34 @@ export const topicFaqs = (page: TopicPage, facts: TopicFacts): Faq[] => {
   return items;
 };
 
-/** English label for a content type from the official dataset. */
+/**
+ * English label for a content type from the official dataset.
+ *
+ * The dataset uses fourteen of them; a type missing from this table would be
+ * printed raw on the page, in the middle of an English sentence.
+ */
 export const contentTypeLabel: Record<string, string> = {
   course: 'Course',
   talk: 'Talk',
-  essay: 'Essay',
-  documentary: 'Documentary',
+  lecture: 'Lecture',
   demo: 'Demo',
+  explainer: 'Explainer',
+  tutorial: 'Tutorial',
+  commentary: 'Commentary',
   interview: 'Interview',
+  podcast: 'Podcast',
+  comedy: 'Comedy',
   music: 'Music',
+  documentary: 'Documentary',
+  news: 'News',
+  essay: 'Essay',
   entertainment: 'Entertainment',
+  other: 'Other',
 };
 
 export const levelLabel: Record<string, string> = {
   intro: 'Intro',
+  general: 'General',
   intermediate: 'Intermediate',
   advanced: 'Advanced',
 };
