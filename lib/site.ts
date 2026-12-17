@@ -8,11 +8,13 @@ export const siteDescription =
  * Public identity anchors. Every value here must be verifiable by a third party.
  * The GitHub repository is the public record of who publishes and edits this site.
  */
+export const repoUrl = 'https://github.com/haoyg/hackertubewiki';
+
 export const organization = {
   name: siteName,
   url: siteUrl,
   logo: `${siteUrl}/icon.svg`,
-  sameAs: ['https://github.com/haoyg/hackertubewiki'],
+  sameAs: [repoUrl],
   foundingDate: '2026-11-03',
 };
 

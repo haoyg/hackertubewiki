@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type {StaticPage} from '../../lib/pages';
-import {siteUrl, organization} from '../../lib/site';
+import {siteUrl, organization, repoUrl} from '../../lib/site';
 
 export function StaticPageView({page, path}:{page:StaticPage; path:string}) {
   const url = siteUrl + path;
@@ -43,11 +43,18 @@ export function StaticPageView({page, path}:{page:StaticPage; path:string}) {
             <section id={'section-' + i} key={s.title}>
               <h2>{s.title}</h2>
               {s.text.map(t => <p key={t}>{t}</p>)}
+              {s.link ? (
+                <p>
+                  <a className="textLink" href={s.link.href} rel="noopener" target="_blank">
+                    {s.link.label}
+                  </a>
+                </p>
+              ) : null}
             </section>
           ))}
           <section id="sources" className="editorNote">
             <h2>Publisher</h2>
-            <p>This page is published by <Link href="/about/">HackerTube Wiki</Link>, an independent editorial project. The public editing history is in the repository, and corrections are handled as described in the <Link href="/editorial-policy/">editorial policy</Link>.</p>
+            <p>This page is published by <Link href="/about/">HackerTube Wiki</Link>, an independent editorial project. The public editing history is in <a href={repoUrl} rel="noopener" target="_blank">the repository</a>, and corrections are handled as described in the <Link href="/editorial-policy/">editorial policy</Link>.</p>
             <p>{organization.name} is not affiliated with Andrej Karpathy, HackerTube, YouTube, Google, Anthropic, Hacker News or Y Combinator.</p>
           </section>
         </article>

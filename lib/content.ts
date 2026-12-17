@@ -35,7 +35,19 @@ export const officialStats = {
   exportBytes: 17842799,
 };
 
-export type Section = {title:string; text:string[]};
+/**
+ * One block of a page.
+ *
+ * `link` is the one clickable thing a section may carry. It exists for the
+ * pages that tell a reader where to send something — the contact page, above
+ * all. A sentence that says "open an issue on the public repository" without
+ * a link is a promise the reader cannot act on.
+ */
+export type Section = {
+  title: string;
+  text: string[];
+  link?: {label: string; href: string};
+};
 export type Fact = {label:string; value:string};
 export type Article = {
   title:string;

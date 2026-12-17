@@ -1,0 +1,42 @@
+name: A correction
+description: A page states something that is wrong, or the official project has changed and the page no longer matches it.
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      description: The full URL of the page on https://hackertube.wiki
+      placeholder: https://hackertube.wiki/zh/topics/example/
+    validations:
+      required: true
+  - type: textarea
+    id: sentence
+    attributes:
+      label: Which sentence is wrong?
+      description: Quote the sentence exactly as it appears on the page.
+    validations:
+      required: true
+  - type: textarea
+    id: truth
+    attributes:
+      label: What should it say?
+      description: If the official project changed, say what it says now, and link to the source if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source (optional)
+      description: A link to the official page, the Hacker News thread or the dataset row that settles the point.
+    validations:
+      required: false
+  - type: checkboxes
+    id: language
+    attributes:
+      label: Which edition is affected?
+      options:
+        - label: English (/)
+        - label: Chinese (/zh/)
+        - label: Both
+    validations:
+      required: true

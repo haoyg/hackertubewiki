@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type {ZhStaticPage} from '../../../lib/zh/pages';
-import {siteUrl, organization} from '../../../lib/site';
+import {siteUrl, organization, repoUrl} from '../../../lib/site';
 
 export function ZhStaticPageView({page, path}: {page: ZhStaticPage; path: string}) {
   const url = siteUrl + path;
@@ -61,13 +61,21 @@ export function ZhStaticPageView({page, path}: {page: ZhStaticPage; path: string
               {s.text.map(t => (
                 <p key={t}>{t}</p>
               ))}
+              {s.link ? (
+                <p>
+                  <a className="textLink" href={s.link.href} rel="noopener" target="_blank">
+                    {s.link.label}
+                  </a>
+                </p>
+              ) : null}
             </section>
           ))}
           <section id="sources" className="editorNote">
             <h2>发布方</h2>
             <p>
               本页由 <Link href="/zh/about/">HackerTube Wiki</Link>{' '}
-              这一个独立编辑项目发布。公开的编辑历史保存在仓库中，更正流程见
+              这一个独立编辑项目发布。公开的编辑历史保存在
+              <a href={repoUrl} rel="noopener" target="_blank">代码仓库</a>中，更正流程见
               <Link href="/zh/editorial-policy/">编辑方针</Link>。
             </p>
             <p>

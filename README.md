@@ -4,6 +4,10 @@ Independent, unofficial guide to the HackerTube project at https://hackertube.wi
 
 The Chinese edition is the primary one. Every number on the topic pages and leaderboards comes from the official ODC-By dataset and is reproducible with `scripts/build-data.mjs`.
 
+## Reporting a correction
+
+Every page on the site claims to be editorial work, and the correction history is supposed to be public too. If a page states something that is wrong or is now outdated, [open an issue](https://github.com/haoyg/hackertubewiki/issues/new) with the page URL and the exact sentence in question — that is all it takes to start. The live site points at this repository from `/contact/` and from the editorial policy, in both languages.
+
 ## Development
 
 Use Node.js 22 or newer. Install dependencies with `npm ci`, then run `npm run dev`.

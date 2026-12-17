@@ -1,6 +1,6 @@
 import type {Section} from './content.ts';
 import {zhUpdated} from './content.ts';
-import {analyticsEnabled} from '../site.ts';
+import {analyticsEnabled, repoUrl} from '../site.ts';
 
 export type ZhStaticPage = {
   title: string;
@@ -64,7 +64,7 @@ export const zhStaticPages: Record<string, ZhStaticPage> = {
       '本站每一条论断如何取材与标注日期、我们刻意不声称什么，以及如何报告错误或申请更正。',
     answer:
       '这里的每一条论断都能追溯到一手来源并标注日期。官方项目没有公布的信息，我们直接说明，而不是自行补全。',
-    updated: zhUpdated,
+    updated: '2026-12-17',
     sections: [
       {
         title: '取材规则',
@@ -89,8 +89,12 @@ export const zhStaticPages: Record<string, ZhStaticPage> = {
       {
         title: '如何报告错误',
         text: [
-          '如果某个页面写了错误或已经过时的内容，请告诉我们。最快的方式是在公开仓库里开一个 issue；同一个地址也用于申请更正、补充你发现我们漏掉的来源，或就某条论断提问。',
+          '如果某个页面写了错误或已经过时的内容，请告诉我们。最快的方式是在公开仓库 github.com/haoyg/hackertubewiki 里开一个 issue；同一个地址也用于申请更正、补充你发现我们漏掉的来源，或就某条论断提问。',
         ],
+        link: {
+          label: '在 GitHub 上开一个 issue',
+          href: repoUrl + '/issues/new',
+        },
       },
     ],
   },
@@ -149,14 +153,18 @@ export const zhStaticPages: Record<string, ZhStaticPage> = {
     title: '联系我们',
     description: '如何联系 HackerTube Wiki 编辑部：报告错误、申请更正、推荐主题，或就某条论断提问。',
     answer:
-      '更正、来源推荐与选题建议都走同一个公开地址。我们所有内容都在公开仓库里维护，也会回复指出问题的人。',
-    updated: zhUpdated,
+      '更正、来源推荐与选题建议都走同一个公开地址：存放本站的那个仓库的 issue 区。我们所有内容都在公开仓库里维护，也会回复指出问题的人。',
+    updated: '2026-12-17',
     sections: [
       {
         title: '报告错误或申请更正',
         text: [
-          '在公开仓库里开一个 issue 即可。附上页面地址和有争议的那句话，就足够开始。如果某条论断是因为官方项目变化而过时，请告诉我们它现在是什么样子，我们会标注更新日期。',
+          '在公开仓库 github.com/haoyg/hackertubewiki 里开一个 issue 即可。附上页面地址和有争议的那句话，就足够开始。如果某条论断是因为官方项目变化而过时，请告诉我们它现在是什么样子，我们会标注更新日期。',
         ],
+        link: {
+          label: '在 GitHub 上开一个 issue',
+          href: repoUrl + '/issues/new',
+        },
       },
       {
         title: '推荐主题或来源',
@@ -176,6 +184,10 @@ export const zhStaticPages: Record<string, ZhStaticPage> = {
         text: [
           '所有内容都在公开仓库中开放维护，更正和补充都欢迎提 issue。官方项目、它的数据集与文档在站内各处都有链接。',
         ],
+        link: {
+          label: '查看代码仓库',
+          href: repoUrl,
+        },
       },
     ],
   },

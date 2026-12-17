@@ -1,6 +1,6 @@
 import type {Section} from './content.ts';
 import {officialStats, updated} from './content.ts';
-import {analyticsEnabled} from './site.ts';
+import {analyticsEnabled, repoUrl} from './site.ts';
 
 export type StaticPage = {
   title: string;
@@ -65,7 +65,7 @@ export const staticPages: Record<string, StaticPage> = {
       'How every claim on HackerTube Wiki is sourced and dated, what we refuse to assert, and how to report an error or request a correction.',
     answer:
       'Every claim here is traced to a primary source and dated. Where the official project does not publish something, we say so instead of filling the gap.',
-    updated,
+    updated: '2026-12-17',
     sections: [
       {
         title: 'Sourcing rules',
@@ -94,8 +94,12 @@ export const staticPages: Record<string, StaticPage> = {
       {
         title: 'How to report an error',
         text: [
-          'If a page states something that is wrong or now outdated, tell us. The fastest route is an issue on the public repository, and the same address works for a correction request, a source you think we missed, or a question about a claim.',
+          'If a page states something that is wrong or now outdated, tell us. The fastest route is an issue on the public repository at github.com/haoyg/hackertubewiki, and the same address works for a correction request, a source you think we missed, or a question about a claim.',
         ],
+        link: {
+          label: 'Open an issue on GitHub',
+          href: repoUrl + '/issues/new',
+        },
       },
     ],
   },
@@ -155,14 +159,18 @@ export const staticPages: Record<string, StaticPage> = {
     description:
       'How to reach the HackerTube Wiki editors: report an error, request a correction, suggest a topic, or ask about a claim.',
     answer:
-      'Corrections, source suggestions and topic requests all go to the same public address. Everything we publish is editable in the open, and we answer the people who point out what is wrong.',
-    updated,
+      'Corrections, source suggestions and topic requests all go to the same public address: the issue tracker of the repository that holds this site. Everything we publish is editable in the open, and we answer the people who point out what is wrong.',
+    updated: '2026-12-17',
     sections: [
       {
         title: 'Report an error or request a correction',
         text: [
-          'Open an issue on the public repository. A short note with the page URL and the exact sentence in question is enough to start. If a claim is out of date because the official project changed, say what it says now and we will date-stamp the update.',
+          'Open an issue on the public repository at github.com/haoyg/hackertubewiki. A short note with the page URL and the exact sentence in question is enough to start. If a claim is out of date because the official project changed, say what it says now and we will date-stamp the update.',
         ],
+        link: {
+          label: 'Open an issue on GitHub',
+          href: repoUrl + '/issues/new',
+        },
       },
       {
         title: 'Suggest a topic or a source',
@@ -186,6 +194,10 @@ export const staticPages: Record<string, StaticPage> = {
         text: [
           'Everything is published in the open and maintained in a public repository, so corrections and additions are welcome there. The official project, its dataset and its documentation are linked throughout the site.',
         ],
+        link: {
+          label: 'Read the repository',
+          href: repoUrl,
+        },
       },
     ],
   },

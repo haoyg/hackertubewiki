@@ -23,7 +23,12 @@ const stats = {
   exportGenerated: '2026-10-31',
 };
 
-export type Section = {title: string; text: string[]};
+/** 与英文版 lib/content.ts 的 Section 一致：`link` 是这一节唯一可点击的东西。 */
+export type Section = {
+  title: string;
+  text: string[];
+  link?: {label: string; href: string};
+};
 export type Fact = {label: string; value: string};
 export type Article = {
   title: string;
