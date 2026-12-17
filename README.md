@@ -323,6 +323,22 @@ A topic page says which talks belong to a field; a video page says what one famo
 
 The two dataset sections also publish feeds, so the pages can be followed without coming back to the site: `/videos/rss.xml` (72 items), `/zh/videos/rss.xml` (72), `/channels/rss.xml` (40) and `/zh/channels/rss.xml` (40). The layouts declare them with `rel="alternate"`, and the index pages link to them. The sitemap carries the hreflang pair for the video and channel pages now as well, so the two editions are declared as one page in two languages in the sitemap too, not only in the page metadata.
 
+## Verification record — December 17, 2026 (the channel pages are linked from the pages people land on)
+
+Eighty new pages that nothing links to are worth very little. The pages people already arrive on now name the channels, and those names are links.
+
+- The channel leaderboards (`/rankings/top-channels/` and `/zh/rankings/top-channels/`) link each channel name to its page.
+- The Chinese home page links its channel table the same way.
+- The topic pages link the most represented channel in their answer box to that channel's page.
+
+`channelHref()` in `lib/channels.ts` returns the URL only for a channel that has a page; the other 1,900-odd names in the tables stay plain text, so no link in the site points at a page that does not exist.
+
+Deployed to Cloudflare Pages, deployment `096fd759` serving commit `4d2a20b`. Live checks: `/`, `/channels/`, `/channels/veritasium/`, `/zh/channels/`, `/zh/channels/veritasium/` and `/videos/fNk_zzaMoSs/` answer 200, and the live sitemap carries 586 URLs.
+
+`SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 586 routes.
+
+`node scripts/indexnow.mjs`: 586 URLs submitted to IndexNow, 200.
+
 ## Verification record — November 3, 2026
 
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
