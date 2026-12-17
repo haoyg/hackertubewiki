@@ -1,6 +1,6 @@
 # HackerTube Wiki
 
-Independent, unofficial guide to the HackerTube project at https://hackertubewiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 586 statically rendered routes: editorial articles, trust pages, 322 topic pages in two languages, 10 leaderboards, 2 dataset reference pages, 144 video pages in two languages, 80 channel pages in two languages and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
+Independent, unofficial guide to the HackerTube project at https://hackertube.wiki — published in Chinese at `/zh/` and in English at `/`, with hreflang pairs between the two. 586 statically rendered routes: editorial articles, trust pages, 322 topic pages in two languages, 10 leaderboards, 2 dataset reference pages, 144 video pages in two languages, 80 channel pages in two languages and both RSS feeds. Next.js App Router, TypeScript, Tailwind CSS and Lucide. No database, accounts, video hosting, paid APIs or third-party analytics.
 
 The Chinese edition is the primary one. Every number on the topic pages and leaderboards comes from the official ODC-By dataset and is reproducible with `scripts/build-data.mjs`.
 
