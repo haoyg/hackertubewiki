@@ -339,6 +339,22 @@ Deployed to Cloudflare Pages, deployment `096fd759` serving commit `4d2a20b`. Li
 
 `node scripts/indexnow.mjs`: 586 URLs submitted to IndexNow, 200.
 
+## Verification record — December 17, 2026 (three text defects, found by reading the export)
+
+Three defects in the generated text were found by reading the built HTML rather than by a check, and each of them was visible to a reader or to a search engine:
+
+- **A doubled full stop in 139 Chinese topic pages.** The taxonomy descriptions already end with `。`, and the meta description appended another one, so the snippet in the search results read `…数据可视化。。含完整排行…`. `sentence()` in `lib/zh/meta.ts` now ends a fragment with exactly one mark.
+- **Raw English tags in the Chinese tables.** The label tables carried eight of the fourteen content types the dataset uses and three of the four levels, so a Chinese video table printed `explainer` and `general` in the middle of Chinese text. Both label tables now cover every value the dataset holds.
+- **A wrong claim in `llms.txt`.** The English topic index was described as giving "16 areas and 150 categories, each with its own page" — 145 categories have a page; the other five hold fewer than ten videos each and are deliberately not published.
+
+Deployed to Cloudflare Pages: `8c501d6f` (the full stop) and `fdc2b026` (the labels), both on the `main` branch.
+
+`node scripts/weekly-check.mjs`: clean over all 586 routes — 586 pages and 586 social images answered, no failures. The earlier run on the same day reported five transport timeouts on social images; every one of them answered 200 when it was asked again on its own.
+
+`SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 586 routes.
+
+`node scripts/indexnow.mjs`: 586 URLs submitted to IndexNow, 200.
+
 ## Verification record — November 3, 2026
 
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
