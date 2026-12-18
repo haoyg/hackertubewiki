@@ -359,8 +359,24 @@ Deployed to Cloudflare Pages: `8c501d6f` (the full stop) and `fdc2b026` (the lab
 
 `node scripts/indexnow.mjs`: 586 URLs submitted to IndexNow, 200.
 
-## Verification record — November 3, 2026
+## Verification record — December 17, 2026 (the repository is public, and the site links to it)
 
+The trust pages told a reader to "open an issue on the public repository", but the repository was private: an anonymous visitor got a 404 from `github.com/haoyg/hackertubewiki`, while the push credential in the local git configuration proved the account could write to it. A promise the reader cannot act on is worth less than no promise, and this one sat on the page that exists to prove the site is accountable.
+
+- **The repository is public.** `GET https://api.github.com/repos/haoyg/hackertubewiki` answers `visibility: public` to an anonymous request and `https://github.com/haoyg/hackertubewiki` answers 200. The default branch is `main`, which now carries the whole site history: it was fast-forwarded from `dcb0c0f` to `c384049`, and nothing was rewritten or force-pushed.
+- **Nothing private went out with it.** A scan of the entire history (`git log --all -p`) found no credential — only `xxxx` placeholders and prose about tokens. The official dataset is not in the repository; only the derived aggregate (`data/derived.json`) is committed, under the ODC-By terms the dataset itself uses.
+- **The repository is discoverable.** Its homepage is `https://hackertube.wiki`, and it carries the topics `hackertube`, `andrej-karpathy`, `hacker-news`, `ai`, `video`, `wiki`, `dataset`, `odc-by`, `chinese` and `reference`. A `Reporting a correction` section sits near the top of the README, and a correction issue template asks for the page URL, the sentence and the source — so the instruction on the site is a two-field form, not an email address that does not exist yet.
+- **The site now links it.** The contact page and the editorial policy name `github.com/haoyg/hackertubewiki` and carry a real link to the issue tracker; the "Publisher" note on every trust page links the repository itself. The `Section` type in `lib/content.ts` and `lib/zh/content.ts` gained an optional `link`, rendered by both static-page views. The two pages whose text changed are dated 2026-12-17.
+
+Deployed to Cloudflare Pages, deployment `46f6a523` serving commit `a47ce69`. Live checks: `/contact/`, `/zh/contact/`, `/editorial-policy/`, `/zh/editorial-policy/` and `/about/` answer 200 and carry the repository links; the live sitemap carries 586 URLs.
+
+`SEO_BASE_URL=http://127.0.0.1:8099 node verify-seo.mjs`: PASS on the local export built from that commit, all 586 routes.
+
+`node scripts/indexnow.mjs`: 586 URLs submitted to IndexNow, 200.
+
+`node scripts/weekly-check.mjs`: 586 pages answered; 584 social images answered and two social images timed out on the slow connection — `/videos/YR5WdGrpoug/` and `/zh/topics/geopolitics-foreign-policy/`. Both of those images were asked again on their own and answered 200, so the site has 586 pages and 586 social images.
+
+## Verification record — November 3, 2026
 `node verify-seo.mjs`: PASS on the official domain, all six pages; unique titles/descriptions, social tags, internal links, www root and nested path/query 301, HTTP-to-HTTPS, sitemap, robots and real 404. Lint and TypeScript also passed after QA/documentation changes.
 
 `node verify-live.mjs`: PASS on the official domain at 1440px and 390px across all six pages, including mobile menus, directory anchors, real 404, public assets, JSON-LD parsing and no page JavaScript errors. Test Chrome runs with HTTP/3 disabled; this run does not establish the cause of earlier connection failures.
